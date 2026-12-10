@@ -2,103 +2,129 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0e3a47">
-<title>Libretto Auto</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f4f8">
+<title>Auto</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Auto">
 <style>
-:root{--bg:#e8e5dd;--surf:#f8f6f1;--ink:#1b2328;--mute:#6b747b;--line:#dad6cb;--red:#c4281c;--redbg:#fbe4e0;--amb:#9a5a00;--ambbg:#fcefd2;--ok:#2d6a4f;--okbg:#e0efe6;--acc:#0e3a47;--accfg:#f3efe4;--digit:#0a1114}
-@media (prefers-color-scheme:dark){:root{--bg:#101417;--surf:#1a2125;--ink:#ebe8e0;--mute:#8d979e;--line:#2a3338;--red:#ff7266;--redbg:#3b201d;--amb:#f2b457;--ambbg:#372b15;--ok:#79d4a0;--okbg:#173023;--acc:#1b5a6b;--accfg:#f3efe4;--digit:#05080a}}
+:root{--bg:#f3f4f8;--card:#fff;--ink:#14161b;--mute:#7b8394;--line:#eceef3;--acc:#3b5bfd;--accs:#e9edff;--r:#e5372b;--rs:#fdebe9;--a:#c97800;--as:#fff2d9;--g:#13975a;--gs:#e4f6ec;--n:#7b8394;--ns:#eef0f4;--sh:0 1px 2px #1a1f3a0d,0 8px 24px #1a1f3a0f}
+@media (prefers-color-scheme:dark){:root{--bg:#0c0e12;--card:#161a21;--ink:#eef0f4;--mute:#8b93a3;--line:#242a34;--acc:#7b93ff;--accs:#1f2644;--r:#ff6f63;--rs:#3a1e1c;--a:#f4b24d;--as:#38290f;--g:#4cd08d;--gs:#12301f;--n:#8b93a3;--ns:#222731;--sh:0 1px 2px #0006}}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;overflow-x:hidden;max-width:100%}
-body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
-.app{max-width:560px;margin:0 auto;padding:0 0 92px}
-.hero{background:linear-gradient(160deg,#0e3a47,#08232c);color:var(--accfg);padding:calc(env(safe-area-inset-top,0px) + 18px) 18px 22px;border-radius:0 0 26px 26px}
-.hero h1{margin:0;font-size:1.35rem;letter-spacing:.01em}
-.hero p{margin:2px 0 14px;opacity:.7;font-size:.9rem}
-.odo{display:flex;align-items:center;gap:10px}
-.dg{display:flex;gap:3px}
-.dg i{font:600 1.7rem/1 ui-monospace,Menlo,Consolas,monospace;font-style:normal;background:var(--digit);color:#f1ece0;width:1.55rem;padding:7px 0;text-align:center;border-radius:4px;box-shadow:inset 0 -9px 10px -8px #000a}
-.odo span{font-size:.85rem;opacity:.7}
-.odo button{margin-left:auto;background:#ffffff1f;color:inherit;border:0;border-radius:99px;padding:8px 14px;font-size:.85rem;cursor:pointer}
-#alerts{display:grid;gap:8px;padding:14px 14px 0}
-.al{padding:11px 14px;border-radius:12px;font-weight:600;font-size:.95rem;display:flex;gap:8px}
-.al.r{background:var(--redbg);color:var(--red)}.al.a{background:var(--ambbg);color:var(--amb)}.al.k{background:var(--okbg);color:var(--ok)}
-.pane{padding:6px 14px}
-.hd{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 10px}
-.hd h2{margin:0;font-size:1.15rem}
-.add{background:var(--acc);color:var(--accfg);border:0;border-radius:99px;padding:8px 16px;font-size:.9rem;cursor:pointer}
-.it{display:flex;gap:12px;align-items:center;background:var(--surf);border-radius:16px;padding:13px 14px;margin-bottom:10px;border:1px solid var(--line);cursor:pointer;position:relative;overflow:hidden}
-.it::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--ok)}
-.it.r::before{background:var(--red)}.it.a::before{background:var(--amb)}.it.h::before{background:var(--line)}
-.main{flex:1}
-.t{font-weight:600}.s{color:var(--mute);font-size:.85rem}
-.right{text-align:right;white-space:nowrap}
-.chip{display:inline-block;font-size:.8rem;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--okbg);color:var(--ok)}
-.chip.r{background:var(--redbg);color:var(--red)}.chip.a{background:var(--ambbg);color:var(--amb)}
-.done{background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:5px 12px;font-size:.8rem;cursor:pointer;margin-top:6px}
-.date{width:46px;text-align:center;line-height:1.1;flex:none}
-.date b{display:block;font-size:1.25rem}.date span{font-size:.72rem;color:var(--mute)}
-.price{font-weight:700;font-variant-numeric:tabular-nums}
+html,body{margin:0;max-width:100%;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:16px/1.4 ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
+.app{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 18px) 16px 120px}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.head h1{margin:0;font-size:1.9rem;letter-spacing:-.02em}
+.head p{margin:0;color:var(--mute);font-size:.9rem}
+.km{border:0;background:var(--card);color:var(--ink);box-shadow:var(--sh);border-radius:99px;padding:9px 14px;font:600 .95rem inherit;font-variant-numeric:tabular-nums;cursor:pointer}
+.km{text-align:right;line-height:1.25}.km small{display:block;color:var(--mute);font-weight:500;font-size:.68rem}
+.alerts{display:grid;gap:8px;margin-bottom:16px}
+.al{display:flex;gap:10px;padding:12px 14px;border-radius:16px;font-weight:600;font-size:.92rem}
+.al.r{background:var(--rs);color:var(--r)}.al.a{background:var(--as);color:var(--a)}.al.k{background:var(--gs);color:var(--g)}
+.cat,.row,.box{background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:16px;margin-bottom:12px}
+.cat,.row{cursor:pointer}
+.cat:active,.row:active{transform:scale(.99)}
+.top{display:flex;align-items:center;gap:12px}
+.ico{width:44px;height:44px;border-radius:14px;background:var(--accs);display:grid;place-items:center;font-size:1.35rem;flex:none}
+.cat.r .ico{background:var(--rs)}.cat.a .ico{background:var(--as)}.cat.k .ico{background:var(--gs)}.cat.n .ico{background:var(--ns)}
+.nm{font-weight:700;font-size:1.1rem}
+.sub,.s{color:var(--mute);font-size:.85rem}
+.grow{flex:1}
+.chip{font-size:.78rem;font-weight:700;padding:5px 11px;border-radius:99px;white-space:nowrap}
+.chip.r{background:var(--rs);color:var(--r)}.chip.a{background:var(--as);color:var(--a)}.chip.k{background:var(--gs);color:var(--g)}.chip.n{background:var(--ns);color:var(--n)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.grid span{display:block;font-size:.72rem;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.grid b{font-size:.98rem}
+.grid .w{grid-column:1/-1;background:var(--accs);border-radius:14px;padding:10px 12px}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:22px 4px 10px}
+.sec h2{margin:0;font-size:1.2rem}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:99px;padding:9px 16px;font:600 .9rem inherit;cursor:pointer}
+.btn.g{background:var(--accs);color:var(--acc)}
+.back{background:none;border:0;color:var(--acc);font:600 1rem inherit;padding:0;margin-bottom:10px;cursor:pointer}
+.row{display:flex;gap:12px;align-items:center;padding:13px 14px}
+.row .t{font-weight:650}
+.price{font-weight:700;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.yr{margin:18px 6px 8px;color:var(--mute);font-weight:700;font-size:.85rem}
 .kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.kpi div{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
-.kpi b{display:block;font-size:1.05rem;font-variant-numeric:tabular-nums}.kpi span{font-size:.75rem;color:var(--mute)}
-.g{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px}
-.g h3{margin:0 0 8px;font-size:.95rem}
-.g div{padding:8px 10px;border-radius:10px;margin-top:6px;font-size:.9rem}
-.g .v{background:var(--ambbg)}.g .t2{background:var(--okbg)}
-.g em{display:block;font-style:normal;font-weight:700;font-size:.78rem;margin-bottom:2px;color:var(--mute)}
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin:18px 2px}
-.tools button{background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:8px 14px;cursor:pointer}
-.sm{color:var(--mute);font-size:.8rem;margin:0 2px}
-nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;padding:8px 14px calc(env(safe-area-inset-bottom,0px) + 10px);background:linear-gradient(transparent,var(--bg) 40%)}
-nav div{display:flex;gap:4px;background:var(--acc);padding:5px;border-radius:99px;width:100%;max-width:420px;box-shadow:0 6px 20px #0004}
-nav button{flex:1;border:0;background:none;color:var(--accfg);opacity:.65;padding:10px 4px;border-radius:99px;font-size:.9rem;cursor:pointer}
-nav button.on{background:#ffffff26;opacity:1;font-weight:600}
-dialog{border:0;border-radius:20px;background:var(--surf);color:var(--ink);padding:20px;width:min(400px,92vw)}
+.kpi div{background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:12px 8px;text-align:center}
+.kpi b{display:block;font-size:1.05rem}.kpi span{font-size:.72rem;color:var(--mute)}
+.comp{padding:12px 0;border-bottom:1px solid var(--line)}.comp:last-child{border:0}
+.comp .t{font-weight:650}
+.g2 div{padding:9px 11px;border-radius:12px;margin-top:6px;font-size:.9rem}
+.g2 .v{background:var(--as)}.g2 .t2{background:var(--gs)}
+.g2 em{display:block;font-style:normal;font-weight:700;font-size:.74rem;color:var(--mute)}
+.hero{display:flex;gap:14px;align-items:center;border-radius:22px;padding:14px 16px;margin-bottom:12px;color:#fff;background:linear-gradient(135deg,#13975a,#0b7a46)}
+.hero.r{background:linear-gradient(135deg,#ee4638,#c42317)}.hero.a{background:linear-gradient(135deg,#e8a21a,#c97800)}
+.hn{font-size:2.4rem;font-weight:800;line-height:1;min-width:34px;text-align:center}.hero b{font-size:1.05rem}.hs{font-size:.82rem;opacity:.92}
+.list{background:var(--card);border-radius:22px;box-shadow:var(--sh);overflow:hidden}
+.lr{display:flex;gap:11px;align-items:center;padding:11px 14px 11px 12px;border-bottom:1px solid var(--line);border-left:5px solid var(--g);cursor:pointer}
+.lr:last-child{border-bottom:0}.lr.r{border-left-color:var(--r);background:var(--rs)}.lr.a{border-left-color:var(--a);background:var(--as)}.lr.n{border-left-color:var(--n)}
+.lr:active{filter:brightness(.97)}.lr .ico{width:38px;height:38px;font-size:1.15rem;border-radius:12px;background:var(--ns)}
+.lr .nm{font-size:1rem;letter-spacing:.01em}.lr .s{font-size:.78rem;line-height:1.35}.lr .s b{color:var(--ink);font-weight:650}
+.wn{color:var(--a)!important;font-weight:700}.rt{text-align:right;flex:none}.mv{font-size:1.25rem;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--g)}
+.lr.r .mv{color:var(--r)}.lr.a .mv{color:var(--a)}.lr.n .mv{color:var(--n);font-size:1rem}
+.hl{display:flex;gap:12px;align-items:center}.logo{width:46px;height:46px;flex:none;border-radius:12px;box-shadow:var(--sh)}
+table.cp{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.85rem}
+.cp th{font-size:.7rem;color:var(--mute);text-transform:uppercase;text-align:right;padding:6px 0;border-bottom:1px solid var(--line)}.cp th:first-child{text-align:left}
+.cp td{padding:11px 0;border-bottom:1px solid var(--line);vertical-align:top}.cp td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;padding-left:4px}
+.cp tfoot td{border:0;font-weight:700}.cp .t{font-weight:650;font-size:.95rem}
+.lk{margin-top:4px}.lk a,.lk button{font:600 .8rem inherit;color:var(--acc);background:none;border:0;padding:2px 8px 2px 0;cursor:pointer;text-decoration:none}
+.big{font-size:2rem;font-weight:800;letter-spacing:-.02em}
+.yrs{display:flex;align-items:center;justify-content:space-between}.yrs button{background:var(--accs);color:var(--acc);border:0;border-radius:99px;width:38px;height:38px;font-size:1.2rem;cursor:pointer}
+.code{font:600 .95rem ui-monospace,Menlo,Consolas,monospace;background:var(--ns);display:inline-block;padding:4px 10px;border-radius:9px;margin:5px 0;cursor:pointer}.code.e{color:var(--mute);font-family:inherit;font-weight:500;cursor:default}
+.part{display:flex;gap:10px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line)}.part:last-child{border:0}
+.ed{background:var(--accs);color:var(--acc);border:0;border-radius:99px;width:36px;height:36px;font-size:1rem;cursor:pointer;flex:none}
+.pr{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}.pr:last-child{border:0}
+pre{white-space:pre-wrap;background:var(--ns);border-radius:12px;padding:12px;font-size:.75rem;margin:8px 0}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;padding:0 16px calc(env(safe-area-inset-bottom,0px) + 12px);pointer-events:none}
+nav div{pointer-events:auto;display:flex;width:100%;max-width:420px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:26px;padding:6px;box-shadow:0 8px 30px #1a1f3a29}
+nav button{flex:1;border:0;background:none;color:var(--mute);padding:8px 2px;border-radius:20px;font:600 .72rem inherit;cursor:pointer}
+nav button i{display:block;font-style:normal;font-size:1.25rem}
+nav button.on{background:var(--accs);color:var(--acc)}
+dialog{border:0;border-radius:26px;background:var(--card);color:var(--ink);padding:22px;width:min(420px,93vw);max-height:88vh}
 dialog::backdrop{background:#0009}
-dialog h2{margin:0 0 6px;font-size:1.15rem}
-label{display:block;margin:10px 0 0;font-size:.8rem;color:var(--mute)}
-input{display:block;width:100%;margin-top:3px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
-.row{display:flex;gap:8px;margin-top:18px}
-.row button{flex:1;padding:11px;border-radius:12px;border:0;font:inherit;cursor:pointer}
-.ok{background:var(--acc);color:var(--accfg)}.no{background:var(--line);color:var(--ink)}.del{background:var(--redbg);color:var(--red);flex:none!important}
+dialog h2{margin:0 0 4px;font-size:1.2rem}
+label{display:block;margin-top:11px;font-size:.78rem;color:var(--mute);font-weight:600}
+input,select,textarea{font-size:16px!important;display:block;width:100%;margin-top:4px;padding:11px 12px;border:0;border-radius:12px;background:var(--ns);color:var(--ink);font:inherit}
+.fr{display:flex;gap:8px;margin-top:20px}
+.fr button{flex:1;padding:12px;border-radius:14px;border:0;font:650 1rem inherit;cursor:pointer}
+.ok{background:var(--acc);color:#fff}.no{background:var(--ns);color:var(--ink)}.del{background:var(--rs);color:var(--r);flex:none!important}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="hero">
-    <h1>Peugeot 208 diesel</h1><p>2018 · gomme 185/65 R15</p>
-    <div class="odo"><div class="dg" id="dg"></div><span>km</span><button id="setkm">Aggiorna</button></div>
-  </div>
-  <div id="alerts"></div>
-
-  <section class="pane" id="p0">
-    <div class="hd"><h2>Scadenze</h2><button class="add" id="addD">+ Scadenza</button></div>
-    <div id="dl"></div>
-  </section>
-
-  <section class="pane" id="p1" hidden>
-    <div class="hd"><h2>Storico</h2><button class="add" id="addH">+ Intervento</button></div>
-    <div class="kpi" id="stat"></div>
-    <div style="height:14px"></div>
-    <div id="hl"></div>
-  </section>
-
-  <section class="pane" id="p2" hidden>
-    <div class="hd"><h2>Revisione o tagliando?</h2></div>
-    <div id="guide"></div>
-    <p class="sm">Dati salvati solo su questo dispositivo. Esporta per fare il backup o spostarli.</p>
-    <div class="tools"><button id="exp">Esporta</button><button id="imp">Importa</button><input type="file" id="file" accept=".json" hidden></div>
-  </section>
+  <div class="head"><div class="hl"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f6bff"/><stop offset="1" stop-color="#7a3cff"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#g)"/><path d="M15 62V53q0-4 4-5l9-2 8-11q2-3 6-3h19q4 0 6 3l9 11 8 2q4 1 4 5v9q0 3-3 3H18q-3 0-3-3z" fill="#fff"/><path d="M36 45l6-8h12v8zM60 45V37h4q2 0 3 2l5 6z" fill="#5a63ff"/><circle cx="33" cy="66" r="9" fill="#1b1f3a"/><circle cx="69" cy="66" r="9" fill="#1b1f3a"/><circle cx="33" cy="66" r="4" fill="#e9edff"/><circle cx="69" cy="66" r="4" fill="#e9edff"/></svg><div><h1 id="ttl">Riepilogo</h1><p>Peugeot 208 diesel · 2018</p></div></div><button class="km" id="km"></button></div>
+  <div id="v"></div>
 </div>
-
-<nav><div id="tabs"><button class="on">Scadenze</button><button>Storico</button><button>Guida</button></div></nav>
-
+<nav><div id="tabs">
+<button data-t="home"><i>🏠</i>Riepilogo</button><button data-t="storico"><i>🕘</i>Storico</button><button data-t="prev"><i>📈</i>Previsione</button><button data-t="scheda"><i>🚗</i>Scheda</button><button data-t="imp"><i>⚙️</i>Opzioni</button></div></nav>
 <dialog id="dlg"><form method="dialog" id="f"><h2 id="dt"></h2><div id="fields"></div>
-<div class="row"><button type="button" class="del" id="rm" hidden>Elimina</button><button type="button" class="no" id="cancel">Annulla</button><button class="ok">Salva</button></div></form></dialog>
+<div class="fr"><button type="button" class="del" id="rm" hidden>Elimina</button><button type="button" class="no" id="cancel">Annulla</button><button class="ok">Salva</button></div></form></dialog>
 
 <script>
+const CATS=["Tagliando","Revisione","Bollo","Assicurazione","Pastiglie freni","Gomme"];
+const ICON={Tagliando:"🛠️",Revisione:"📋",Bollo:"🧾",Assicurazione:"🛡️","Pastiglie freni":"🛑",Gomme:"🛞",Altro:"🔧"};
+const DEF={Tagliando:{em:12,ek:25000},Revisione:{em:24},Bollo:{em:12},Assicurazione:{em:12},"Pastiglie freni":{ek:30000},Gomme:{ek:40000}};
+const INFO={Tagliando:"Ogni 20–25.000 km oppure una volta l’anno. Non è obbligatorio per legge, ma protegge il motore e la garanzia.",
+Revisione:"Obbligatoria: prima dopo 4 anni dall’immatricolazione, poi ogni 2 anni. Costo fisso ~€79. Se scade: multa da 173 a 694 €, sospensione del libretto, fermo del veicolo.",
+Bollo:"Si paga ogni anno. Imposta qui sotto la prossima scadenza.",
+Assicurazione:"Rinnovo annuale.",
+"Pastiglie freni":"Durano in media 25–40.000 km. I dischi di solito durano 2 cambi di pastiglie (prossimo cambio probabile dal 2028).",
+Gomme:"Misura 185/65 R15. Controlla l’usura in primavera e fai l’inversione se serve."};
+const COMP=[
+{k:"Olio 5W-30",iv:"Ad ogni tagliando · ogni 20–25.000 km o 1 anno"},
+{k:"Filtro olio",iv:"Ad ogni cambio olio"},
+{k:"Filtro abitacolo",iv:"Ogni anno · ~15–20.000 km"},
+{k:"Filtro aria",iv:"Ogni 1–2 tagliandi · ~30–40.000 km"},
+{k:"Filtro gasolio",iv:"Ogni 2 tagliandi · ~40–60.000 km"},
+{k:"Carter",iv:"Ad ogni cambio olio (tappo/guarnizione)"},
+{k:"Smaltimento",iv:"Ad ogni tagliando"}];
 const GUIDE=[
 ["Cos’è","Controllo tecnico obbligatorio per legge (sicurezza, emissioni, rumorosità).","Manutenzione periodica del veicolo per mantenerlo efficiente."],
 ["Obbligatorietà","✅ Obbligatoria (Codice della Strada).","❌ Non obbligatorio per legge, ma consigliato e richiesto per la garanzia nei primi anni."],
@@ -107,93 +133,275 @@ const GUIDE=[
 ["Periodicità","Prima dopo 4 anni dall’immatricolazione, poi ogni 2 anni.","Ogni 20–25.000 km o una volta l’anno (per Peugeot 208 diesel 2018)."],
 ["Costo medio","~ €79 (tariffa fissa).","€180–250 (base), €300–450 (completo)."],
 ["Se scade","Multa da 173 a 694 €, sospensione del libretto, fermo del veicolo.","Nessuna multa, ma rischio di danni al motore e perdita della garanzia (se ancora valida)."]];
-const KEY="libretto-auto-v1", DAY=864e5;
-const seed={km:103107,
-history:[
-{d:"2024-05-13",km:61985,t:"Revisione",c:79,n:""},
-{d:"2024-10-11",km:73000,t:"Tagliando (senza filtro gasolio)",c:48,n:"Solo manodopera Centro Auto Serviane; ricambi acquistati a parte"},
-{d:"2024-11-02",km:0,t:"Cambio gomme anteriori",c:0,n:""},
-{d:"2024-11-02",km:0,t:"Pastiglie freni anteriori",c:0,n:"Durata media 25–40.000 km"},
-{d:"2024-11-02",km:0,t:"Dischi freni",c:0,n:"Di solito durano 2 cambi pastiglie"},
-{d:"2025-11-20",km:0,t:"Cambio luci anteriori LED",c:0,n:""},
-{d:"2025-12-13",km:0,t:"Cambio tergicristalli anteriori",c:0,n:""},
-{d:"2025-12-27",km:96468,t:"Tagliando (olio + filtri aria, abitacolo, gasolio)",c:163.36,n:"Ricambi 88,36 + manodopera 75"},
-{d:"2025-12-31",km:0,t:"Inversione gomme",c:0,n:""},
-{d:"2026-05-23",km:103107,t:"Revisione",c:0,n:""}],
-deadlines:[
-{n:"Revisione",date:"2028-05-23",km:"",em:24,ek:""},
-{n:"Tagliando",date:"2026-12-27",km:121468,em:12,ek:25000},
-{n:"Assicurazione",date:"2027-04-30",km:"",em:12,ek:""},
-{n:"Controllo pastiglie freni",date:"2026-07-01",km:"",em:12,ek:""},
-{n:"Inversione gomme",date:"2026-12-31",km:"",em:12,ek:""}]};
-let S;
-try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!S||!S.history)S=JSON.parse(JSON.stringify(seed));
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const SQL=`create table interventi (
+ id uuid primary key default gen_random_uuid(),
+ data date not null, cat text not null, descr text,
+ km integer, manodopera numeric, materiale numeric,
+ luogo text, note text, componenti jsonb,
+ created_at timestamptz default now());
+create table config (key text primary key, value jsonb);
+alter table interventi enable row level security;
+alter table config enable row level security;
+create policy "tutto" on interventi for all using (true) with check (true);
+create policy "tutto" on config for all using (true) with check (true);`;
+const seed=()=>({km:103107,kmDate:"2026-05-23",cfg:{},items:[
+{id:1,data:"2024-05-13",cat:"Revisione",descr:"Revisione",km:61985,manodopera:79,materiale:null,luogo:"",note:"",componenti:null},
+{id:2,data:"2024-10-11",cat:"Tagliando",descr:"Tagliando (senza filtro gasolio)",km:73000,manodopera:48,materiale:null,luogo:"Centro Auto Serviane",note:"Ricambi acquistati a parte (olio, filtro aria, abitacolo, filtro olio)",componenti:null},
+{id:3,data:"2024-11-02",cat:"Gomme",descr:"Cambio gomme anteriori",km:null,manodopera:null,materiale:null,luogo:"",note:"",componenti:null},
+{id:4,data:"2024-11-02",cat:"Pastiglie freni",descr:"Pastiglie freni anteriori",km:null,manodopera:null,materiale:null,luogo:"",note:"",componenti:null},
+{id:5,data:"2024-11-02",cat:"Pastiglie freni",descr:"Dischi freni anteriori",km:null,manodopera:null,materiale:null,luogo:"",note:"Di solito durano 2 cambi pastiglie",componenti:null},
+{id:6,data:"2025-11-20",cat:"Altro",descr:"Cambio luci anteriori LED",km:null,manodopera:null,materiale:null,luogo:"",note:"",componenti:null},
+{id:7,data:"2025-12-13",cat:"Altro",descr:"Cambio tergicristalli anteriori",km:null,manodopera:null,materiale:null,luogo:"",note:"",componenti:null},
+{id:8,data:"2025-12-27",cat:"Tagliando",descr:"Tagliando completo",km:96468,manodopera:75,materiale:88.36,luogo:"",note:"",componenti:[
+{n:"Olio 5W-30",p:29.99,m:20,t:"4 litri, Iper Arese"},{n:"Filtro olio",p:5.66,m:10},{n:"Filtro abitacolo",p:7.58,m:10},{n:"Filtro gasolio",p:31,m:20,t:"in officina (tecnocar)"},{n:"Filtro aria",p:14.13,m:10},{n:"Carter",p:0,m:2},{n:"Smaltimento",p:0,m:3}]},
+{id:9,data:"2025-12-31",cat:"Gomme",descr:"Inversione gomme",km:null,manodopera:null,materiale:null,luogo:"",note:"",componenti:null},
+{id:10,data:"2026-04-30",cat:"Assicurazione",descr:"Rinnovo annuale",km:null,manodopera:null,materiale:null,luogo:"",note:"",componenti:null},
+{id:11,data:"2026-05-23",cat:"Revisione",descr:"Revisione",km:103107,manodopera:null,materiale:null,luogo:"",note:"",componenti:null}]});
+let S=seed(),sb=null,view="home",cur=null,fy=new Date().getFullYear()+1;
+const LS="auto-data-v2",SBK="auto-sb";
+try{sb=JSON.parse(localStorage.getItem(SBK))}catch(e){}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const today=()=>new Date().toISOString().slice(0,10);
 const D=s=>new Date(s+"T12:00");
 const fd=s=>s?D(s).toLocaleDateString("it-IT"):"–";
-const eur=n=>n?n.toLocaleString("it-IT",{style:"currency",currency:"EUR"}):"–";
 const nk=n=>Number(n).toLocaleString("it-IT");
-const dleft=s=>Math.round((D(s)-D(today()))/DAY);
+const eur=(n,d=2)=>n==null?"–":Number(n).toLocaleString("it-IT",{style:"currency",currency:"EUR",minimumFractionDigits:Number.isInteger(+n)?0:d});
+const dleft=s=>Math.round((D(s)-D(today()))/864e5);
 function addM(s,m){const d=D(s);d.setMonth(d.getMonth()+m);return d.toISOString().slice(0,10)}
-function status(x){
-  const dl=x.date?dleft(x.date):null, kl=x.km!==""&&x.km!=null?x.km-S.km:null;
-  let st="k",why=[];
-  if(dl!==null){if(dl<0){st="r";why.push("scaduto da "+(-dl)+" giorni")}else if(dl<=30){st="a";why.push("tra "+dl+" giorni")}}
-  if(kl!==null){if(kl<0){st="r";why.push("oltre di "+nk(-kl)+" km")}else if(kl<=1500){if(st!=="r")st="a";why.push("tra "+nk(kl)+" km")}}
-  const ml=[];if(dl!==null)ml.push(dl<0?(-dl)+" g di ritardo":dl+" giorni");if(kl!==null)ml.push(kl<0?nk(-kl)+" km di ritardo":nk(kl)+" km");
-  return{st,why:why.join(", "),left:ml};
+const kmDt=()=>S.kmDate||((S.items.filter(i=>i.km===S.km).sort((a,b)=>b.data.localeCompare(a.data))[0]||{}).data)||null;
+const setKm=(v,d)=>{S.km=v;S.kmDate=d||today()};
+const tot=i=>(i.manodopera==null&&i.materiale==null)?null:(+i.manodopera||0)+(+i.materiale||0);
+const sum=a=>a.reduce((x,i)=>x+(tot(i)||0),0);
+/* ---- dati ---- */
+const req=(p,o={})=>fetch(sb.url.replace(/\/$/,"")+"/rest/v1/"+p,{...o,headers:{apikey:sb.key,Authorization:"Bearer "+sb.key,"Content-Type":"application/json",...(o.headers||{})}}).then(async r=>{if(!r.ok)throw new Error(await r.text());return r.status===204?null:r.json()});
+const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
+async function load(){
+  if(sb){try{S.items=await req("interventi?select=*&order=data.desc");const c=await req("config?key=eq.auto&select=value");S.km=c[0]?c[0].value.km||0:0;S.kmDate=c[0]?c[0].value.kmDate:null;S.cfg=c[0]?c[0].value.cfg||{}:{}}catch(e){alert("Supabase non raggiungibile: "+e.message)}}
+  else{try{const o=JSON.parse(localStorage.getItem(LS));if(o&&o.items)S=o}catch(e){}}
+  const pf=S.cfg&&S.cfg["Pastiglie freni"];if(pf&&pf.next==="2026-07-01"){delete pf.next;if(!sb)saveLocal();else saveCfg().catch(()=>{})}
 }
+const saveCfg=async()=>sb?req("config",{method:"POST",headers:{Prefer:"resolution=merge-duplicates"},body:JSON.stringify({key:"auto",value:{km:S.km,kmDate:S.kmDate,cfg:S.cfg}})}):saveLocal();
+async function putItem(o,id){
+  if(sb){if(id){await req("interventi?id=eq."+id,{method:"PATCH",body:JSON.stringify(o)});Object.assign(S.items.find(i=>i.id==id),o)}
+    else{const r=await req("interventi",{method:"POST",headers:{Prefer:"return=representation"},body:JSON.stringify(o)});S.items.push(r[0])}}
+  else{if(id)Object.assign(S.items.find(i=>i.id==id),o);else S.items.push({...o,id:Date.now()});saveLocal()}
+}
+async function delItem(id){if(sb)await req("interventi?id=eq."+id,{method:"DELETE"});S.items=S.items.filter(i=>i.id!=id);if(!sb)saveLocal()}
+const run=async f=>{try{await f()}catch(e){alert("Errore: "+e.message)}render()};
+/* ---- calcoli ---- */
+const KMC=["Tagliando","Pastiglie freni","Gomme"];
+function ivl(r,k){const o=(S.cfg.rules||{})[r.n];if(o&&k in o)return o[k];const l=r.n===r.cat?S.cfg[r.cat]:null;if(l&&l[k]!==undefined)return l[k];return r[k]}
+function rstate(r){
+  const its=S.items.filter(i=>i.cat===r.cat&&(!r.re||r.re.test(i.descr||""))).sort((a,b)=>b.data.localeCompare(a.data));
+  const last=its[0],em=ivl(r,"em"),ek=ivl(r,"ek"),c=S.cfg[r.cat]||{},ov=r.n===r.cat;
+  const next=(ov&&c.next)||(last&&em?addM(last.data,em):null);
+  const nextKm=(ov&&c.nextKm)||(last&&last.km&&ek?last.km+ek:null);
+  const miss=!!(ek&&last&&!last.km&&!(ov&&c.nextKm));
+  const dl=next?dleft(next):null,kl=nextKm?nextKm-S.km:null;
+  let st="k";
+  if(dl===null&&kl===null)st="n";else if((dl!==null&&dl<0)||(kl!==null&&kl<0))st="r";else if((dl!==null&&dl<=30)||(kl!==null&&kl<=1500))st="a";
+  const left=[];
+  if(dl!==null)left.push(dl<0?`scaduto da ${-dl} g`:dl===0?"oggi":`${dl} giorni`);
+  if(kl!==null)left.push(kl<0?`oltre di ${nk(-kl)} km`:`${nk(kl)} km`);
+  return{r,last,em,ek,next,nextKm,miss,dl,kl,st,left};
+}
+function calc(cat){
+  const its=S.items.filter(i=>i.cat===cat).sort((a,b)=>b.data.localeCompare(a.data));
+  const rs=RULES.filter(r=>r.cat===cat).map(rstate),rank={r:3,a:2,k:1,n:0};
+  const p=[...rs].sort((a,b)=>rank[b.st]-rank[a.st]||(a.dl??1e9)-(b.dl??1e9))[0];
+  const miss=[...new Map(rs.filter(x=>x.miss).map(x=>[x.last.id,x.last])).values()];
+  return{its,last:its[0],c:{em:p.em,ek:p.ek},next:p.next,nextKm:p.nextKm,st:p.st,left:p.left,dl:p.dl,kl:p.kl,rule:p.r.n,multi:rs.length>1,miss};
+}
+const SL={r:"Scaduto",a:"In arrivo",k:"Ok",n:"Da impostare"};
+/* ---- viste ---- */
+const fs2=s=>s?D(s).toLocaleDateString("it-IT",{day:"2-digit",month:"2-digit",year:"2-digit"}):"–";
+const hum=d=>{const a=Math.abs(d);return a<=60?a+" g":a<=1095?Math.round(a/30.4)+" mesi":(a/365).toFixed(1).replace(".",",")+" anni"};
+const gl=its=>{const ln=(t,i)=>`<div class="s">${t} <b>${i?fs2(i.data):"–"}</b> · <b>${i?eur(tot(i)):"–"}</b></div>`;
+  return ln("Ultimo cambio gomme:",its.find(i=>!/invers/i.test(i.descr||"")))+ln("Ultima inversione:",its.find(i=>/invers/i.test(i.descr||"")))};
+function home(){
+  const all=CATS.map(c=>({c,x:calc(c)}));
+  const bad=all.filter(o=>o.x.st==="r"),warn=all.filter(o=>o.x.st==="a");
+  let h=`<div class="hero ${bad.length?"r":warn.length?"a":"k"}"><div class="hn">${bad.length?bad.length:warn.length||"✓"}</div><div class="grow"><b>${bad.length?(bad.length>1?"scaduti":"scaduto"):warn.length?"in arrivo":"Tutto in regola"}</b><div class="hs">${[...bad,...warn].map(o=>o.c+(o.x.dl!==null?" ("+(o.x.dl<0?"−":"")+hum(o.x.dl)+")":"")).join(" · ")||"Nessuna scadenza vicina"}</div></div></div>`;
+  h+=`<div class="list">`+all.map(({c,x})=>{const l=x.last;
+    const m=x.dl!==null?(x.dl<0?"−":"")+hum(x.dl):x.kl!==null?nk(x.kl)+" km":x.miss.length?"km?":"imposta";
+    const m2=x.dl!==null&&x.kl!==null?(x.kl<0?"−":"")+nk(Math.abs(x.kl))+" km":"";
+    return `<div class="lr ${x.st}" data-cat="${c}"><div class="ico">${ICON[c]}</div>
+    <div class="grow"><div class="nm">${c}</div>${c==="Gomme"?gl(x.its):`<div class="s">Ultimo <b>${fs2(l&&l.data)}</b> · <b>${l?eur(tot(l)):"–"}</b></div>`}<div class="s">Prossimo${x.multi?" ("+x.rule.toLowerCase()+")":""} <b>${x.next?fs2(x.next):x.nextKm?"~"+nk(x.nextKm)+" km":"–"}</b>${c==="Tagliando"&&l&&tot(l)!=null?` · prev. <b>≈${eur(tot(l),0)}</b>`:""}</div>${x.miss.length?'<div class="s wn">⚠ Km del lavoro mancanti: tocca per inserirli</div>':""}</div>
+    <div class="rt"><div class="mv">${m}</div><div class="s">${m2||SL[x.st]}</div></div></div>`}).join("")+`</div>`;
+  return h;
+}
+function itemRow(i,showCat){
+  const t=tot(i),b=[i.manodopera!=null?"Manodopera "+eur(i.manodopera):"",i.materiale!=null?"Materiale "+eur(i.materiale):""].filter(Boolean).join(" · ");
+  return `<div class="row" data-id="${i.id}"><div class="ico">${ICON[i.cat]||"🔧"}</div><div class="grow"><div class="t">${esc(i.descr||i.cat)}</div>
+  <div class="s">${fd(i.data)}${showCat?" · "+esc(i.cat):""}${i.km?" · "+nk(i.km)+" km":""}</div>${i.luogo?`<div class="s">📍 ${esc(i.luogo)}</div>`:""}${b?`<div class="s">${b}</div>`:""}${i.note?`<div class="s">${esc(i.note)}</div>`:""}</div><div class="price">${t==null?"–":eur(t)}</div></div>`;
+}
+function storico(){
+  const its=[...S.items].sort((a,b)=>b.data.localeCompare(a.data)),y=String(new Date().getFullYear());
+  let h=`<div class="kpi"><div><b>${eur(sum(its),0)}</b><span>totale</span></div><div><b>${eur(its.reduce((a,i)=>a+(+i.manodopera||0),0),0)}</b><span>manodopera</span></div><div><b>${eur(its.reduce((a,i)=>a+(+i.materiale||0),0),0)}</b><span>materiale</span></div></div>
+  <div class="sec"><h2>Dal più recente</h2><button class="btn" data-add="">+ Nuovo</button></div>`,py="";
+  its.forEach(i=>{const yy=i.data.slice(0,4);if(yy!==py){h+=`<div class="yr">${yy} · ${eur(sum(its.filter(x=>x.data.startsWith(yy))),0)}</div>`;py=yy}h+=itemRow(i,true)});
+  return h||'<p class="sub">Nessun intervento.</p>';
+}
+function detail(c){
+  const x=calc(c);
+  let h=`<button class="back" data-back>‹ Riepilogo</button>
+  <div class="box"><div class="top"><div class="ico">${ICON[c]}</div><div class="grow"><div class="nm">${c}</div></div><span class="chip ${x.st}">${SL[x.st]}</span></div>
+  <p class="sub" style="margin:12px 0 0">${INFO[c]}</p>
+  <div class="grid"><div><span>Prossima</span><b>${x.next?fd(x.next):"–"}</b></div><div><span>Prossimi km</span><b>${x.nextKm?nk(x.nextKm):"–"}</b></div><div><span>Manca</span><b>${x.left.join("<br>")||"–"}</b></div><div><span>Si ripete ogni</span><b>${[x.c.em?x.c.em+" mesi":"",x.c.ek?nk(x.c.ek)+" km":""].filter(Boolean).join(" / ")||"–"}</b></div></div>
+  <button class="btn g" style="margin-top:14px" data-cfg>Modifica scadenza</button></div>`;
+  if(c==="Tagliando"){
+    const lt=x.its.find(i=>i.componenti),lk=S.cfg.links||{};
+    h+=`<div class="sec"><h2>Componenti</h2><button class="btn g" data-reg>+ Registra cambio</button></div><div class="box"><p class="sub" style="margin:0 0 6px">Frequenze indicative: verifica sempre il libretto di manutenzione.</p>
+    <table class="cp"><colgroup><col style="width:52%"><col style="width:24%"><col style="width:24%"></colgroup><thead><tr><th>Componente</th><th>Articolo</th><th>Manodopera</th></tr></thead><tbody>`+COMP.map(p=>{
+      let lc=null,cm=null;x.its.forEach(i=>{if(!lc&&i.componenti){const m=i.componenti.find(q=>q.n.toLowerCase().startsWith(p.k.toLowerCase()));if(m){lc=i;cm=m}}});
+      const u=/^https?:\/\//i.test(lk[p.k]||"")?lk[p.k]:"";
+      return `<tr><td><div class="t">${p.k}</div><div class="s">${p.iv}</div><div class="s">${lc?`Ultimo: ${fd(lc.data)}${lc.km?" · "+nk(lc.km)+" km":""}`:"Non registrato"}</div>
+      <div class="lk">${u?`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">🛒 Apri link</a>`:""}<button data-link="${p.k}">${u?"✎ Modifica":"＋ Aggiungi link"}</button></div></td><td class="n">${cm?eur(cm.p):"–"}</td><td class="n">${cm?eur(cm.m):"–"}</td></tr>`}).join("")+`</tbody>${lt?`<tfoot><tr><td>Totale ${fd(lt.data)}</td><td class="n">${eur(lt.materiale)}</td><td class="n">${eur(lt.manodopera)}</td></tr></tfoot>`:""}</table></div>`;
+  }
+  h+=x.miss.map(i=>`<div class="al a" data-id="${i.id}" style="cursor:pointer;margin-top:12px"><span>⚠️</span><span>Mancano i km di “${esc(i.descr||i.cat)}” (${fd(i.data)}). Tocca per inserirli: servono per sapere quando scade il prossimo.</span></div>`).join("");
+  h+=`<div class="sec"><h2>Storico</h2><button class="btn" data-add="${c}">+ Aggiungi</button></div>`;
+  h+=x.its.map(i=>itemRow(i,false)).join("")||'<p class="sub">Nessun intervento registrato.</p>';
+  return h;
+}
+function guida(){return `<div class="sec"><h2>Revisione o tagliando?</h2></div>`+GUIDE.map(g=>`<div class="box g2"><b>${g[0]}</b><div class="v"><em>REVISIONE (OBBLIGATORIA)</em>${g[1]}</div><div class="t2"><em>TAGLIANDO</em>${g[2]}</div></div>`).join("")}
+function imp(){
+  return `<div class="box"><div class="nm">Dati</div><p class="sub">Modalità attuale: <b>${sb?"Supabase":"solo questo dispositivo"}</b></p>
+  <label>Supabase URL<input id="su" value="${esc(sb?.url||"")}" placeholder="https://xxxx.supabase.co"></label>
+  <label>Chiave anon<input id="sk" value="${esc(sb?.key||"")}" placeholder="eyJ..."></label>
+  <div class="fr" style="flex-wrap:wrap"><button class="ok" data-act="conn">Salva e connetti</button>${sb?'<button class="no" data-act="local">Torna in locale</button>':""}</div>
+  ${sb?'<button class="btn g" style="margin-top:10px" data-act="up">Carica su Supabase i dati di questo dispositivo</button>':""}</div>
+  <div class="box"><div class="nm">Prima configurazione</div><p class="sub">Su Supabase apri SQL Editor, incolla ed esegui. La chiave resta solo nel tuo browser, non nel codice.</p><pre>${esc(SQL)}</pre><button class="btn g" data-act="sql">Copia SQL</button>
+  <p class="sub">Attenzione: con questa regola chi conosce URL e chiave può leggere e scrivere. Non condividerle.</p></div>
+  <div class="box"><div class="nm">Guida</div><p class="sub">Differenze tra revisione e tagliando.</p><button class="btn g" data-t="guida">📖 Apri la guida</button></div>
+  <div class="box"><div class="nm">Backup</div><div class="fr"><button class="no" data-act="exp">Esporta</button><button class="no" data-act="imp">Importa</button></div><input type="file" id="file" accept=".json" hidden></div>`;
+}
+
+/* ---- previsione ---- */
+const RULES=[
+{n:"Tagliando",cat:"Tagliando",em:12,ek:25000},
+{n:"Revisione",cat:"Revisione",em:24},
+{n:"Bollo",cat:"Bollo",em:12},
+{n:"Assicurazione",cat:"Assicurazione",em:12},
+{n:"Pastiglie freni",cat:"Pastiglie freni",re:/pastigli/i,ek:30000},
+{n:"Dischi freni",cat:"Pastiglie freni",re:/dischi/i,ek:70000},
+{n:"Cambio gomme",cat:"Gomme",re:/^(?!.*invers)/i,ek:40000,em:72},
+{n:"Inversione gomme",cat:"Gomme",re:/invers/i,em:12,ek:20000}];
+const addD=(s,n)=>{const d=D(s);d.setDate(d.getDate()+Math.round(n));return d.toISOString().slice(0,10)};
+function kmYear(){
+  if(S.cfg.kmYear)return S.cfg.kmYear;
+  const p=S.items.filter(i=>i.km&&i.data).sort((a,b)=>a.data.localeCompare(b.data));
+  if(p.length<2)return 15000;const f=p[0],l=p[p.length-1],d=(D(l.data)-D(f.data))/864e5;
+  return d>60&&l.km>f.km?Math.round((l.km-f.km)/d*365):15000;
+}
+function fcast(r){
+  const em=ivl(r,"em"),ek=ivl(r,"ek"),ky=kmYear()/365;
+  const its=S.items.filter(i=>i.cat===r.cat&&(!r.re||r.re.test(i.descr||""))).sort((a,b)=>b.data.localeCompare(a.data));
+  const last=its[0],pr=its.find(i=>tot(i)!=null),price=pr?tot(pr):null;
+  const step=d=>{const c=[];if(em)c.push(addM(d,em));if(ek)c.push(addD(d,ek/ky));return c.length?c.sort()[0]:null};
+  const c=S.cfg[r.cat]||{};let next=null;
+  if(r.n===r.cat&&(c.next||c.nextKm))next=c.next||addD(today(),(c.nextKm-S.km)/ky);
+  else if(last){const cs=[];if(em)cs.push(addM(last.data,em));if(ek&&last.km)cs.push(addD(today(),(last.km+ek-S.km)/ky));next=cs.sort()[0]||null}
+  const ev=[];let late=null,d=next,k=0;
+  if(d&&d<today()){late=d;d=step(today())}
+  while(d&&k++<15&&d.slice(0,4)<=String(fy)){if(d.slice(0,4)===String(fy))ev.push(d);d=step(d)}
+  return{r,em,ek,last,pr,price,next,ev,late,nx:d};
+}
+function prev(){
+  const F=RULES.map(fcast),yr=String(fy);
+  const inY=F.filter(f=>f.ev.length),late=F.filter(f=>f.late),none=F.filter(f=>!f.next),out=F.filter(f=>f.next&&!f.ev.length&&!f.late);
+  const tY=inY.reduce((a,f)=>a+f.ev.length*(f.price||0),0),tL=late.reduce((a,f)=>a+(f.price||0),0),miss=inY.filter(f=>f.price==null).length;
+  const rule=f=>[f.em?"ogni "+f.em+" mesi":"",f.ek?"ogni "+nk(f.ek)+" km":""].filter(Boolean).join(" o ");
+  const row=(f,dt,extra)=>`<div class="pr" data-rule="${f.r.n}"><div class="ico">${ICON[f.r.cat]}</div><div class="grow"><div class="t" style="font-weight:650">${f.r.n}</div><div class="s">${dt}</div><div class="s">${rule(f)}${f.pr?" · prezzo come "+fd(f.pr.data):""}</div></div><div class="price">${extra}</div></div>`;
+  const am=f=>f.price==null?'<span class="s">prezzo?</span>':eur(f.price*(f.ev.length||1));
+  let h=`<div class="box"><div class="yrs"><button data-fy="-1" ${fy<=new Date().getFullYear()?"disabled":""}>‹</button><b>${yr}</b><button data-fy="1">›</button></div>
+  <div style="text-align:center;margin-top:8px"><div class="big">≈ ${eur(tY,0)}</div><div class="sub">spesa prevista nel ${yr}${miss?` · ${miss} voci senza prezzo`:""}</div>
+  <div class="sub" style="margin-top:6px">Stima km: ~${nk(kmYear())} all’anno <button class="btn g" style="padding:3px 10px;font-size:.75rem" data-kmy>modifica</button></div></div></div>`;
+  if(late.length)h+=`<div class="sec"><h2>Da fare subito</h2>${tL?`<span class="chip r">${eur(tL,0)}</span>`:""}</div><div class="box">`+late.map(f=>row(f,"scaduta il "+fd(f.late),f.price==null?'<span class="s">prezzo?</span>':eur(f.price))).join("")+`</div><p class="sub">Questi non sono nel totale ${yr}: si fanno adesso. Dopo il lavoro il ciclo riparte da oggi.</p>`;
+  h+=`<div class="sec"><h2>Previste nel ${yr}</h2></div><div class="box">`+(inY.map(f=>row(f,f.ev.map(fd).join(" · "),am(f))).join("")||'<p class="sub">Nessuna spesa prevista.</p>')+`</div>`;
+  if(out.length)h+=`<div class="sec"><h2>Non previste nel ${yr}</h2></div><div class="box">`+out.map(f=>row(f,"prossima: "+fd(f.nx||f.next),"–")).join("")+`</div>`;
+  if(none.length)h+=`<div class="sec"><h2>Da impostare</h2></div><div class="box">`+none.map(f=>row(f,f.last&&f.ek&&!f.last.km?"inserisci i km dell’ultimo lavoro (dallo Storico)":"nessuna data: registra un intervento o imposta la scadenza","")).join("")+`</div>`;
+  return h+`<p class="sub">Stima in base ai prezzi che hai inserito e agli intervalli indicati: tocca una voce per cambiarli. Non include imprevisti, carburante o interventi “Altro”.</p>`;
+}
+
+/* ---- scheda auto ---- */
+const FL=[["targa","Targa","text"],["telaio","Telaio (VIN)","text"],["imm","Immatricolazione","date"],["modello","Modello / motore","text"],["gomme","Misura gomme","text"],["pa","Pressione gomme ant. (bar)","text"],["pp","Pressione gomme post. (bar)","text"],["olio","Olio motore","text"],["litri","Litri olio","text"]];
+const schDef=()=>({fields:{gomme:"185/65 R15",olio:"5W-30",litri:"4"},parts:["Filtro olio","Filtro aria","Filtro abitacolo","Filtro gasolio","Pastiglie freni ant.","Dischi freni ant.","Tergicristalli","Lampade / luci","Batteria"].map(n=>({n,code:"",brand:"",note:"",url:""}))});
+const sch=()=>S.cfg.scheda||schDef();
+async function saveSch(x){S.cfg.scheda=x;await saveCfg()}
+function scheda(){
+  const c=sch(),f=c.fields||{},lk=S.cfg.links||{};
+  let h=`<div class="box"><div class="sec" style="margin:0 0 6px"><h2>Dati auto</h2><button class="btn g" data-sch>✎ Modifica</button></div><div class="grid" style="margin-top:6px;padding-top:12px">`+FL.map(([k,l,t])=>`<div><span>${l}</span><b>${t==="date"?fd(f[k]):esc(f[k]||"–")}</b></div>`).join("")+`</div></div>
+  <div class="sec"><h2>Codici ricambio</h2><button class="btn" data-addpart>+ Ricambio</button></div><div class="box" style="padding:4px 16px">`;
+  h+=c.parts.map((p,i)=>{const u=p.url||lk[p.n]||"",ok=/^https?:\/\//i.test(u);
+    return `<div class="part"><div class="grow"><div class="t" style="font-weight:700">${esc(p.n)}</div>${p.code?`<div class="code" data-copy="${esc(p.code)}">${esc(p.code)} ⧉</div>`:`<div class="code e">codice da inserire</div>`}
+    ${p.brand||p.note?`<div class="s">${[p.brand,p.note].filter(Boolean).map(esc).join(" · ")}</div>`:""}${ok?`<div class="lk"><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">🛒 Apri link</a></div>`:""}</div><button class="ed" data-part="${i}">✎</button></div>`}).join("")||'<p class="sub">Nessun ricambio.</p>';
+  return h+`</div><p class="sub">Tocca un codice per copiarlo, poi incollalo nella ricerca del negozio.</p>`;
+}
+const PF=[["n","Ricambio","text"],["code","Codice","text"],["brand","Marca","text"],["note","Note (misura, quantità…)","text"],["url","Link Amazon o altro sito","url"]];
+const T={home:"Riepilogo",storico:"Storico",prev:"Previsione spese",scheda:"Scheda auto",guida:"Guida",imp:"Opzioni"};
 function render(){
-  $("dg").innerHTML=String(S.km).padStart(6,"0").split("").map(c=>`<i>${c}</i>`).join("");
-  const ds=S.deadlines.map((x,i)=>({x,i,s:status(x)})).sort((a,b)=>"rak".indexOf(a.s.st)-"rak".indexOf(b.s.st)||(a.x.date||"9").localeCompare(b.x.date||"9"));
-  const al=ds.filter(o=>o.s.st!=="k").map(o=>`<div class="al ${o.s.st}"><span>${o.s.st==="r"?"⚠":"●"}</span><span>${esc(o.x.n)}: ${o.s.why}</span></div>`);
-  $("alerts").innerHTML=al.length?al.join(""):'<div class="al k"><span>✓</span><span>Tutto in regola: nessuna scadenza vicina.</span></div>';
-  const L={r:"Scaduto",a:"In arrivo",k:"Ok"};
-  $("dl").innerHTML=ds.map(({x,i,s})=>`<div class="it ${s.st}" data-ed="${i}"><div class="main"><div class="t">${esc(x.n)}</div>
-  <div class="s">${fd(x.date)}${x.km!==""?" · "+nk(x.km)+" km":""}</div>${x.em||x.ek?`<div class="s">ogni ${[x.em?x.em+" mesi":"",x.ek?nk(x.ek)+" km":""].filter(Boolean).join(" o ")}</div>`:""}</div>
-  <div class="right"><span class="chip ${s.st}">${L[s.st]}</span><div class="s">${s.left.join(" · ")}</div><button class="done" data-done="${i}">✔ Fatto</button></div></div>`).join("")||'<p class="sm">Nessuna scadenza: aggiungine una.</p>';
-  const hs=S.history.map((x,i)=>({x,i})).sort((a,b)=>b.x.d.localeCompare(a.x.d));
-  $("hl").innerHTML=hs.map(({x,i})=>`<div class="it h" data-eh="${i}"><div class="date"><b>${D(x.d).getDate()}</b><span>${D(x.d).toLocaleDateString("it-IT",{month:"short",year:"2-digit"})}</span></div>
-  <div class="main"><div class="t">${esc(x.t)}</div><div class="s">${x.km?nk(x.km)+" km":""}${x.km&&x.n?" · ":""}${esc(x.n)}</div></div><div class="price right">${eur(x.c)}</div></div>`).join("")||'<p class="sm">Ancora nessun intervento.</p>';
-  const y=new Date().getFullYear(),tot=S.history.reduce((a,h)=>a+(+h.c||0),0),ty=S.history.filter(h=>h.d.startsWith(y)).reduce((a,h)=>a+(+h.c||0),0);
-  $("stat").innerHTML=`<div><b>${eur(tot)||"–"}</b><span>totale</span></div><div><b>${eur(ty)}</b><span>nel ${y}</span></div><div><b>${S.history.length}</b><span>interventi</span></div>`;
+  const kd=kmDt();$("km").innerHTML=`<small>Ultimo km registrato${kd?" · "+fs2(kd):""}</small>${nk(S.km)} km ✎`;
+  const t=cur?cur:view;$("ttl").textContent=cur?cur:T[view];
+  $("v").innerHTML=cur?detail(cur):({home,storico,prev,scheda,guida,imp}[view])();
+  [...$("tabs").children].forEach(b=>b.classList.toggle("on",b.dataset.t===view));
 }
-$("guide").innerHTML=GUIDE.map(g=>`<div class="g"><h3>${g[0]}</h3><div class="v"><em>Revisione (obbligatoria)</em>${g[1]}</div><div class="t2"><em>Tagliando</em>${g[2]}</div></div>`).join("");
-function form(title,fields,vals,cb,del){
+/* ---- form ---- */
+function form(title,fields,vals,cb,del,check){
   $("dt").textContent=title;
-  $("fields").innerHTML=fields.map(([k,l,t])=>`<label>${l}<input name="${k}" type="${t}" ${t==="number"?'step="any" inputmode="decimal"':""} value="${esc(vals[k]??"")}"></label>`).join("");
-  $("rm").hidden=!del;$("rm").onclick=()=>{if(confirm("Eliminare?")){del();save();render();$("dlg").close()}};
-  $("f").onsubmit=()=>{const o={};fields.forEach(([k,,t])=>{const v=$("f").elements[k].value;o[k]=t==="number"?(v===""?"":+v):v});cb(o);save();render()};
+  $("fields").innerHTML=fields.map(([k,l,t,o])=>`<label>${l}${t==="select"?`<select name="${k}">${o.map(v=>`<option ${v===vals[k]?"selected":""}>${v}</option>`).join("")}</select>`:`<input name="${k}" type="${t}" ${t==="number"?'step="any" inputmode="decimal"':""} value="${esc(vals[k]??"")}">`}</label>`).join("");
+  $("rm").hidden=!del;$("rm").onclick=()=>{if(confirm("Eliminare?")){$("dlg").close();run(del)}};
+  $("f").onsubmit=e=>{const o={};fields.forEach(([k,,t])=>{const v=$("f").elements[k].value;o[k]=t==="number"?(v===""?null:+v):v});const m=check&&check(o);if(m){e.preventDefault();alert(m);return}run(()=>cb(o))};
   $("dlg").showModal();
 }
-const HF=[["d","Data","date"],["km","Km (facoltativo)","number"],["t","Intervento","text"],["c","Spesa totale in €","number"],["n","Note","text"]];
-const DF=[["n","Cosa","text"],["date","Scade il","date"],["km","Scade ai km","number"],["em","Si ripete ogni (mesi)","number"],["ek","Si ripete ogni (km)","number"]];
-$("cancel").onclick=()=>$("dlg").close();
-$("addH").onclick=()=>form("Nuovo intervento",HF,{d:today(),km:S.km},o=>{if(o.t)S.history.push(o)});
-$("addD").onclick=()=>form("Nuova scadenza",DF,{},o=>{if(o.n)S.deadlines.push(o)});
-$("setkm").onclick=()=>{const v=prompt("Km attuali dell’auto:",S.km);if(v!==null&&+v>0){S.km=+v;save();render()}};
+const IF=[["data","Data","date"],["cat","Tipo","select",[...CATS,"Altro"]],["descr","Cosa è stato fatto","text"],["km","Km al momento del lavoro","number"],["manodopera","Spesa manodopera €","number"],["materiale","Spesa materiale €","number"],["luogo","Dove / chi lo ha fatto","text"],["note","Note","text"]];
+function addItem(cat){
+  form("Nuovo intervento",IF,{data:today(),cat:cat||"Tagliando",km:""},async o=>{
+    if(!o.descr)o.descr=o.cat;await putItem(o);
+    if(S.cfg[o.cat]){delete S.cfg[o.cat].next;delete S.cfg[o.cat].nextKm}
+    if(o.km&&o.km>S.km)setKm(o.km,o.data);await saveCfg()},null,needKm);
+}
+const needKm=o=>KMC.includes(o.cat)&&!o.km?"Inserisci i km del contachilometri al momento del lavoro: servono per calcolare quando scade il prossimo.":"";
 document.addEventListener("click",e=>{
-  const dn=e.target.closest("[data-done]");
-  if(dn){const x=S.deadlines[+dn.dataset.done];
-    form("Fatto: "+x.n,[["d","Data","date"],["km","Km","number"],["c","Spesa totale in €","number"],["n","Note","text"]],{d:today(),km:S.km},o=>{
-      S.history.push({d:o.d,km:o.km,t:x.n,c:o.c,n:o.n});
-      if(o.km&&o.km>S.km)S.km=o.km;
-      if(x.em)x.date=addM(o.d,+x.em);
-      if(x.ek&&o.km)x.km=o.km+ +x.ek;});return}
-  const ed=e.target.closest("[data-ed]");
-  if(ed){const i=+ed.dataset.ed;form("Modifica scadenza",DF,S.deadlines[i],o=>S.deadlines[i]=o,()=>S.deadlines.splice(i,1));return}
-  const eh=e.target.closest("[data-eh]");
-  if(eh){const i=+eh.dataset.eh;form("Modifica intervento",HF,S.history[i],o=>S.history[i]=o,()=>S.history.splice(i,1))}
+  const g=s=>e.target.closest(s);let el;
+  if(el=g("[data-t]")){view=el.dataset.t;cur=null;render();scrollTo(0,0)}
+  else if(g("[data-back]")){cur=null;render()}
+  else if(g("[data-sch]")){const c=sch();form("Dati auto",FL,c.fields||{},o=>saveSch({...c,fields:o}))}
+  else if(g("[data-addpart]")){const c=sch();form("Nuovo ricambio",PF,{},o=>{if(!o.n)return;return saveSch({...c,parts:[...c.parts,o]})})}
+  else if(el=g("[data-part]")){const c=sch(),i=+el.dataset.part;form("Modifica ricambio",PF,c.parts[i],o=>saveSch({...c,parts:c.parts.map((p,j)=>j===i?o:p)}),()=>saveSch({...c,parts:c.parts.filter((p,j)=>j!==i)}))}
+  else if(el=g("[data-copy]")){const t=el.textContent;navigator.clipboard?.writeText(el.dataset.copy).then(()=>{el.textContent="Copiato ✓";setTimeout(()=>el.textContent=t,1000)}).catch(()=>alert(el.dataset.copy))}
+  else if(el=g("[data-fy]")){fy+=+el.dataset.fy;render()}
+  else if(g("[data-kmy]")){const v=prompt("Km percorsi in un anno:",kmYear());if(v!==null&&+v>0){S.cfg.kmYear=+v;run(saveCfg)}}
+  else if(el=g("[data-rule]")){const r=RULES.find(x=>x.n===el.dataset.rule),o=(S.cfg.rules||{})[r.n]||{};form("Intervallo: "+r.n,[["em","Si ripete ogni (mesi)","number"],["ek","Si ripete ogni (km)","number"]],{em:o.em??r.em,ek:o.ek??r.ek},async v=>{S.cfg.rules={...(S.cfg.rules||{}),[r.n]:{em:v.em,ek:v.ek}};await saveCfg()})}
+  else if(el=g("[data-link]")){const k=el.dataset.link,lk=S.cfg.links||{};form("Link: "+k,[["url","Link Amazon o altro sito","url"]],{url:lk[k]||""},async v=>{const u=(v.url||"").trim();if(u&&!/^https?:\/\//i.test(u))throw new Error("Il link deve iniziare con http:// o https://");S.cfg.links={...lk,[k]:u};await saveCfg()})}
+  else if(g("[data-reg]")){
+    const f=[["data","Data","date"],["km","Km","number"],["luogo","Dove / chi lo ha fatto","text"]];COMP.forEach((p,i)=>{f.push(["p"+i,p.k+" · articolo €","number"],["m"+i,p.k+" · manodopera €","number"])});
+    form("Registra tagliando",f,{data:today(),km:""},async o=>{
+      const cs=COMP.map((p,i)=>({n:p.k,p:o["p"+i]||0,m:o["m"+i]||0,has:o["p"+i]!=null||o["m"+i]!=null})).filter(c=>c.has).map(({has,...c})=>c);
+      await putItem({data:o.data,cat:"Tagliando",descr:"Tagliando",km:o.km,luogo:o.luogo,note:"",componenti:cs,materiale:cs.reduce((a,c)=>a+c.p,0),manodopera:cs.reduce((a,c)=>a+c.m,0)});
+      if(S.cfg.Tagliando){delete S.cfg.Tagliando.next;delete S.cfg.Tagliando.nextKm}
+      if(o.km&&o.km>S.km)setKm(o.km,o.data);await saveCfg()},null,o=>needKm({...o,cat:"Tagliando"}))}
+  else if(el=g("[data-add]"))addItem(el.dataset.add)
+  else if(g("[data-cfg]")){const c=S.cfg[cur]||{},d=calc(cur);form("Scadenza "+cur+(d.multi?" · "+d.rule:""),[["next","Prossima scadenza","date"],["nextKm","Prossimi km","number"],["em","Si ripete ogni (mesi)","number"],["ek","Si ripete ogni (km)","number"]],{next:d.next,nextKm:d.nextKm,em:d.c.em,ek:d.c.ek},async o=>{S.cfg[cur]={...c,next:o.next===d.next?c.next:(o.next||null),nextKm:o.nextKm===d.nextKm?c.nextKm:o.nextKm};S.cfg.rules={...(S.cfg.rules||{}),[d.rule]:{em:o.em,ek:o.ek}};await saveCfg()})}
+  else if(el=g("[data-id]")){const id=el.dataset.id,i=S.items.find(x=>x.id==id);form("Modifica",IF,i,o=>putItem(o,id),()=>delItem(id))}
+  else if(el=g("[data-cat]")){cur=el.dataset.cat;render();scrollTo(0,0)}
+  else if(g("#km")){const v=prompt("Ultimo chilometraggio registrato (dal contachilometri):",S.km);if(v!==null&&+v>0){setKm(+v);run(saveCfg)}}
+  else if(el=g("[data-act]"))act(el.dataset.act);
 });
-[...$("tabs").children].forEach((b,i)=>b.onclick=()=>{[...$("tabs").children].forEach((x,j)=>{x.classList.toggle("on",i===j);$("p"+j).hidden=i!==j});scrollTo(0,0)});
-$("exp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:"application/json"}));a.download="libretto-auto-"+today()+".json";a.click()};
-$("imp").onclick=()=>$("file").click();
-$("file").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const o=JSON.parse(t);if(!o.history||!o.deadlines)throw 0;S=o;save();render()}catch(x){alert("File non valido.")}})};
-render();
+async function act(a){
+  if(a==="conn"){const u=$("su").value.trim(),k=$("sk").value.trim();if(!u||!k)return alert("Inserisci URL e chiave.");saveLocal();sb={url:u,key:k};localStorage.setItem(SBK,JSON.stringify(sb));await load();render()}
+  if(a==="local"){sb=null;localStorage.removeItem(SBK);await load();render()}
+  if(a==="up"){let o;try{o=JSON.parse(localStorage.getItem(LS))}catch(e){}if(!o||!o.items)return alert("Nessun dato locale.");
+    if(!confirm("Caricare "+o.items.length+" interventi su Supabase?"))return;
+    run(async()=>{const rows=o.items.map(({id,...r})=>r);await req("interventi",{method:"POST",body:JSON.stringify(rows)});S.km=o.km;S.kmDate=o.kmDate;S.cfg=o.cfg||{};await saveCfg();await load()})}
+  if(a==="sql"){try{await navigator.clipboard.writeText(SQL);alert("Copiato.")}catch(e){alert("Copia non riuscita: seleziona il testo a mano.")}}
+  if(a==="exp"){const l=document.createElement("a");l.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:"application/json"}));l.download="auto-"+today()+".json";l.click()}
+  if(a==="imp")$("file").click();
+}
+document.addEventListener("change",e=>{if(e.target.id!=="file")return;const f=e.target.files[0];if(!f)return;
+  f.text().then(t=>{try{const o=JSON.parse(t);if(!o.items)throw 0;S=o;if(!sb)saveLocal();render()}catch(x){alert("File non valido.")}})});
+$("cancel").onclick=()=>$("dlg").close();
+load().then(render);
 </script>
 </body>
 </html>
