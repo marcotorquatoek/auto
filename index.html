@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Auto · versione 3.0 -->
+<!-- Auto · versione 3.5 -->
 <html lang="it">
 <head>
 <meta charset="utf-8">
@@ -135,7 +135,8 @@ nav div{border-radius:20px;padding:4px;max-width:380px}nav button{padding:5px 2p
 .wt{border-bottom:1px solid var(--line)}.wt:last-child{border:0}
 .wt summary{list-style:none;display:flex;gap:10px;align-items:center;padding:8px 12px;cursor:pointer}.wt summary::-webkit-details-marker{display:none}
 .wt .ico{width:28px;height:28px;font-size:.9rem;border-radius:8px;background:var(--ns)}.wt .nm{display:block;font-size:.88rem;font-weight:650}.wt .s{display:block;font-size:.7rem}
-.wt .ar{color:var(--mute);transition:transform .2s}.wt[open] .ar{transform:rotate(90deg)}.wt p{margin:0;padding:0 12px 10px 50px;font-size:.78rem;color:var(--mute);line-height:1.45}
+.wtag{flex:none;font-size:.66rem;font-weight:700;padding:3px 8px;border-radius:99px;white-space:nowrap}.wtag.r{background:var(--rs);color:var(--r)}.wtag.a{background:var(--as);color:var(--a)}.wtag.k{background:var(--gs);color:var(--g)}.wtag.n{background:var(--ns);color:var(--n)}
+.wb{padding:0 12px 10px 50px;font-size:.76rem;color:var(--mute);line-height:1.5}.wb b{color:var(--ink);font-weight:600}.wb p{margin:4px 0 8px}.wb .btn{padding:5px 12px;font-size:.75rem}
 #fields{display:flex;flex-wrap:wrap;gap:0 8px}#fields label{flex:1 1 100%}#fields label.half{flex:1 1 40%}
 .fh{flex:1 1 100%;margin-top:16px;padding-top:10px;border-top:1px solid var(--line);font-size:.88rem;display:flex;justify-content:space-between;gap:8px;align-items:baseline}.fh span{color:var(--mute);font-size:.7rem;text-align:right}
 .dl{font-size:.6rem;font-weight:700}.dl.up{color:var(--r)}.dl.dn{color:var(--g)}
@@ -144,7 +145,7 @@ nav div{border-radius:20px;padding:4px;max-width:380px}nav button{padding:5px 2p
 </head>
 <body>
 <div class="app">
-  <div class="head"><div class="hl"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f6bff"/><stop offset="1" stop-color="#7a3cff"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#g)"/><path d="M15 62V53q0-4 4-5l9-2 8-11q2-3 6-3h19q4 0 6 3l9 11 8 2q4 1 4 5v9q0 3-3 3H18q-3 0-3-3z" fill="#fff"/><path d="M36 45l6-8h12v8zM60 45V37h4q2 0 3 2l5 6z" fill="#5a63ff"/><circle cx="33" cy="66" r="9" fill="#1b1f3a"/><circle cx="69" cy="66" r="9" fill="#1b1f3a"/><circle cx="33" cy="66" r="4" fill="#e9edff"/><circle cx="69" cy="66" r="4" fill="#e9edff"/></svg><div class="tw"><h1 id="ttl">Riepilogo</h1><span class="ver" id="ver">v3.0</span></div></div></div>
+  <div class="head"><div class="hl"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f6bff"/><stop offset="1" stop-color="#7a3cff"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#g)"/><path d="M15 62V53q0-4 4-5l9-2 8-11q2-3 6-3h19q4 0 6 3l9 11 8 2q4 1 4 5v9q0 3-3 3H18q-3 0-3-3z" fill="#fff"/><path d="M36 45l6-8h12v8zM60 45V37h4q2 0 3 2l5 6z" fill="#5a63ff"/><circle cx="33" cy="66" r="9" fill="#1b1f3a"/><circle cx="69" cy="66" r="9" fill="#1b1f3a"/><circle cx="33" cy="66" r="4" fill="#e9edff"/><circle cx="69" cy="66" r="4" fill="#e9edff"/></svg><div class="tw"><h1 id="ttl">Riepilogo</h1><span class="ver" id="ver">v3.5</span></div></div></div>
   <button class="kmb" id="km"></button>
   <div id="v"></div>
 </div>
@@ -172,6 +173,10 @@ const COMP=[
 {k:"Filtro abitacolo",iv:"Ogni anno · ~15–20.000 km"},
 {k:"Filtro aria",iv:"Ad ogni tagliando · ogni anno"},
 {k:"Filtro gasolio",iv:"Ogni 2 tagliandi · ~40–60.000 km"},
+{k:"Liquido freni DOT 4",iv:"Ogni 2 anni · spurgo, ~1 litro"},
+{k:"Liquido refrigerante",iv:"Controllo e rabbocco ad ogni tagliando"},
+{k:"Lavavetri",iv:"Controllo e rabbocco ad ogni tagliando"},
+{k:"AdBlue",iv:"Rabbocco se serve (solo se c’è il tappo blu)"},
 {k:"Carter",iv:"Ad ogni cambio olio (tappo/guarnizione)"},
 {k:"Smaltimento",iv:"Ad ogni tagliando"}];
 const GUIDE=[
@@ -204,7 +209,7 @@ const TAG25=[
 {n:"Carter",p:0,m:2,t:""},{n:"Smaltimento",p:0,m:3,t:"Smaltimento rifiuti"}];
 const seed=()=>({mig:1,km:0,kmDate:null,cfg:{noPay:{Assicurazione:true},m2:1},items:[]});
 /* ===== VERSIONE E SUPABASE: incolla qui URL e chiave anon ===== */
-const VERSION="3.0";
+const VERSION="3.5";
 const SB_URL="https://zdwzombpaixkcryfpkxg.supabase.co";   // es. https://xxxx.supabase.co
 const SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpkd3pvbWJwYWl4a2NyeWZwa3hnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE3MzczMTAsImV4cCI6MjA5NzMxMzMxMH0.ttAPvk-kV_BWC8RH43eVNXsN6HglLIQhp0rieWwjGPw";    // Project Settings → API → anon public
 const FIXED=/^https:\/\//.test(SB_URL)&&SB_KEY.length>20;
@@ -295,14 +300,31 @@ const hum=d=>{const a=Math.abs(d);return a<=60?a+" g":a<=1095?Math.round(a/30.4)
 const gl=its=>{const ln=(t,i)=>`<div class="s">${t} <b>${i?fs2(i.data):"–"}</b> · <b>${i?eur(tot(i)):"–"}</b>${i&&i.km?` · <b>${nk(i.km)} km</b>`:""}</div>`;
   return ln("Ultimo cambio gomme:",its.find(i=>!/invers/i.test(i.descr||"")))+ln("Ultima inversione:",its.find(i=>/invers/i.test(i.descr||"")))};
 const WATCH=[
-["💧","Liquido freni","ogni 2 anni · 50–90 €","È l’unico che farei subito. Assorbe umidità e frena peggio. Si fa con il prossimo tagliando."],
-["🔋","Batteria","150–250 €","A 8 anni, se è l’originale, è a fine vita. Il test è gratuito nei centri, meglio farlo prima dell’inverno. Con lo Stop&Start costa di più."],
-["⚙️","Cinghia di distribuzione","175.000 km o 10 anni · 450–800 €","Il limite di tempo cade nel 2028. Kit con pompa acqua. È la spesa grossa da mettere in conto per il 2028."],
-["🔗","Cinghia servizi","100–200 €","Si controlla a ogni tagliando e si cambia se è crepata o rumorosa. Conviene farla insieme alla distribuzione perché la manodopera si sovrappone."],
-["🛞","Freni posteriori","controllare","Sulla 208 diesel di solito dietro ci sono i tamburi, non i dischi: dischi e pastiglie posteriori potrebbero non esistere. Guarda le ruote o il libretto prima di pagare. Le ganasce durano molto, anche oltre 100.000 km."],
-["🔩","Ammortizzatori","controllo · 300–600 € per asse","A 103.000 km fai solo un controllo (perdite d’olio, rumori)."],
-["🧽","Tergicristalli","10–20 €","Li cambi tu."]];
-const watch=()=>`<div class="sec"><h2>Da tenere d’occhio</h2></div><div class="list">${WATCH.map(w=>`<details class="wt"><summary><span class="ico">${w[0]}</span><span class="grow"><span class="nm">${w[1]}</span><span class="s">${w[2]}</span></span><span class="ar">›</span></summary><p>${w[3]}</p></details>`).join("")}</div><p class="sub" style="margin:0 4px">Mai fatti finora. Indicazioni generali: controlla il libretto e chiedi un preventivo.</p>`;
+{i:"💧",n:"Liquido freni",re:/liquido freni|spurgo|olio freni/i,em:24,cost:"50–90 €",lab:"Da fare",t:"Assorbe umidità e frena peggio. Si fa insieme al tagliando."},
+{i:"🔋",n:"Batteria",re:/batteri/i,em:60,cost:"150–250 €",lab:"Da controllare",t:"Dopo 5–6 anni è a fine vita. Il test è gratuito nei centri: fallo prima del freddo. Con lo Stop&Start costa di più."},
+{i:"⚙️",n:"Cinghia di distribuzione",re:/distribuz/i,em:120,ek:175000,cost:"450–800 €",lab:"Da fare",t:"Kit con pompa acqua. Se si rompe danneggia il motore: è la spesa grossa da mettere in conto."},
+{i:"🔗",n:"Cinghia servizi",re:/cinghia serviz|cinghia accessori|poly/i,em:72,ek:125000,cost:"100–200 €",lab:"Da valutare",t:"Norauto: ogni 6 anni o 125.000 km. Si controlla a ogni tagliando; conviene cambiarla insieme alla distribuzione, la manodopera si sovrappone."},
+{i:"🛞",n:"Freni posteriori",re:/posterior.*(fren|pastigl|disch|ganasc)|ganasc|tambur/i,cost:"da verificare",chk:"Controlla al tagliando",t:"Sulla 208 diesel di solito dietro ci sono i tamburi, non i dischi. Guarda le ruote o il libretto prima di pagare. Le ganasce durano anche oltre 100.000 km."},
+{i:"🔩",n:"Ammortizzatori",re:/ammortizz/i,ek:100000,cost:"300–600 € per asse",lab:"Controllo",t:"Oltre i 100.000 km fai controllare perdite d’olio e rumori. Si cambiano solo se servono."},
+{i:"🧽",n:"Tergicristalli",re:/tergi/i,em:24,cost:"10–30 €",lab:"Da cambiare",t:"Ogni 2 anni, o prima se lasciano righe. Li cambi tu."}];
+const immD=()=>(sch().fields||{}).imm||"2018-01-01";
+function wst(w){
+  const last=S.items.filter(i=>w.re.test(i.descr||"")||w.re.test(i.note||"")||(i.componenti||[]).some(c=>w.re.test(c.n))).sort((a,b)=>b.data.localeCompare(a.data))[0];
+  const base=last?last.data:immD();let dd=null,km=null;
+  if(w.em)dd=addM(base,w.em);
+  if(w.ek&&(!last||last.km))km=(last?last.km:0)+w.ek;
+  const dl=dd?dleft(dd):null,kl=km!=null?km-S.km:null;
+  let st="n",tag=w.chk||"Da controllare";
+  if(dl!==null||kl!==null){
+    if((dl!==null&&dl<0)||(kl!==null&&kl<0)){st="r";tag=w.lab||"Da fare"}
+    else if((dl!==null&&dl<=60)||(kl!==null&&kl<=3000)){st="a";tag="Presto"}
+    else{st="k";tag=dd?"Entro "+D(dd).toLocaleDateString("it-IT",{month:"short",year:"numeric"}):"Ok"}}
+  const due=[dd?fd(dd):"",km!=null?nk(km)+" km":""].filter(Boolean).join(" o ");
+  return{last,st,tag,due,dl,kl};
+}
+const watch=()=>`<div class="sec"><h2>Da tenere d’occhio</h2></div><div class="list">${WATCH.map((w,ix)=>{const x=wst(w);
+  return `<details class="wt"><summary><span class="ico">${w.i}</span><span class="grow"><span class="nm">${w.n}</span><span class="s">${x.last?"Ultimo "+fs2(x.last.data):"Mai registrato"} · ${w.cost}</span></span><span class="wtag ${x.st}">${x.tag}</span></summary>
+  <div class="wb"><div>${x.last?`Ultimo: <b>${fd(x.last.data)}</b> · ${esc(x.last.descr||"")}`:"Mai registrato nello storico"+(w.em||w.ek?" (conto dall’immatricolazione)":"")}</div>${x.due?`<div>Scadenza: <b>${x.due}</b>${x.dl!==null&&x.dl<0?` · scaduto da ${hum(x.dl)}`:""}${x.kl!==null&&x.kl<0?` · oltre di ${nk(-x.kl)} km`:""}</div>`:""}<p>${w.t}</p><button class="btn g" data-wadd="${ix}">+ Segna come fatto</button></div></details>`}).join("")}</div><p class="sub" style="margin:0 4px">Le date vengono dallo Storico. Indicazioni generali: controlla il libretto e chiedi un preventivo.</p>`;
 function home(){
   const all=CATS.map(c=>({c,x:calc(c)})),X=Object.fromEntries(all.map(o=>[o.c,o.x])),np=S.cfg.noPay||{};
   const act=all.filter(o=>!np[o.c]||true);
@@ -353,7 +375,8 @@ const NOBUY=["Carter","Smaltimento"];
 function shopList(){
   const pl=tagPlan(),lk=S.cfg.links||{},sh=S.cfg.shop||{},parts=sch().parts||[];
   const need=[],skip=[];
-  COMP.filter(p=>!NOBUY.includes(p.k)).forEach(p=>{const q=pl[p.k],n=!q||(q.since+1)%(EVERY[p.k]||1)===0;
+  const nt=calc("Tagliando").next,lf=wst(WATCH[0]).last,lfd=lf?addM(lf.data,24):null;
+  COMP.filter(p=>!NOBUY.includes(p.k)).forEach(p=>{const q=pl[p.k],n=p.k==="Liquido freni DOT 4"?(!lfd||!nt||lfd<=addM(nt,2)):(!q||(q.since+1)%(EVERY[p.k]||1)===0);
     let pr=null;S.items.filter(i=>i.cat==="Tagliando"&&i.componenti).sort((a,b)=>b.data.localeCompare(a.data)).some(i=>{const c=i.componenti.find(x=>x.n.toLowerCase().startsWith(p.k.toLowerCase()));if(c&&+c.p){pr=+c.p;return true}});
     const pt=parts.find(x=>x.n.toLowerCase()===p.k.toLowerCase())||{};
     (n?need:skip).push({k:p.k,pr,url:lk[p.k]||pt.url||"",code:pt.code||"",on:!!sh[p.k]})});
@@ -367,7 +390,7 @@ function shopBox(){
   h+=s.need.map(x=>{const ok=/^https?:\/\//i.test(x.url);return `<div class="ck ${x.on?"on":""}"><button class="cb ${x.on?"on":""}" data-shop="${esc(x.k)}" aria-label="Preso">${x.on?"✓":""}</button><div class="grow"><div class="t" style="font-weight:650">${esc(x.k)}</div>
     <div class="s">${x.pr?"Ultima volta "+eur(x.pr):"prezzo non registrato"}${x.code?` · <span class="code" data-copy="${esc(x.code)}" style="margin:0;padding:1px 7px;font-size:.8rem">${esc(x.code)} ⧉</span>`:""}</div>
     <div class="lk">${ok?`<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">🛒 Apri link</a>`:""}<button data-link="${esc(x.k)}">${ok?"✎ Link":"＋ Aggiungi link"}</button></div></div></div>`}).join("");
-  if(s.skip.length)h+=`<p class="sub" style="margin:10px 0 0">Non servono stavolta: ${s.skip.map(x=>x.k.toLowerCase()).join(", ")} (si cambia ogni 2 tagliandi).</p>`;
+  if(s.skip.length)h+=`<p class="sub" style="margin:10px 0 0">Non servono stavolta: ${s.skip.map(x=>x.k.toLowerCase()).join(", ")} (non è ancora il momento).</p>`;
   return h+`<p class="sub" style="margin:6px 0 0">Quando registri il tagliando la lista si azzera da sola.</p></div>`;
 }
 function storico(){
@@ -423,7 +446,8 @@ const RULES=[
 {n:"Pastiglie freni",cat:"Pastiglie freni",ek:30000},
 {n:"Dischi freni",cat:"Dischi freni",ek:70000},
 {n:"Cambio gomme",cat:"Gomme",re:/^(?!.*invers)/i,ek:40000,em:72},
-{n:"Inversione gomme",cat:"Gomme",re:/invers/i,em:12,ek:20000}];
+{n:"Inversione gomme",cat:"Gomme",re:/invers/i,em:12,ek:20000},
+{n:"Cinghia distribuzione",cat:"Altro",re:/distribuz/i,em:120,ek:175000,imm:1,est:625,early:3}];
 const addD=(s,n)=>{const d=D(s);d.setDate(d.getDate()+Math.round(n));return d.toISOString().slice(0,10)};
 function kmYear(){
   if(S.cfg.kmYear)return S.cfg.kmYear;
@@ -431,7 +455,7 @@ function kmYear(){
   if(p.length<2)return 15000;const f=p[0],l=p[p.length-1],d=(D(l.data)-D(f.data))/864e5;
   return d>60&&l.km>f.km?Math.round((l.km-f.km)/d*365):15000;
 }
-const EVERY={"Olio 5W-30":1,"Filtro olio":1,"Filtro abitacolo":1,"Filtro aria":1,"Filtro gasolio":2,"Carter":1,"Smaltimento":1};
+const EVERY={"Olio 5W-30":1,"Filtro olio":1,"Filtro abitacolo":1,"Filtro aria":1,"Filtro gasolio":2,"Liquido freni DOT 4":1,"Liquido refrigerante":1,"Lavavetri":1,"AdBlue":1,"Carter":1,"Smaltimento":1};
 function tagPlan(){
   const ts=S.items.filter(i=>i.cat==="Tagliando").sort((a,b)=>b.data.localeCompare(a.data)),pl={};
   ts.forEach((i,ix)=>(i.componenti||[]).forEach(c=>{const k=Object.keys(EVERY).find(n=>c.n.toLowerCase().startsWith(n.toLowerCase()));if(k&&!pl[k])pl[k]={c:(+c.p||0)+(+c.m||0),since:ix}}));
@@ -441,11 +465,12 @@ function tagCost(k){const pl=tagPlan();if(!Object.keys(pl).length)return null;le
 function fcast(r){
   const em=ivl(r,"em"),ek=ivl(r,"ek"),ky=kmYear()/365;
   const its=S.items.filter(i=>i.cat===r.cat&&(!r.re||r.re.test(i.descr||""))).sort((a,b)=>b.data.localeCompare(a.data));
-  const last=its[0],pr=its.find(i=>tot(i)!=null),price=pr?tot(pr):null;
+  const last=its[0],pr=its.find(i=>tot(i)!=null),price=pr?tot(pr):(r.est??null);
   const cost=k=>(r.n==="Tagliando"&&tagCost(k))||{c:price,exc:[]};
   const step=d=>{const c=[];if(em)c.push(addM(d,em));if(ek)c.push(addD(d,ek/ky));return c.length?c.sort()[0]:null};
   const c=S.cfg[r.cat]||{};let next=null;
   if(r.n===r.cat&&(c.next||c.nextKm))next=c.next||addD(today(),(c.nextKm-S.km)/ky);
+  else if(!last&&r.imm){const cs=[];if(em)cs.push(addM(immD(),em));if(ek)cs.push(addD(today(),(ek-S.km)/ky));next=cs.sort()[0]||null;if(next&&r.early)next=addM(next,-r.early)}
   else if(last){const cs=[];if(em)cs.push(addM(last.data,em));if(ek&&last.km)cs.push(addD(today(),(last.km+ek-S.km)/ky));next=cs.sort()[0]||null}
   let idx=0;const pc=()=>cost(++idx);
   const ev=[];let late=null,d=next,k=0;
@@ -457,15 +482,15 @@ const fcY=y=>{const o=(S.cfg.fc||{})[y]||{};return{off:o.off||{},price:o.price||
 async function saveFcY(y,o){S.cfg.fc={...(S.cfg.fc||{}),[y]:o};await saveCfg()}
 function prev(){
   const np=S.cfg.noPay||{},F=RULES.filter(r=>!np[r.cat]).map(fcast),yr=String(fy),Y=fcY(yr);
-  F.forEach(f=>{const p=Y.price[f.r.n];if(p!=null)f.ev.forEach(e=>{e.c=p;e.exc=[]})});
+  F.forEach(f=>{const p=Y.price[f.r.n];if(p!=null)f.ev.forEach(e=>{e.c=p;e.exc=[]});if(p!=null&&!f.ev.length&&!f.late)f.ev=[{d:null,c:p,exc:[]}]});
   const offL=F.filter(f=>f.ev.length&&Y.off[f.r.n]);
-  const inY=F.filter(f=>f.ev.length&&!Y.off[f.r.n]),late=F.filter(f=>f.late),none=F.filter(f=>!f.next),out=F.filter(f=>f.next&&!f.ev.length&&!f.late);
+  const inY=F.filter(f=>f.ev.length&&!Y.off[f.r.n]),late=F.filter(f=>f.late),none=F.filter(f=>!f.next&&!f.ev.length),out=F.filter(f=>f.next&&!f.ev.length&&!f.late);
   const sc=f=>f.ev.reduce((a,e)=>a+(e.c||0),0),tX=Y.extra.reduce((a,x)=>a+(+x.c||0),0);
   const tY=inY.reduce((a,f)=>a+sc(f),0)+tX,tL=late.reduce((a,f)=>a+(f.late.c||0),0),miss=inY.filter(f=>f.ev.some(e=>e.c==null)).length;
   const rule=f=>[f.em?"ogni "+f.em+" mesi":"",f.ek?"ogni "+nk(f.ek)+" km":""].filter(Boolean).join(" o ");
-  const row=(f,dt,extra)=>`<div class="pr" data-rule="${f.r.n}"><div class="ico">${ICON[f.r.cat]}</div><div class="grow"><div class="t" style="font-weight:650">${f.r.n}</div><div class="s">${dt}</div><div class="s">${Y.price[f.r.n]!=null?"✎ importo modificato a mano":rule(f)+(f.pr?" · prezzo come "+fd(f.pr.data):"")}</div></div><div class="price">${extra}</div></div>`;
+  const row=(f,dt,extra)=>`<div class="pr" data-rule="${f.r.n}"><div class="ico">${ICON[f.r.cat]}</div><div class="grow"><div class="t" style="font-weight:650">${f.r.n}</div><div class="s">${dt}</div><div class="s">${Y.price[f.r.n]!=null?"✎ importo modificato a mano":rule(f)+(f.pr?" · prezzo come "+fd(f.pr.data):f.r.est?" · stima media (450–800 €)":"")+(f.r.early&&!f.last?" · prevista qualche mese prima della scadenza":"")}</div></div><div class="price">${extra}</div></div>`;
   const am=f=>f.ev.every(e=>e.c==null)?'<span class="s">prezzo?</span>':eur(sc(f));
-  const dts=f=>f.ev.map(e=>fd(e.d)+(e.c!=null&&f.ev.length>1?" · "+eur(e.c):"")+(e.exc.length?`<br>senza ${e.exc.map(x=>x.toLowerCase()).join(", ")}`:"")).join("<br>");
+  const dts=f=>f.ev.map(e=>(e.d?fd(e.d):"forfait · data non ancora nota")+(e.c!=null&&f.ev.length>1?" · "+eur(e.c):"")+(e.exc.length?`<br>senza ${e.exc.map(x=>x.toLowerCase()).join(", ")}`:"")).join("<br>");
   let h=`<div class="box"><div class="yrs"><button data-fy="-1" ${fy<=new Date().getFullYear()?"disabled":""}>‹</button><b>${yr}</b><button data-fy="1">›</button></div>
   <div style="text-align:center;margin-top:8px"><div class="big">≈ ${eur(tY,0)}</div><div class="sub">spesa prevista nel ${yr} · circa <b>${eur(tY/12,0)}</b> al mese${miss?` · ${miss} voci senza prezzo`:""}</div>
   <div class="sub" style="margin-top:6px">Stima km: ~${nk(kmYear())} all’anno <button class="btn g" style="padding:3px 10px;font-size:.75rem" data-kmy>modifica</button></div></div></div>`;
@@ -473,7 +498,7 @@ function prev(){
   h+=`<div class="sec"><h2>Previste nel ${yr}</h2><button class="btn" data-fx="new">+ Voce</button></div><div class="box">`+(inY.map(f=>row(f,dts(f),am(f))).join("")+Y.extra.map((x,i)=>`<div class="pr" data-fx="${i}"><div class="ico">📝</div><div class="grow"><div class="t" style="font-weight:650">${esc(x.n)}</div><div class="s">${x.d?fd(x.d):"data non indicata"}${x.note?" · "+esc(x.note):""}</div><div class="s">voce aggiunta a mano</div></div><div class="price">${eur(x.c)}</div></div>`).join("")||'<p class="sub">Nessuna spesa prevista.</p>')+`</div><p class="sub">Tocca una voce per cambiare l’importo o toglierla dal ${yr}.</p>`;
   if(offL.length)h+=`<div class="sec"><h2>Tolte dal ${yr}</h2></div><div class="box">`+offL.map(f=>`<div class="pr" data-fon="${f.r.n}" style="opacity:.6"><div class="ico">${ICON[f.r.cat]}</div><div class="grow"><div class="t" style="font-weight:650;text-decoration:line-through">${f.r.n}</div><div class="s">tocca per rimetterla</div></div><div class="price">${am(f)}</div></div>`).join("")+`</div>`;
   if(out.length)h+=`<div class="sec"><h2>Non previste nel ${yr}</h2></div><div class="box">`+out.map(f=>row(f,"prossima: "+fd(f.nx||f.next),"–")).join("")+`</div>`;
-  if(none.length)h+=`<div class="sec"><h2>Da impostare</h2></div><div class="box">`+none.map(f=>row(f,f.last&&f.ek&&!f.last.km?"inserisci i km dell’ultimo lavoro (dallo Storico)":"nessuna data: registra un intervento o imposta la scadenza","")).join("")+`</div>`;
+  if(none.length)h+=`<div class="sec"><h2>Da impostare</h2></div><div class="box">`+none.map(f=>row(f,f.last&&f.ek&&!f.last.km?"inserisci i km dell’ultimo lavoro (dallo Storico)":"nessuna data: tocca per mettere un forfait nel "+yr,"")).join("")+`</div>`;
   return h+`<p class="sub">Il tagliando costa meno o più a seconda dei componenti da cambiare (es. filtro gasolio ogni 2 tagliandi). ${np.Assicurazione?"L’assicurazione della Peugeot è esclusa: la pagano i tuoi genitori. ":""}Non include imprevisti, carburante o interventi “Altro”.</p>`;
 }
 /* ---- scheda auto ---- */
@@ -516,9 +541,9 @@ const IF=v=>{const c=v.cat,f=[["data",NOKM.includes(c)?"Data pagamento":"Data","
   if(SIMPLE.includes(c))f.push(["spesa","Spesa totale €","number"]);else f.push(["manodopera","Manodopera €","number",null,"half"],["materiale","Materiale €","number",null,"half"],["spesa","Oppure solo il totale € (se non sai dividerlo)","number"]);
   f.push(["luogo",c.startsWith("Assicurazione")?"Compagnia / agenzia":"Dove / chi lo ha fatto","text"],["note","Note","text"]);return f};
 const fixSimple=o=>{if(SIMPLE.includes(o.cat)){o.manodopera=null;o.materiale=null;if(!o.descr)o.descr=o.cat}return o};
-function addItem(cat){
+function addItem(cat,pre){
   if(cat==="Tagliando")return tagForm(null);
-  form("Nuovo intervento",IF,{data:today(),cat:cat||"Altro",km:""},async o=>{
+  form("Nuovo intervento",IF,{data:today(),cat:cat||"Altro",km:"",...(pre||{})},async o=>{
     if(!o.descr)o.descr=o.cat;await putItem(fixSimple(o));
     if(S.cfg[o.cat]){delete S.cfg[o.cat].next;delete S.cfg[o.cat].nextKm}
     if(o.km&&o.km>S.km)setKm(o.km,o.data);await saveCfg()},null,needKm,(c,v)=>{if(c!=="Tagliando")return false;$("dlg").close();setTimeout(()=>tagForm(null,v),0);return true});
@@ -568,6 +593,7 @@ document.addEventListener("click",e=>{
   else if(el=g("[data-link]")){const k=el.dataset.link,lk=S.cfg.links||{};form("Link: "+k,[["url","Link Amazon o altro sito","url"]],{url:lk[k]||""},async v=>{const u=(v.url||"").trim();if(u&&!/^https?:\/\//i.test(u))throw new Error("Il link deve iniziare con http:// o https://");S.cfg.links={...lk,[k]:u};await saveCfg()})}
   else if(g("[data-reg]"))tagForm(null);
   else if(el=g("[data-add]"))addItem(el.dataset.add)
+  else if(el=g("[data-wadd]"))addItem("Altro",{descr:WATCH[+el.dataset.wadd].n})
   else if(g("[data-cfg]")){const c=S.cfg[cur]||{},d=calc(cur);form("Scadenza "+cur+(d.multi?" · "+d.rule:""),[["next","Prossima scadenza","date"],["nextKm","Prossimi km","number"],["em","Si ripete ogni (mesi)","number"],["ek","Si ripete ogni (km)","number"]],{next:d.next,nextKm:d.nextKm,em:d.c.em,ek:d.c.ek},async o=>{S.cfg[cur]={...c,next:o.next===d.next?c.next:(o.next||null),nextKm:o.nextKm===d.nextKm?c.nextKm:o.nextKm};S.cfg.rules={...(S.cfg.rules||{}),[d.rule]:{em:o.em,ek:o.ek}};await saveCfg()})}
   else if(el=g("[data-id]")){const id=el.dataset.id,i=S.items.find(x=>x.id==id);if(i.cat==="Tagliando"&&i.componenti&&i.componenti.length)return tagForm(i);form("Modifica",IF,{...i,spesa:i.spesa??(SIMPLE.includes(i.cat)?tot(i):null)},o=>putItem(fixSimple(o),id),()=>delItem(id))}
   else if(el=g("[data-cat]")){cur=el.dataset.cat;render();scrollTo(0,0)}
