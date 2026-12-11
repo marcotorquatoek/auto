@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Auto · versione 2.3 -->
+<!-- Auto · versione 2.4 -->
 <html lang="it">
 <head>
 <meta charset="utf-8">
@@ -98,11 +98,26 @@ input,select,textarea{font-size:16px!important;display:block;width:100%;margin-t
 .fr button{flex:1;padding:12px;border-radius:14px;border:0;font:650 1rem inherit;cursor:pointer}
 .ok{background:var(--acc);color:#fff}.no{background:var(--ns);color:var(--ink)}.del{background:var(--rs);color:var(--r);flex:none!important}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.head{margin-bottom:12px}.hl{flex:1}.logo{width:40px;height:40px;border-radius:11px}
+.tw{display:flex;align-items:center;gap:8px}
+.head h1{font-size:1.45rem;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ver{flex:none;font-size:.7rem;font-weight:700;color:var(--acc);background:var(--accs);padding:3px 8px;border-radius:99px}
+.kmb{display:flex;align-items:center;gap:12px;width:100%;border:0;background:var(--card);box-shadow:var(--sh);border-radius:18px;padding:11px 14px;margin-bottom:14px;text-align:left;color:var(--ink);font:inherit;cursor:pointer}
+.kmb .ki{width:38px;height:38px;border-radius:12px;background:var(--accs);color:var(--acc);display:grid;place-items:center;flex:none}
+.kmb small{display:block;color:var(--mute);font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.kmb b{font-size:1.3rem;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.kmb .kd{text-align:right;font-size:.78rem;color:var(--mute);line-height:1.35;flex:none}.kmb .kd u{text-decoration:none;color:var(--acc);font-weight:700}
+.chart svg{display:block;width:100%;height:auto}.chart text{font-size:10px;fill:var(--mute)}
+.ck{display:flex;gap:11px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)}.ck:last-child{border:0}
+.cb{width:26px;height:26px;border-radius:8px;border:2px solid var(--line);background:none;flex:none;cursor:pointer;color:#fff;font-weight:800;padding:0}
+.cb.on{background:var(--g);border-color:var(--g)}.ck.on .t{text-decoration:line-through;color:var(--mute)}
+.pb{height:8px;border-radius:99px;background:var(--ns);overflow:hidden;margin:8px 0 4px}.pb i{display:block;height:100%;background:var(--g);border-radius:99px}
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="head"><div class="hl"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f6bff"/><stop offset="1" stop-color="#7a3cff"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#g)"/><path d="M15 62V53q0-4 4-5l9-2 8-11q2-3 6-3h19q4 0 6 3l9 11 8 2q4 1 4 5v9q0 3-3 3H18q-3 0-3-3z" fill="#fff"/><path d="M36 45l6-8h12v8zM60 45V37h4q2 0 3 2l5 6z" fill="#5a63ff"/><circle cx="33" cy="66" r="9" fill="#1b1f3a"/><circle cx="69" cy="66" r="9" fill="#1b1f3a"/><circle cx="33" cy="66" r="4" fill="#e9edff"/><circle cx="69" cy="66" r="4" fill="#e9edff"/></svg><div><h1><span id="ttl">Riepilogo</span> <small id="ver" style="font-size:.8rem;font-weight:600;color:var(--mute);vertical-align:middle">v2.3</small></h1></div></div><button class="km" id="km"></button></div>
+  <div class="head"><div class="hl"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f6bff"/><stop offset="1" stop-color="#7a3cff"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#g)"/><path d="M15 62V53q0-4 4-5l9-2 8-11q2-3 6-3h19q4 0 6 3l9 11 8 2q4 1 4 5v9q0 3-3 3H18q-3 0-3-3z" fill="#fff"/><path d="M36 45l6-8h12v8zM60 45V37h4q2 0 3 2l5 6z" fill="#5a63ff"/><circle cx="33" cy="66" r="9" fill="#1b1f3a"/><circle cx="69" cy="66" r="9" fill="#1b1f3a"/><circle cx="33" cy="66" r="4" fill="#e9edff"/><circle cx="69" cy="66" r="4" fill="#e9edff"/></svg><div class="tw"><h1 id="ttl">Riepilogo</h1><span class="ver" id="ver">v2.4</span></div></div></div>
+  <button class="kmb" id="km"></button>
   <div id="v"></div>
 </div>
 <nav><div id="tabs">
@@ -161,7 +176,7 @@ const TAG25=[
 {n:"Carter",p:0,m:2,t:""},{n:"Smaltimento",p:0,m:3,t:"Smaltimento rifiuti"}];
 const seed=()=>({mig:1,km:0,kmDate:null,cfg:{noPay:{Assicurazione:true},m2:1},items:[]});
 /* ===== VERSIONE E SUPABASE: incolla qui URL e chiave anon ===== */
-const VERSION="2.3";
+const VERSION="2.4";
 const SB_URL="https://zdwzombpaixkcryfpkxg.supabase.co";   // es. https://xxxx.supabase.co
 const SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpkd3pvbWJwYWl4a2NyeWZwa3hnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE3MzczMTAsImV4cCI6MjA5NzMxMzMxMH0.ttAPvk-kV_BWC8RH43eVNXsN6HglLIQhp0rieWwjGPw";    // Project Settings → API → anon public
 const FIXED=/^https:\/\//.test(SB_URL)&&SB_KEY.length>20;
@@ -264,7 +279,7 @@ function home(){
     const tc=c==="Tagliando"?tagCost(1):null,pv=c==="Tagliando"?(tc?tc.c:(l&&tot(l))):null;
     return `<div class="lr ${x.st}" data-cat="${c}"><div class="ico">${ICON[c]}</div>
     <div class="grow"><div class="nm">${c}<button class="inf" data-info="${c}" aria-label="Info">i</button></div>${np[c]?'<div class="s wn">👪 Non a carico tuo: la pagano i tuoi genitori</div>':""}${ul}${mm(l)}
-    <div class="s">Prossimo${x.multi?" ("+x.rule.toLowerCase()+")":""} <b>${x.next?fs2(x.next):x.nextKm?"~"+nk(x.nextKm)+" km":"–"}</b>${pv?` · prev. <b>≈${eur(pv,0)}</b>`:""}</div>${x.miss.length?'<div class="s wn">⚠ Km del lavoro mancanti: tocca per inserirli</div>':""}</div>
+    <div class="s">Prossimo${x.multi?" ("+x.rule.toLowerCase()+")":""} <b>${x.next?fs2(x.next):x.nextKm?"~"+nk(x.nextKm)+" km":"–"}</b>${pv?` · prev. <b>≈${eur(pv,0)}</b>`:""}</div>${c==="Tagliando"?(()=>{const q=shopList(),n=q.need.length;return n?`<div class="s">🛒 Materiale <b>${q.done===n?"pronto ✓":q.done+"/"+n}</b></div>`:""})():""}${x.miss.length?'<div class="s wn">⚠ Km del lavoro mancanti: tocca per inserirli</div>':""}</div>
     <div class="rt"><div class="mv">${m}</div><div class="s">${m2||SL[x.st]}</div></div></div>`};
   return h+GR.map(g=>`<div class="list">${g.map(lr).join("")}</div>`).join("");
 }
@@ -275,9 +290,51 @@ function itemRow(i,showCat){
   <div class="s">${fd(i.data)}${showCat?" · "+esc(i.cat):""}${i.km?" · "+nk(i.km)+" km":""}</div>${i.luogo?`<div class="s">📍 ${esc(i.luogo)}</div>`:""}${b&&!cs?`<div class="s">${b}</div>`:""}${mm(i)}${i.note?`<div class="s">${esc(i.note)}</div>`:""}</div><div class="price" ${np?'style="color:var(--mute)"':""}>${t==null?"–":eur(t)}${np?'<div class="s">non a carico</div>':""}</div>${cs}</div>`;
 }
 const np0=i=>!(S.cfg.noPay||{})[i.cat];
+function kmChart(){
+  const m={};S.items.filter(i=>i.km&&i.data).forEach(i=>{m[i.data]=Math.max(m[i.data]||0,+i.km)});
+  if(S.km&&kmDt())m[kmDt()]=Math.max(m[kmDt()]||0,S.km);
+  const P=Object.entries(m).sort((a,b)=>a[0].localeCompare(b[0])).map(([d,k])=>({d,t:D(d).getTime(),k}));
+  if(P.length<2)return `<div class="box"><div class="nm">Chilometri</div><p class="sub">Servono almeno due interventi con i km per disegnare il grafico.</p></div>`;
+  const W=340,H=190,L=40,R=12,T=12,B=24,t0=P[0].t,t1=P[P.length-1].t;
+  let y0=Math.floor(Math.min(...P.map(p=>p.k))/10000)*10000,y1=Math.ceil(Math.max(...P.map(p=>p.k))/10000)*10000||y0+10000;
+  const X=t=>L+(t-t0)/(t1-t0||1)*(W-L-R),Y=k=>T+(1-(k-y0)/(y1-y0||1))*(H-T-B);
+  const st=Math.max(10000,Math.ceil((y1-y0)/4/10000)*10000);y1=y0+Math.ceil((y1-y0)/st)*st;let g="";
+  for(let v=y0;v<=y1;v+=st)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--line)"/><text x="${L-6}" y="${Y(v)+3}" text-anchor="end">${v/1000}k</text>`;
+  const ya=new Date(t0).getFullYear(),yb=new Date(t1).getFullYear();
+  for(let y=ya+1;y<=yb;y++){const x=X(new Date(y,0,1).getTime());g+=`<line x1="${x}" x2="${x}" y1="${T}" y2="${H-B}" style="stroke:var(--line);stroke-dasharray:3 3"/><text x="${x}" y="${H-8}" text-anchor="middle">${y}</text>`}
+  if(yb===ya)g+=`<text x="${L}" y="${H-8}">${fs2(P[0].d)}</text><text x="${W-R}" y="${H-8}" text-anchor="end">${fs2(P[P.length-1].d)}</text>`;
+  const ln=P.map((p,i)=>(i?"L":"M")+X(p.t).toFixed(1)+" "+Y(p.k).toFixed(1)).join(" ");
+  const ar=ln+` L${X(t1)} ${H-B} L${L} ${H-B} Z`;
+  const dots=P.map(p=>`<circle cx="${X(p.t)}" cy="${Y(p.k)}" r="3.5" style="fill:var(--card);stroke:var(--acc);stroke-width:2"><title>${fd(p.d)} · ${nk(p.k)} km</title></circle>`).join("");
+  const f=P[0],l=P[P.length-1],ay=Math.round((l.k-f.k)/((l.t-f.t)/864e5)*365);
+  return `<div class="box chart"><div class="nm">Chilometri</div><p class="sub" style="margin:2px 0 8px">Da ${fd(f.d)} a ${fd(l.d)}: <b>+${nk(l.k-f.k)} km</b> · circa <b>${nk(ay)} km/anno</b></p>
+  <svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--acc);stop-opacity:.25"/><stop offset="1" style="stop-color:var(--acc);stop-opacity:0"/></linearGradient></defs>${g}<path d="${ar}" fill="url(#ga)"/><path d="${ln}" style="fill:none;stroke:var(--acc);stroke-width:2.5;stroke-linejoin:round"/>${dots}</svg>
+  <p class="sub" style="margin:6px 0 0">Ogni punto è un intervento con i km registrati.</p></div>`;
+}
+const NOBUY=["Carter","Smaltimento"];
+function shopList(){
+  const pl=tagPlan(),lk=S.cfg.links||{},sh=S.cfg.shop||{},parts=sch().parts||[];
+  const need=[],skip=[];
+  COMP.filter(p=>!NOBUY.includes(p.k)).forEach(p=>{const q=pl[p.k],n=!q||(q.since+1)%(EVERY[p.k]||1)===0;
+    let pr=null;S.items.filter(i=>i.cat==="Tagliando"&&i.componenti).sort((a,b)=>b.data.localeCompare(a.data)).some(i=>{const c=i.componenti.find(x=>x.n.toLowerCase().startsWith(p.k.toLowerCase()));if(c&&+c.p){pr=+c.p;return true}});
+    const pt=parts.find(x=>x.n.toLowerCase()===p.k.toLowerCase())||{};
+    (n?need:skip).push({k:p.k,pr,url:lk[p.k]||pt.url||"",code:pt.code||"",on:!!sh[p.k]})});
+  return{need,skip,done:need.filter(x=>x.on).length};
+}
+function shopBox(){
+  const s=shopList(),n=s.need.length,tp=s.need.reduce((a,x)=>a+(x.pr||0),0),dp=s.need.filter(x=>!x.on).reduce((a,x)=>a+(x.pr||0),0);
+  let h=`<div class="sec"><h2>Materiale prossimo tagliando</h2>${s.done?'<button class="btn g" data-shopreset>Azzera</button>':""}</div><div class="box">
+  <div style="display:flex;justify-content:space-between;align-items:baseline"><b>${s.done===n&&n?"✅ Hai tutto, puoi andare":s.done+" di "+n+" pronti"}</b><span class="s">da comprare ≈ <b>${eur(dp,0)}</b> su ${eur(tp,0)}</span></div>
+  <div class="pb"><i style="width:${n?s.done/n*100:0}%"></i></div>`;
+  h+=s.need.map(x=>{const ok=/^https?:\/\//i.test(x.url);return `<div class="ck ${x.on?"on":""}"><button class="cb ${x.on?"on":""}" data-shop="${esc(x.k)}" aria-label="Preso">${x.on?"✓":""}</button><div class="grow"><div class="t" style="font-weight:650">${esc(x.k)}</div>
+    <div class="s">${x.pr?"Ultima volta "+eur(x.pr):"prezzo non registrato"}${x.code?` · <span class="code" data-copy="${esc(x.code)}" style="margin:0;padding:1px 7px;font-size:.8rem">${esc(x.code)} ⧉</span>`:""}</div>
+    <div class="lk">${ok?`<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">🛒 Apri link</a>`:""}<button data-link="${esc(x.k)}">${ok?"✎ Link":"＋ Aggiungi link"}</button></div></div></div>`}).join("");
+  if(s.skip.length)h+=`<p class="sub" style="margin:10px 0 0">Non servono stavolta: ${s.skip.map(x=>x.k.toLowerCase()).join(", ")} (si cambiano ogni 2 tagliandi).</p>`;
+  return h+`<p class="sub" style="margin:6px 0 0">Quando registri il tagliando la lista si azzera da sola.</p></div>`;
+}
 function storico(){
   const its=[...S.items].sort((a,b)=>b.data.localeCompare(a.data)),y=String(new Date().getFullYear());
-  let h=`<div class="kpi"><div><b>${eur(sum(its.filter(np0)),0)}</b><span>totale</span></div><div><b>${eur(its.filter(np0).reduce((a,i)=>a+(+i.manodopera||0),0),0)}</b><span>manodopera</span></div><div><b>${eur(its.filter(np0).reduce((a,i)=>a+(+i.materiale||0),0),0)}</b><span>materiale</span></div></div>
+  let h=kmChart()+`<div class="kpi"><div><b>${eur(sum(its.filter(np0)),0)}</b><span>totale</span></div><div><b>${eur(its.filter(np0).reduce((a,i)=>a+(+i.manodopera||0),0),0)}</b><span>manodopera</span></div><div><b>${eur(its.filter(np0).reduce((a,i)=>a+(+i.materiale||0),0),0)}</b><span>materiale</span></div></div>
   <div class="sec"><h2>Dal più recente</h2><button class="btn" data-add="">+ Nuovo</button></div>`,py="";
   its.forEach(i=>{const yy=i.data.slice(0,4);if(yy!==py){h+=`<div class="yr">${yy} · ${eur(sum(its.filter(x=>x.data.startsWith(yy)&&np0(x))),0)}</div>`;py=yy}h+=itemRow(i,true)});
   return h||'<p class="sub">Nessun intervento.</p>';
@@ -290,6 +347,7 @@ function detail(c){
   <div class="grid"><div><span>Prossima</span><b>${x.next?fd(x.next):"–"}</b></div><div><span>Prossimi km</span><b>${x.nextKm?nk(x.nextKm):"–"}</b></div><div><span>Manca</span><b>${x.left.join("<br>")||"–"}</b></div><div><span>Si ripete ogni</span><b>${[x.c.em?x.c.em+" mesi":"",x.c.ek?nk(x.c.ek)+" km":""].filter(Boolean).join(" / ")||"–"}</b></div></div>
   <button class="btn g" style="margin-top:14px" data-cfg>Modifica scadenza</button>${c==="Assicurazione"?`<button class="btn g" style="margin:14px 0 0 8px" data-nopay>${(S.cfg.noPay||{})[c]?"Segna come a carico mio":"Segna come non a carico"}</button>`:""}</div>`;
   if(c==="Tagliando"){
+    h+=shopBox();
     const lt=x.its.find(i=>i.componenti),lk=S.cfg.links||{};
     h+=`<div class="sec"><h2>Componenti</h2><button class="btn g" data-reg>+ Registra cambio</button></div><div class="box"><p class="sub" style="margin:0 0 6px">Frequenze indicative: verifica sempre il libretto di manutenzione.</p>
     <table class="cp"><colgroup><col style="width:52%"><col style="width:24%"><col style="width:24%"></colgroup><thead><tr><th>Componente</th><th>Articolo</th><th>Manodopera</th></tr></thead><tbody>`+COMP.map(p=>{
@@ -392,7 +450,7 @@ function scheda(){
 const PF=[["n","Ricambio","text"],["code","Codice","text"],["brand","Marca","text"],["note","Note (misura, quantità…)","text"],["url","Link Amazon o altro sito","url"]];
 const T={home:"Riepilogo",storico:"Storico",prev:"Previsione spese",scheda:"Scheda auto",guida:"Guida",imp:"Opzioni"};
 function render(){
-  const kd=kmDt();$("km").innerHTML=`<small>Ultimo km registrato${kd?" · "+fs2(kd):""}</small>${nk(S.km)} km ✎`;
+  const kd=kmDt();$("km").innerHTML=`<span class="ki"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/></svg></span><span class="grow"><small>Ultimo km registrato</small><b>${nk(S.km)} km</b></span><span class="kd">${kd?fs2(kd):"–"}<br><u>Aggiorna</u></span>`;
   $("ver").textContent="v"+VERSION;const t=cur?cur:view;$("ttl").textContent=cur?cur:T[view];
   $("v").innerHTML=cur?detail(cur):({home,storico,prev,scheda,guida,imp}[view])();
   [...$("tabs").children].forEach(b=>b.classList.toggle("on",b.dataset.t===view));
@@ -429,6 +487,8 @@ document.addEventListener("click",e=>{
     const ft=n=>n%12===0?(n/12===1?"anno":n/12+" anni"):n+" mesi";
     const ln=rs.map(r=>{const em=ivl(r,"em"),ek=ivl(r,"ek"),p=[em?"ogni "+ft(em):"",ek?"ogni "+nk(ek)+" km":""].filter(Boolean).join(" oppure ");return (rs.length>1?"<b>"+esc(r.n)+"</b>: ":"")+(p||"nessun intervallo")+(em&&ek?" (il primo che arriva)":"")});
     $("it").textContent=c;$("ib").innerHTML=`<p><b>Consigliato</b><br>${ln.join("<br>")}</p><p class="sub">${esc(INFO[c]||"")}</p>`;$("inf").showModal()}
+  else if(el=g("[data-shop]")){const k=el.dataset.shop;S.cfg.shop={...(S.cfg.shop||{}),[k]:!(S.cfg.shop||{})[k]};run(saveCfg)}
+  else if(g("[data-shopreset]")){if(confirm("Azzerare la lista del materiale?")){S.cfg.shop={};run(saveCfg)}}
   else if(g("[data-nopay]")){S.cfg.noPay={...(S.cfg.noPay||{}),[cur]:!(S.cfg.noPay||{})[cur]};run(saveCfg)}
   else if(g("[data-back]")){cur=null;render()}
   else if(g("[data-sch]")){const c=sch();form("Dati auto",FL,c.fields||{},o=>saveSch({...c,fields:o}))}
@@ -444,7 +504,7 @@ document.addEventListener("click",e=>{
     form("Registra tagliando",f,{data:today(),km:""},async o=>{
       const cs=COMP.map((p,i)=>({n:p.k,p:o["p"+i]||0,m:o["m"+i]||0,has:o["p"+i]!=null||o["m"+i]!=null})).filter(c=>c.has).map(({has,...c})=>c);
       await putItem({data:o.data,cat:"Tagliando",descr:"Tagliando",km:o.km,luogo:o.luogo,note:"",componenti:cs,materiale:cs.reduce((a,c)=>a+c.p,0),manodopera:cs.reduce((a,c)=>a+c.m,0)});
-      if(S.cfg.Tagliando){delete S.cfg.Tagliando.next;delete S.cfg.Tagliando.nextKm}
+      if(S.cfg.Tagliando){delete S.cfg.Tagliando.next;delete S.cfg.Tagliando.nextKm}S.cfg.shop={};
       if(o.km&&o.km>S.km)setKm(o.km,o.data);await saveCfg()},null,o=>needKm({...o,cat:"Tagliando"}))}
   else if(el=g("[data-add]"))addItem(el.dataset.add)
   else if(g("[data-cfg]")){const c=S.cfg[cur]||{},d=calc(cur);form("Scadenza "+cur+(d.multi?" · "+d.rule:""),[["next","Prossima scadenza","date"],["nextKm","Prossimi km","number"],["em","Si ripete ogni (mesi)","number"],["ek","Si ripete ogni (km)","number"]],{next:d.next,nextKm:d.nextKm,em:d.c.em,ek:d.c.ek},async o=>{S.cfg[cur]={...c,next:o.next===d.next?c.next:(o.next||null),nextKm:o.nextKm===d.nextKm?c.nextKm:o.nextKm};S.cfg.rules={...(S.cfg.rules||{}),[d.rule]:{em:o.em,ek:o.ek}};await saveCfg()})}
