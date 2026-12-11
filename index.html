@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Auto · versione 3.8 -->
+<!-- Auto · versione 3.9 -->
 <html lang="it">
 <head>
 <meta charset="utf-8">
@@ -141,12 +141,14 @@ nav div{border-radius:20px;padding:4px;max-width:380px}nav button{padding:5px 2p
 .fh{flex:1 1 100%;margin-top:16px;padding-top:10px;border-top:1px solid var(--line);font-size:.88rem;display:flex;justify-content:space-between;gap:8px;align-items:baseline}.fh span{color:var(--mute);font-size:.7rem;text-align:right}
 .dl{font-size:.6rem;font-weight:700}.dl.up{color:var(--r)}.dl.dn{color:var(--g)}
 #fields label.yr{flex:0 0 96px}#fields label.yr input{padding:11px 8px}.lk a,.lk button{font-size:.76rem!important;font-weight:600;font-family:inherit}#fields label.url{flex:1 1 60%}.sn{font-style:italic}.lk a{margin-right:4px}
+.mi{padding:9px 14px;border-bottom:1px solid var(--line)}.mi:last-child{border:0}.mi .t{font-weight:650;font-size:.88rem}.mi .mw{font-size:.78rem;color:var(--acc);font-weight:600;margin:1px 0}.mi .s{font-size:.72rem}
+.inf2{background:var(--accs);border-radius:8px;padding:5px 8px;margin:4px 0;color:var(--ink)!important}
 .inf{width:14px;height:14px;font-size:.55rem;margin-left:5px;border-width:1px}
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="head"><div class="hl"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f6bff"/><stop offset="1" stop-color="#7a3cff"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#g)"/><path d="M15 62V53q0-4 4-5l9-2 8-11q2-3 6-3h19q4 0 6 3l9 11 8 2q4 1 4 5v9q0 3-3 3H18q-3 0-3-3z" fill="#fff"/><path d="M36 45l6-8h12v8zM60 45V37h4q2 0 3 2l5 6z" fill="#5a63ff"/><circle cx="33" cy="66" r="9" fill="#1b1f3a"/><circle cx="69" cy="66" r="9" fill="#1b1f3a"/><circle cx="33" cy="66" r="4" fill="#e9edff"/><circle cx="69" cy="66" r="4" fill="#e9edff"/></svg><div class="tw"><h1 id="ttl">Riepilogo</h1><span class="ver" id="ver">v3.8</span></div></div></div>
+  <div class="head"><div class="hl"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f6bff"/><stop offset="1" stop-color="#7a3cff"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#g)"/><path d="M15 62V53q0-4 4-5l9-2 8-11q2-3 6-3h19q4 0 6 3l9 11 8 2q4 1 4 5v9q0 3-3 3H18q-3 0-3-3z" fill="#fff"/><path d="M36 45l6-8h12v8zM60 45V37h4q2 0 3 2l5 6z" fill="#5a63ff"/><circle cx="33" cy="66" r="9" fill="#1b1f3a"/><circle cx="69" cy="66" r="9" fill="#1b1f3a"/><circle cx="33" cy="66" r="4" fill="#e9edff"/><circle cx="69" cy="66" r="4" fill="#e9edff"/></svg><div class="tw"><h1 id="ttl">Riepilogo</h1><span class="ver" id="ver">v3.9</span></div></div></div>
   <button class="kmb" id="km"></button>
   <div id="v"></div>
 </div>
@@ -175,9 +177,9 @@ const COMP=[
 {k:"Filtro aria",iv:"Ad ogni tagliando · ogni anno"},
 {k:"Filtro gasolio",iv:"Ogni 2 tagliandi · ~40–60.000 km"},
 {k:"Liquido freni DOT 4",q:"1 litro (lo spurgo ne usa 0,5–0,8)",iv:"Ogni 2 anni · spurgo, ~1 litro"},
-{k:"Liquido refrigerante",q:"1 litro già pronto per il rabbocco · 6 litri se va sostituito",iv:"Controllo e rabbocco ad ogni tagliando"},
+{k:"Liquido refrigerante",info:"Va sostituito ogni 5 anni o 120.000 km (al primo dei due). Capacità 6 litri. L’auto ha 8 anni: se non è mai stato cambiato può essere da sostituire, non solo da rabboccare. Chiedilo all’officina: in quel caso servono 6 litri già pronti.",q:"1 litro già pronto per il rabbocco · 6 litri se va sostituito",iv:"Controllo e rabbocco ad ogni tagliando"},
 {k:"Lavavetri",q:"tanica da 5 litri pronta all’uso, invernale",iv:"Controllo e rabbocco ad ogni tagliando"},
-{k:"AdBlue",q:"tanica da 10 litri (serbatoio 17 litri), solo se c’è il tappo blu",iv:"Rabbocco se serve (solo se c’è il tappo blu)"},
+{k:"AdBlue",info:"Sui BlueHDi, a ogni tagliando programmato l’officina riempie il serbatoio dell’AdBlue: se l’auto lo usa, è normale portarlo al tagliando.",q:"tanica da 10 litri (serbatoio 17 litri), solo se c’è il tappo blu",iv:"Rabbocco se serve (solo se c’è il tappo blu)"},
 {k:"Carter",iv:"Ad ogni cambio olio (tappo/guarnizione)"},
 {k:"Smaltimento",iv:"Ad ogni tagliando"}];
 const GUIDE=[
@@ -210,7 +212,7 @@ const TAG25=[
 {n:"Carter",p:0,m:2,t:""},{n:"Smaltimento",p:0,m:3,t:"Smaltimento rifiuti"}];
 const seed=()=>({mig:1,km:0,kmDate:null,cfg:{noPay:{Assicurazione:true},m2:1},items:[]});
 /* ===== VERSIONE E SUPABASE: incolla qui URL e chiave anon ===== */
-const VERSION="3.8";
+const VERSION="3.9";
 const SB_URL="https://zdwzombpaixkcryfpkxg.supabase.co";   // es. https://xxxx.supabase.co
 const SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpkd3pvbWJwYWl4a2NyeWZwa3hnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE3MzczMTAsImV4cCI6MjA5NzMxMzMxMH0.ttAPvk-kV_BWC8RH43eVNXsN6HglLIQhp0rieWwjGPw";    // Project Settings → API → anon public
 const FIXED=/^https:\/\//.test(SB_URL)&&SB_KEY.length>20;
@@ -385,7 +387,7 @@ function shopList(){
   COMP.filter(p=>!NOBUY.includes(p.k)).forEach(p=>{const q=pl[p.k],n=p.k==="Liquido freni DOT 4"?(!lfd||!nt||lfd<=addM(nt,2)):(!q||(q.since+1)%(EVERY[p.k]||1)===0);
     const lc=lastComp(p.k),o=SI(p.k),last=lc&&+lc.p?+lc.p:null,exp=o.price!=null?+o.price:null;
     const pt=parts.find(x=>x.n.toLowerCase()===p.k.toLowerCase())||{};
-    (n?need:skip).push({k:p.k,q:p.q||"",last,exp,pr:exp!=null?exp:last,note:o.note!=null?o.note:(lc&&lc.t||""),links:shopLinks(p.k).sort((a,b)=>(b.y||0)-(a.y||0)),code:pt.code||"",on:!!sh[p.k]})});
+    (n?need:skip).push({k:p.k,q:p.q||"",info:p.info||"",last,exp,pr:exp!=null?exp:last,note:o.note!=null?o.note:(lc&&lc.t||""),links:shopLinks(p.k).sort((a,b)=>(b.y||0)-(a.y||0)),code:pt.code||"",on:!!sh[p.k]})});
   return{need,skip,done:need.filter(x=>x.on).length};
 }
 function shopBox(){
@@ -395,7 +397,7 @@ function shopBox(){
   <div class="pb"><i style="width:${n?s.done/n*100:0}%"></i></div>`;
   h+=s.need.map(x=>{const pz=x.exp!=null?`Previsto <b>${eur(x.exp)}</b>${x.last!=null?" · ultima volta "+eur(x.last):""}`:x.last!=null?"Ultima volta "+eur(x.last):"prezzo da inserire";
     return `<div class="ck ${x.on?"on":""}"><button class="cb ${x.on?"on":""}" data-shop="${esc(x.k)}" aria-label="Preso">${x.on?"✓":""}</button><div class="grow"><div class="t" style="font-weight:650">${esc(x.k)}</div>
-    <div class="s">${pz}${x.code?` · <span class="code" data-copy="${esc(x.code)}" style="margin:0;padding:1px 7px;font-size:.8rem">${esc(x.code)} ⧉</span>`:""}</div>${x.q?`<div class="s">📦 Quantità: <b>${esc(x.q)}</b></div>`:""}${x.note?`<div class="s sn">📝 ${esc(x.note)}</div>`:""}
+    <div class="s">${pz}${x.code?` · <span class="code" data-copy="${esc(x.code)}" style="margin:0;padding:1px 7px;font-size:.8rem">${esc(x.code)} ⧉</span>`:""}</div>${x.q?`<div class="s">📦 Quantità: <b>${esc(x.q)}</b></div>`:""}${x.info?`<div class="s inf2">ℹ️ ${esc(x.info)}</div>`:""}${x.note?`<div class="s sn">📝 ${esc(x.note)}</div>`:""}
     <div class="lk">${x.links.map(l=>/^https?:\/\//i.test(l.u)?`<a href="${esc(l.u)}" target="_blank" rel="noopener noreferrer">🛒 Apri link${l.y?" – "+l.y:""}</a>`:"").join("")}<button data-shopedit="${esc(x.k)}">✎ Modifica</button></div></div></div>`}).join("");
   if(s.skip.length)h+=`<p class="sub" style="margin:10px 0 0">Non servono stavolta: ${s.skip.map(x=>x.k.toLowerCase()).join(", ")} (non è ancora il momento).</p>`;
   return h+`<p class="sub" style="margin:6px 0 0">Prezzi previsti e note valgono solo per questa lista, non cambiano lo storico. Quando registri il tagliando la lista si azzera.</p></div>`;
@@ -424,7 +426,7 @@ function detail(c){
   if(c==="Tagliando"){
     h+=shopBox();
     const lt=x.its.find(i=>i.componenti),lk=S.cfg.links||{};
-    h+=`<div class="sec"><h2>Componenti</h2><button class="btn g" data-reg>+ Registra cambio</button></div><div class="box"><p class="sub" style="margin:0 0 6px">Frequenze indicative: verifica sempre il libretto di manutenzione.</p>
+    h+=`<div class="sec"><h2>Componenti</h2><button class="btn g" data-reg>+ Registra cambio</button></div><div class="box"><p class="sub" style="margin:0 0 6px">Frequenze indicative: verifica sempre il libretto. <button class="btn g" style="padding:3px 10px;font-size:.72rem" data-t="guida">📖 Quando cambiare cosa</button></p>
     <table class="cp"><colgroup><col style="width:52%"><col style="width:24%"><col style="width:24%"></colgroup><thead><tr><th>Componente</th><th>Articolo</th><th>Manodopera</th></tr></thead><tbody>`+COMP.map(p=>{
       let lc=null,cm=null;x.its.forEach(i=>{if(!lc&&i.componenti){const m=i.componenti.find(q=>q.n.toLowerCase().startsWith(p.k.toLowerCase()));if(m){lc=i;cm=m}}});
       const u=/^https?:\/\//i.test(lk[p.k]||"")?lk[p.k]:"";
@@ -436,7 +438,36 @@ function detail(c){
   h+=x.its.map(i=>itemRow(i,false)).join("")||'<p class="sub">Nessun intervento registrato.</p>';
   return h;
 }
-function guida(){return `<div class="sec"><h2>Revisione o tagliando?</h2></div>`+GUIDE.map(g=>`<div class="box g2"><b>${g[0]}</b><div class="v"><em>REVISIONE (OBBLIGATORIA)</em>${g[1]}</div><div class="t2"><em>TAGLIANDO</em>${g[2]}</div></div>`).join("")}
+const MAN=[
+["Tagliando",[
+["Olio motore 5W-30","Ogni anno o 20–25.000 km","Capacità circa 4,5 litri: tienine 5."],
+["Filtro olio","A ogni cambio olio",""],
+["Filtro aria","Ogni anno (tua scelta)","Di norma basterebbe ogni 2 tagliandi, circa 40.000 km."],
+["Filtro abitacolo","Ogni anno","Se l’aria del clima puzza o arriva poca, cambialo prima."],
+["Filtro gasolio","Ogni 2 tagliandi, circa 40–60.000 km","Usa quello a immersione, non il metallico."],
+["Liquido freni DOT 4","Ogni 2 anni","Spurgo: porta 1 litro. Assorbe umidità e con il tempo frena peggio."],
+["Liquido refrigerante","Rabbocco a ogni tagliando · sostituzione ogni 5 anni o 120.000 km","Capacità 6 litri. Usa lo stesso tipo che c’è già."],
+["Lavavetri","Rabbocco quando serve","D’inverno usa quello antigelo."],
+["AdBlue","Rabbocco a ogni tagliando, se l’auto lo usa","Serbatoio 17 litri. Controlla se c’è il tappo blu."],
+["Tappo carter / guarnizione","A ogni cambio olio",""]]],
+["Freni e gomme",[
+["Pastiglie anteriori","Ogni 30–40.000 km, a consumo","Al tagliando fai misurare lo spessore: sotto 3 mm circa si cambiano. Segnali: stridio o spia freni."],
+["Dischi anteriori","Circa ogni 2 cambi di pastiglie (60–80.000 km)","Si cambiano se sono sotto lo spessore minimo o rigati."],
+["Freni posteriori","Controllo al tagliando","Sulla 208 diesel di solito ci sono i tamburi: le ganasce durano anche oltre 100.000 km."],
+["Gomme","Circa 40.000 km o 6 anni di età","Cambiale sotto i 3 mm di battistrada (il minimo legale è 1,6 mm). Misura 185/65 R15."],
+["Inversione gomme","Ogni anno o circa 20.000 km","Fa consumare le gomme in modo uniforme."]]],
+["Cinghie e altro",[
+["Cinghia di distribuzione","175.000 km o 10 anni (per te entro 03/2028)","Non dà segnali e se si rompe danneggia il motore: si cambia a scadenza. Kit con pompa acqua, 450–800 €."],
+["Cinghia servizi","125.000 km o 6 anni, o se crepata o rumorosa","Fa girare alternatore e clima. Conviene cambiarla insieme alla distribuzione."],
+["Batteria","Dopo 5–6 anni","Test gratuito nei centri, meglio prima dell’inverno."],
+["Ammortizzatori","Controllo dopo i 100.000 km","Si cambiano solo se perdono olio o fanno rumore."],
+["Tergicristalli","Ogni 2 anni (tua scelta)","O prima, se lasciano righe."]]],
+["Scadenze",[
+["Revisione","Prima dopo 4 anni, poi ogni 2 anni","Obbligatoria."],
+["Bollo","Ogni anno","Vale 12 mesi dal pagamento."],
+["Assicurazione","Ogni anno",""]]]];
+function manuale(){return `<div class="sec"><h2>Quando cambiare cosa</h2></div><p class="sub" style="margin:0 4px 8px">Indicazioni generali per la tua 208 1.6 BlueHDi: controlla sempre il libretto di manutenzione.</p>`+MAN.map(([g,l])=>`<div class="yr">${g}</div><div class="list">${l.map(([n,w,t])=>`<div class="mi"><div class="t">${n}</div><div class="mw">${w}</div>${t?`<div class="s">${t}</div>`:""}</div>`).join("")}</div>`).join("")}
+function guida(){return manuale()+`<div class="sec"><h2>Revisione o tagliando?</h2></div>`+GUIDE.map(g=>`<div class="box g2"><b>${g[0]}</b><div class="v"><em>REVISIONE (OBBLIGATORIA)</em>${g[1]}</div><div class="t2"><em>TAGLIANDO</em>${g[2]}</div></div>`).join("")}
 function imp(){
   return `<div class="box"><div class="nm">Dati</div><p class="sub">Modalità attuale: <b>${sb?"Supabase":"solo questo dispositivo"}</b></p><p class="sub">Copia salvata su questo dispositivo: <b>${(localBest()||{items:[]}).items.length}</b> interventi</p>${!sb&&(localBest()||{items:[]}).items.length>S.items.length?'<button class="btn g" data-act="rest" style="margin-bottom:10px">Ripristina dalla copia di sicurezza</button>':""}
   ${FIXED?'<p class="sub">Supabase configurato nel codice: è già collegato su ogni dispositivo.</p>':`<label>Supabase URL<input id="su" value="${esc(sb?.url||"")}" placeholder="https://xxxx.supabase.co"></label>
@@ -445,7 +476,7 @@ function imp(){
   ${sb?'<button class="btn g" style="margin-top:10px" data-act="up">Carica su Supabase i dati di questo dispositivo</button>':""}</div>
   <div class="box"><div class="nm">Prima configurazione</div><p class="sub">Su Supabase apri SQL Editor, incolla ed esegui. La chiave resta solo nel tuo browser, non nel codice.</p><pre>${esc(SQL)}</pre><button class="btn g" data-act="sql">Copia SQL</button>
   <p class="sub">Attenzione: con questa regola chi conosce URL e chiave può leggere e scrivere. Non condividerle.</p></div>
-  <div class="box"><div class="nm">Guida</div><p class="sub">Differenze tra revisione e tagliando.</p><button class="btn g" data-t="guida">📖 Apri la guida</button></div>
+  <div class="box"><div class="nm">Guida</div><p class="sub">Quando cambiare ogni componente e differenze tra revisione e tagliando.</p><button class="btn g" data-t="guida">📖 Apri la guida</button></div>
   <div class="box"><div class="nm">Backup</div><div class="fr"><button class="no" data-act="exp">Esporta</button><button class="no" data-act="imp">Importa</button></div><p class="sub">Importa sostituisce tutti i dati con quelli del file.</p><input type="file" id="file" accept=".json,application/json" hidden></div>
   <p class="sub" style="text-align:center">Versione ${VERSION}</p>`;
 }
