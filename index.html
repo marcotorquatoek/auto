@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Auto · versione 2.5 -->
+<!-- Auto · versione 2.6 -->
 <html lang="it">
 <head>
 <meta charset="utf-8">
@@ -125,12 +125,17 @@ input,select,textarea{font-size:16px!important;display:block;width:100%;margin-t
 .lr .s{font-size:.7rem;line-height:1.4}.lr .s b{font-weight:550}
 .mv{font-size:.95rem;font-weight:750}.lr .rt .s{font-size:.65rem}.lr.n .mv{font-size:.8rem}
 nav div{border-radius:20px;padding:4px;max-width:380px}nav button{padding:5px 2px;font-size:.62rem;border-radius:16px}nav button i{font-size:1.05rem}
+.kpi{gap:6px}.kpi div{border-radius:14px;padding:8px 6px}.kpi b{font-size:.9rem}.kpi span{font-size:.65rem}
+.sec{margin:16px 4px 8px}.sec h2{font-size:1rem}.btn{padding:6px 13px;font-size:.8rem}.yr{margin:12px 6px 6px;font-size:.75rem}
+.row{padding:9px 12px;gap:10px;border-radius:14px;margin-bottom:7px}.row .ico{width:28px;height:28px;font-size:.9rem;border-radius:8px}
+.row .t{font-size:.86rem}.row .s{font-size:.7rem;line-height:1.4}.row .price{font-size:.86rem}.row .price .s{font-size:.62rem}
+.cp{font-size:.74rem}.cp .t{font-size:.78rem}.cp td{padding:6px 0}.cp th{font-size:.6rem}
 .inf{width:14px;height:14px;font-size:.55rem;margin-left:5px;border-width:1px}
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="head"><div class="hl"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f6bff"/><stop offset="1" stop-color="#7a3cff"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#g)"/><path d="M15 62V53q0-4 4-5l9-2 8-11q2-3 6-3h19q4 0 6 3l9 11 8 2q4 1 4 5v9q0 3-3 3H18q-3 0-3-3z" fill="#fff"/><path d="M36 45l6-8h12v8zM60 45V37h4q2 0 3 2l5 6z" fill="#5a63ff"/><circle cx="33" cy="66" r="9" fill="#1b1f3a"/><circle cx="69" cy="66" r="9" fill="#1b1f3a"/><circle cx="33" cy="66" r="4" fill="#e9edff"/><circle cx="69" cy="66" r="4" fill="#e9edff"/></svg><div class="tw"><h1 id="ttl">Riepilogo</h1><span class="ver" id="ver">v2.5</span></div></div></div>
+  <div class="head"><div class="hl"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f6bff"/><stop offset="1" stop-color="#7a3cff"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#g)"/><path d="M15 62V53q0-4 4-5l9-2 8-11q2-3 6-3h19q4 0 6 3l9 11 8 2q4 1 4 5v9q0 3-3 3H18q-3 0-3-3z" fill="#fff"/><path d="M36 45l6-8h12v8zM60 45V37h4q2 0 3 2l5 6z" fill="#5a63ff"/><circle cx="33" cy="66" r="9" fill="#1b1f3a"/><circle cx="69" cy="66" r="9" fill="#1b1f3a"/><circle cx="33" cy="66" r="4" fill="#e9edff"/><circle cx="69" cy="66" r="4" fill="#e9edff"/></svg><div class="tw"><h1 id="ttl">Riepilogo</h1><span class="ver" id="ver">v2.6</span></div></div></div>
   <button class="kmb" id="km"></button>
   <div id="v"></div>
 </div>
@@ -156,7 +161,7 @@ const COMP=[
 {k:"Olio 5W-30",iv:"Ad ogni tagliando · ogni 20–25.000 km o 1 anno"},
 {k:"Filtro olio",iv:"Ad ogni cambio olio"},
 {k:"Filtro abitacolo",iv:"Ogni anno · ~15–20.000 km"},
-{k:"Filtro aria",iv:"Ogni 2 tagliandi · ~30–40.000 km"},
+{k:"Filtro aria",iv:"Ad ogni tagliando · ogni anno"},
 {k:"Filtro gasolio",iv:"Ogni 2 tagliandi · ~40–60.000 km"},
 {k:"Carter",iv:"Ad ogni cambio olio (tappo/guarnizione)"},
 {k:"Smaltimento",iv:"Ad ogni tagliando"}];
@@ -190,7 +195,7 @@ const TAG25=[
 {n:"Carter",p:0,m:2,t:""},{n:"Smaltimento",p:0,m:3,t:"Smaltimento rifiuti"}];
 const seed=()=>({mig:1,km:0,kmDate:null,cfg:{noPay:{Assicurazione:true},m2:1},items:[]});
 /* ===== VERSIONE E SUPABASE: incolla qui URL e chiave anon ===== */
-const VERSION="2.5";
+const VERSION="2.6";
 const SB_URL="https://zdwzombpaixkcryfpkxg.supabase.co";   // es. https://xxxx.supabase.co
 const SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpkd3pvbWJwYWl4a2NyeWZwa3hnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE3MzczMTAsImV4cCI6MjA5NzMxMzMxMH0.ttAPvk-kV_BWC8RH43eVNXsN6HglLIQhp0rieWwjGPw";    // Project Settings → API → anon public
 const FIXED=/^https:\/\//.test(SB_URL)&&SB_KEY.length>20;
@@ -343,12 +348,12 @@ function shopBox(){
   h+=s.need.map(x=>{const ok=/^https?:\/\//i.test(x.url);return `<div class="ck ${x.on?"on":""}"><button class="cb ${x.on?"on":""}" data-shop="${esc(x.k)}" aria-label="Preso">${x.on?"✓":""}</button><div class="grow"><div class="t" style="font-weight:650">${esc(x.k)}</div>
     <div class="s">${x.pr?"Ultima volta "+eur(x.pr):"prezzo non registrato"}${x.code?` · <span class="code" data-copy="${esc(x.code)}" style="margin:0;padding:1px 7px;font-size:.8rem">${esc(x.code)} ⧉</span>`:""}</div>
     <div class="lk">${ok?`<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">🛒 Apri link</a>`:""}<button data-link="${esc(x.k)}">${ok?"✎ Link":"＋ Aggiungi link"}</button></div></div></div>`}).join("");
-  if(s.skip.length)h+=`<p class="sub" style="margin:10px 0 0">Non servono stavolta: ${s.skip.map(x=>x.k.toLowerCase()).join(", ")} (si cambiano ogni 2 tagliandi).</p>`;
+  if(s.skip.length)h+=`<p class="sub" style="margin:10px 0 0">Non servono stavolta: ${s.skip.map(x=>x.k.toLowerCase()).join(", ")} (si cambia ogni 2 tagliandi).</p>`;
   return h+`<p class="sub" style="margin:6px 0 0">Quando registri il tagliando la lista si azzera da sola.</p></div>`;
 }
 function storico(){
   const its=[...S.items].sort((a,b)=>b.data.localeCompare(a.data)),y=String(new Date().getFullYear());
-  let h=kmChart()+`<div class="kpi"><div><b>${eur(sum(its.filter(np0)),0)}</b><span>totale</span></div><div><b>${eur(its.filter(np0).reduce((a,i)=>a+(+i.manodopera||0),0),0)}</b><span>manodopera</span></div><div><b>${eur(its.filter(np0).reduce((a,i)=>a+(+i.materiale||0),0),0)}</b><span>materiale</span></div></div>
+  let h=`<div class="kpi"><div><b>${eur(sum(its.filter(np0)),0)}</b><span>totale</span></div><div><b>${eur(its.filter(np0).reduce((a,i)=>a+(+i.manodopera||0),0),0)}</b><span>manodopera</span></div><div><b>${eur(its.filter(np0).reduce((a,i)=>a+(+i.materiale||0),0),0)}</b><span>materiale</span></div></div>
   <div class="sec"><h2>Dal più recente</h2><button class="btn" data-add="">+ Nuovo</button></div>`,py="";
   its.forEach(i=>{const yy=i.data.slice(0,4);if(yy!==py){h+=`<div class="yr">${yy} · ${eur(sum(its.filter(x=>x.data.startsWith(yy)&&np0(x))),0)}</div>`;py=yy}h+=itemRow(i,true)});
   return h||'<p class="sub">Nessun intervento.</p>';
@@ -407,7 +412,7 @@ function kmYear(){
   if(p.length<2)return 15000;const f=p[0],l=p[p.length-1],d=(D(l.data)-D(f.data))/864e5;
   return d>60&&l.km>f.km?Math.round((l.km-f.km)/d*365):15000;
 }
-const EVERY={"Olio 5W-30":1,"Filtro olio":1,"Filtro abitacolo":1,"Filtro aria":2,"Filtro gasolio":2,"Carter":1,"Smaltimento":1};
+const EVERY={"Olio 5W-30":1,"Filtro olio":1,"Filtro abitacolo":1,"Filtro aria":1,"Filtro gasolio":2,"Carter":1,"Smaltimento":1};
 function tagPlan(){
   const ts=S.items.filter(i=>i.cat==="Tagliando").sort((a,b)=>b.data.localeCompare(a.data)),pl={};
   ts.forEach((i,ix)=>(i.componenti||[]).forEach(c=>{const k=Object.keys(EVERY).find(n=>c.n.toLowerCase().startsWith(n.toLowerCase()));if(k&&!pl[k])pl[k]={c:(+c.p||0)+(+c.m||0),since:ix}}));
