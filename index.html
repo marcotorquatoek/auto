@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Auto · versione 3.5 -->
+<!-- Auto · versione 3.6 -->
 <html lang="it">
 <head>
 <meta charset="utf-8">
@@ -140,12 +140,13 @@ nav div{border-radius:20px;padding:4px;max-width:380px}nav button{padding:5px 2p
 #fields{display:flex;flex-wrap:wrap;gap:0 8px}#fields label{flex:1 1 100%}#fields label.half{flex:1 1 40%}
 .fh{flex:1 1 100%;margin-top:16px;padding-top:10px;border-top:1px solid var(--line);font-size:.88rem;display:flex;justify-content:space-between;gap:8px;align-items:baseline}.fh span{color:var(--mute);font-size:.7rem;text-align:right}
 .dl{font-size:.6rem;font-weight:700}.dl.up{color:var(--r)}.dl.dn{color:var(--g)}
+#fields label.yr{flex:0 0 96px}#fields label.yr input{padding:11px 8px}.lk a,.lk button{font-size:.76rem!important;font-weight:600;font-family:inherit}#fields label.url{flex:1 1 60%}.sn{font-style:italic}.lk a{margin-right:4px}
 .inf{width:14px;height:14px;font-size:.55rem;margin-left:5px;border-width:1px}
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="head"><div class="hl"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f6bff"/><stop offset="1" stop-color="#7a3cff"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#g)"/><path d="M15 62V53q0-4 4-5l9-2 8-11q2-3 6-3h19q4 0 6 3l9 11 8 2q4 1 4 5v9q0 3-3 3H18q-3 0-3-3z" fill="#fff"/><path d="M36 45l6-8h12v8zM60 45V37h4q2 0 3 2l5 6z" fill="#5a63ff"/><circle cx="33" cy="66" r="9" fill="#1b1f3a"/><circle cx="69" cy="66" r="9" fill="#1b1f3a"/><circle cx="33" cy="66" r="4" fill="#e9edff"/><circle cx="69" cy="66" r="4" fill="#e9edff"/></svg><div class="tw"><h1 id="ttl">Riepilogo</h1><span class="ver" id="ver">v3.5</span></div></div></div>
+  <div class="head"><div class="hl"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f6bff"/><stop offset="1" stop-color="#7a3cff"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#g)"/><path d="M15 62V53q0-4 4-5l9-2 8-11q2-3 6-3h19q4 0 6 3l9 11 8 2q4 1 4 5v9q0 3-3 3H18q-3 0-3-3z" fill="#fff"/><path d="M36 45l6-8h12v8zM60 45V37h4q2 0 3 2l5 6z" fill="#5a63ff"/><circle cx="33" cy="66" r="9" fill="#1b1f3a"/><circle cx="69" cy="66" r="9" fill="#1b1f3a"/><circle cx="33" cy="66" r="4" fill="#e9edff"/><circle cx="69" cy="66" r="4" fill="#e9edff"/></svg><div class="tw"><h1 id="ttl">Riepilogo</h1><span class="ver" id="ver">v3.6</span></div></div></div>
   <button class="kmb" id="km"></button>
   <div id="v"></div>
 </div>
@@ -209,7 +210,7 @@ const TAG25=[
 {n:"Carter",p:0,m:2,t:""},{n:"Smaltimento",p:0,m:3,t:"Smaltimento rifiuti"}];
 const seed=()=>({mig:1,km:0,kmDate:null,cfg:{noPay:{Assicurazione:true},m2:1},items:[]});
 /* ===== VERSIONE E SUPABASE: incolla qui URL e chiave anon ===== */
-const VERSION="3.5";
+const VERSION="3.6";
 const SB_URL="https://zdwzombpaixkcryfpkxg.supabase.co";   // es. https://xxxx.supabase.co
 const SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpkd3pvbWJwYWl4a2NyeWZwa3hnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE3MzczMTAsImV4cCI6MjA5NzMxMzMxMH0.ttAPvk-kV_BWC8RH43eVNXsN6HglLIQhp0rieWwjGPw";    // Project Settings → API → anon public
 const FIXED=/^https:\/\//.test(SB_URL)&&SB_KEY.length>20;
@@ -372,14 +373,17 @@ function kmChart(){
   <p class="sub" style="margin:6px 0 0">Ogni punto è un intervento con i km registrati.</p></div>`;
 }
 const NOBUY=["Carter","Smaltimento"];
+const SI=k=>(S.cfg.shopItem||{})[k]||{};
+function lastComp(k){let r=null;S.items.filter(i=>i.cat==="Tagliando"&&i.componenti).sort((a,b)=>b.data.localeCompare(a.data)).some(i=>{const c=i.componenti.find(x=>sw(x.n,k));if(c){r={...c,data:i.data};return true}});return r}
+function shopLinks(k){const o=SI(k);if(o.links)return o.links.filter(l=>l.u);const u=(S.cfg.links||{})[k]||(sch().parts||[]).find(x=>x.n.toLowerCase()===k.toLowerCase())?.url||"";if(!u)return[];const lc=lastComp(k);return[{y:lc?+lc.data.slice(0,4):null,u}]}
 function shopList(){
-  const pl=tagPlan(),lk=S.cfg.links||{},sh=S.cfg.shop||{},parts=sch().parts||[];
+  const pl=tagPlan(),sh=S.cfg.shop||{},parts=sch().parts||[];
   const need=[],skip=[];
   const nt=calc("Tagliando").next,lf=wst(WATCH[0]).last,lfd=lf?addM(lf.data,24):null;
   COMP.filter(p=>!NOBUY.includes(p.k)).forEach(p=>{const q=pl[p.k],n=p.k==="Liquido freni DOT 4"?(!lfd||!nt||lfd<=addM(nt,2)):(!q||(q.since+1)%(EVERY[p.k]||1)===0);
-    let pr=null;S.items.filter(i=>i.cat==="Tagliando"&&i.componenti).sort((a,b)=>b.data.localeCompare(a.data)).some(i=>{const c=i.componenti.find(x=>x.n.toLowerCase().startsWith(p.k.toLowerCase()));if(c&&+c.p){pr=+c.p;return true}});
+    const lc=lastComp(p.k),o=SI(p.k),last=lc&&+lc.p?+lc.p:null,exp=o.price!=null?+o.price:null;
     const pt=parts.find(x=>x.n.toLowerCase()===p.k.toLowerCase())||{};
-    (n?need:skip).push({k:p.k,pr,url:lk[p.k]||pt.url||"",code:pt.code||"",on:!!sh[p.k]})});
+    (n?need:skip).push({k:p.k,last,exp,pr:exp!=null?exp:last,note:o.note!=null?o.note:(lc&&lc.t||""),links:shopLinks(p.k).sort((a,b)=>(b.y||0)-(a.y||0)),code:pt.code||"",on:!!sh[p.k]})});
   return{need,skip,done:need.filter(x=>x.on).length};
 }
 function shopBox(){
@@ -387,11 +391,19 @@ function shopBox(){
   let h=`<div class="sec"><h2>Materiale prossimo tagliando</h2>${s.done?'<button class="btn g" data-shopreset>Azzera</button>':""}</div><div class="box">
   <div style="display:flex;justify-content:space-between;align-items:baseline"><b>${s.done===n&&n?"✅ Hai tutto, puoi andare":s.done+" di "+n+" pronti"}</b><span class="s">da comprare ≈ <b>${eur(dp,0)}</b> su ${eur(tp,0)}</span></div>
   <div class="pb"><i style="width:${n?s.done/n*100:0}%"></i></div>`;
-  h+=s.need.map(x=>{const ok=/^https?:\/\//i.test(x.url);return `<div class="ck ${x.on?"on":""}"><button class="cb ${x.on?"on":""}" data-shop="${esc(x.k)}" aria-label="Preso">${x.on?"✓":""}</button><div class="grow"><div class="t" style="font-weight:650">${esc(x.k)}</div>
-    <div class="s">${x.pr?"Ultima volta "+eur(x.pr):"prezzo non registrato"}${x.code?` · <span class="code" data-copy="${esc(x.code)}" style="margin:0;padding:1px 7px;font-size:.8rem">${esc(x.code)} ⧉</span>`:""}</div>
-    <div class="lk">${ok?`<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">🛒 Apri link</a>`:""}<button data-link="${esc(x.k)}">${ok?"✎ Link":"＋ Aggiungi link"}</button></div></div></div>`}).join("");
+  h+=s.need.map(x=>{const pz=x.exp!=null?`Previsto <b>${eur(x.exp)}</b>${x.last!=null?" · ultima volta "+eur(x.last):""}`:x.last!=null?"Ultima volta "+eur(x.last):"prezzo da inserire";
+    return `<div class="ck ${x.on?"on":""}"><button class="cb ${x.on?"on":""}" data-shop="${esc(x.k)}" aria-label="Preso">${x.on?"✓":""}</button><div class="grow"><div class="t" style="font-weight:650">${esc(x.k)}</div>
+    <div class="s">${pz}${x.code?` · <span class="code" data-copy="${esc(x.code)}" style="margin:0;padding:1px 7px;font-size:.8rem">${esc(x.code)} ⧉</span>`:""}</div>${x.note?`<div class="s sn">📝 ${esc(x.note)}</div>`:""}
+    <div class="lk">${x.links.map(l=>/^https?:\/\//i.test(l.u)?`<a href="${esc(l.u)}" target="_blank" rel="noopener noreferrer">🛒 Apri link${l.y?" – "+l.y:""}</a>`:"").join("")}<button data-shopedit="${esc(x.k)}">✎ Modifica</button></div></div></div>`}).join("");
   if(s.skip.length)h+=`<p class="sub" style="margin:10px 0 0">Non servono stavolta: ${s.skip.map(x=>x.k.toLowerCase()).join(", ")} (non è ancora il momento).</p>`;
-  return h+`<p class="sub" style="margin:6px 0 0">Quando registri il tagliando la lista si azzera da sola.</p></div>`;
+  return h+`<p class="sub" style="margin:6px 0 0">Prezzi previsti e note valgono solo per questa lista, non cambiano lo storico. Quando registri il tagliando la lista si azzera.</p></div>`;
+}
+function shopEdit(k){
+  const o=SI(k),x=shopList().need.concat(shopList().skip).find(z=>z.k===k)||{},L=x.links||[];
+  const f=[["price","Prezzo previsto € (vuoto = come l’ultima volta)","number"],["note","Note","text"]],v={price:o.price,note:x.note};
+  for(let i=0;i<3;i++){f.push(["y"+i,"Anno","number",null,"yr"],["u"+i,"Link "+(i+1),"url",null,"url"]);if(L[i]){v["y"+i]=L[i].y;v["u"+i]=L[i].u}}
+  form(k,f,v,async z=>{const links=[];for(let i=0;i<3;i++){const u=(z["u"+i]||"").trim();if(!u)continue;if(!/^https?:\/\//i.test(u))throw new Error("I link devono iniziare con http:// o https://");links.push({y:z["y"+i]||new Date().getFullYear(),u})}
+    links.sort((a,b)=>b.y-a.y);S.cfg.shopItem={...(S.cfg.shopItem||{}),[k]:{price:z.price,note:z.note,links}};S.cfg.links={...(S.cfg.links||{}),[k]:links[0]?links[0].u:""};await saveCfg()});
 }
 function storico(){
   const its=[...S.items].sort((a,b)=>b.data.localeCompare(a.data)),y=String(new Date().getFullYear());
@@ -455,10 +467,11 @@ function kmYear(){
   if(p.length<2)return 15000;const f=p[0],l=p[p.length-1],d=(D(l.data)-D(f.data))/864e5;
   return d>60&&l.km>f.km?Math.round((l.km-f.km)/d*365):15000;
 }
-const EVERY={"Olio 5W-30":1,"Filtro olio":1,"Filtro abitacolo":1,"Filtro aria":1,"Filtro gasolio":2,"Liquido freni DOT 4":1,"Liquido refrigerante":1,"Lavavetri":1,"AdBlue":1,"Carter":1,"Smaltimento":1};
+const EVERY={"Olio 5W-30":1,"Filtro olio":1,"Filtro abitacolo":1,"Filtro aria":1,"Filtro gasolio":2,"Liquido freni DOT 4":2,"Liquido refrigerante":1,"Lavavetri":1,"AdBlue":1,"Carter":1,"Smaltimento":1};
 function tagPlan(){
   const ts=S.items.filter(i=>i.cat==="Tagliando").sort((a,b)=>b.data.localeCompare(a.data)),pl={};
   ts.forEach((i,ix)=>(i.componenti||[]).forEach(c=>{const k=Object.keys(EVERY).find(n=>c.n.toLowerCase().startsWith(n.toLowerCase()));if(k&&!pl[k])pl[k]={c:(+c.p||0)+(+c.m||0),since:ix}}));
+  Object.keys(EVERY).forEach(k=>{const p=SI(k).price;if(!pl[k]&&p!=null)pl[k]={c:+p,since:-1}});
   return pl;
 }
 function tagCost(k){const pl=tagPlan();if(!Object.keys(pl).length)return null;let c=0;const exc=[];Object.keys(pl).forEach(n=>{if((pl[n].since+k)%EVERY[n]===0)c+=pl[n].c;else exc.push(n)});return{c,exc}}
@@ -559,9 +572,9 @@ function tagForm(it,pre){
     if(c){v["p"+i]=c.p||null;v["m"+i]=c.m||null}});
   f.push(["note","Note","text"]);
   form(it?"Modifica tagliando":"Registra tagliando",f,v,async o=>{
-    const cs=names.map((n,i)=>{const c=fc(n);return{n:c?c.n:n,p:o["p"+i]||0,m:o["m"+i]||0,t:c&&c.t||"",has:o["p"+i]!=null||o["m"+i]!=null}}).filter(c=>c.has).map(({has,...c})=>c);
+    const cs=names.map((n,i)=>{const c=fc(n);return{n:c?c.n:n,p:o["p"+i]||0,m:o["m"+i]||0,t:c?c.t||"":(SI(n).note||""),has:o["p"+i]!=null||o["m"+i]!=null}}).filter(c=>c.has).map(({has,...c})=>c);
     await putItem({data:o.data,cat:"Tagliando",descr:(it&&it.descr)||"Tagliando",km:o.km,luogo:o.luogo,note:o.note||"",componenti:cs,materiale:cs.reduce((a,c)=>a+c.p,0),manodopera:cs.reduce((a,c)=>a+c.m,0),spesa:null},it&&it.id);
-    if(!it){if(S.cfg.Tagliando){delete S.cfg.Tagliando.next;delete S.cfg.Tagliando.nextKm}S.cfg.shop={}}
+    if(!it){if(S.cfg.Tagliando){delete S.cfg.Tagliando.next;delete S.cfg.Tagliando.nextKm}S.cfg.shop={};const si={};Object.entries(S.cfg.shopItem||{}).forEach(([k,o])=>{si[k]={links:o.links}});S.cfg.shopItem=si}
     if(o.km&&o.km>S.km)setKm(o.km,o.data);await saveCfg()},it?()=>delItem(it.id):null,o=>needKm({...o,cat:"Tagliando"}));
 }
 const needKm=o=>KMC.includes(o.cat)&&!o.km?"Inserisci i km del contachilometri al momento del lavoro: servono per calcolare quando scade il prossimo.":"";
@@ -572,6 +585,7 @@ document.addEventListener("click",e=>{
     const ft=n=>n%12===0?(n/12===1?"anno":n/12+" anni"):n+" mesi";
     const ln=rs.map(r=>{const em=ivl(r,"em"),ek=ivl(r,"ek"),p=[em?"ogni "+ft(em):"",ek?"ogni "+nk(ek)+" km":""].filter(Boolean).join(" oppure ");return (rs.length>1?"<b>"+esc(r.n)+"</b>: ":"")+(p||"nessun intervallo")+(em&&ek?" (il primo che arriva)":"")});
     $("it").textContent=c;$("ib").innerHTML=`<p><b>Consigliato</b><br>${ln.join("<br>")}</p><p class="sub">${esc(INFO[c]||"")}</p>`;$("inf").showModal()}
+  else if(el=g("[data-shopedit]"))shopEdit(el.dataset.shopedit)
   else if(el=g("[data-shop]")){const k=el.dataset.shop;S.cfg.shop={...(S.cfg.shop||{}),[k]:!(S.cfg.shop||{})[k]};run(saveCfg)}
   else if(g("[data-shopreset]")){if(confirm("Azzerare la lista del materiale?")){S.cfg.shop={};run(saveCfg)}}
   else if(g("[data-nopay]")){S.cfg.noPay={...(S.cfg.noPay||{}),[cur]:!(S.cfg.noPay||{})[cur]};run(saveCfg)}
