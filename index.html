@@ -79,6 +79,8 @@ table.cp{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.85rem
 .code{font:600 .95rem ui-monospace,Menlo,Consolas,monospace;background:var(--ns);display:inline-block;padding:4px 10px;border-radius:9px;margin:5px 0;cursor:pointer}.code.e{color:var(--mute);font-family:inherit;font-weight:500;cursor:default}
 .part{display:flex;gap:10px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line)}.part:last-child{border:0}
 .ed{background:var(--accs);color:var(--acc);border:0;border-radius:99px;width:36px;height:36px;font-size:1rem;cursor:pointer;flex:none}
+.inf{margin-left:7px;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--mute);color:var(--mute);background:none;font:italic 700 .75rem/1 Georgia,serif;cursor:pointer;vertical-align:middle;padding:0}
+.list{margin-bottom:12px}.row{flex-wrap:wrap}.cw{flex:0 0 100%;margin-top:6px}
 .pr{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}.pr:last-child{border:0}
 pre{white-space:pre-wrap;background:var(--ns);border-radius:12px;padding:12px;font-size:.75rem;margin:8px 0}
 nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;padding:0 16px calc(env(safe-area-inset-bottom,0px) + 12px);pointer-events:none}
@@ -104,24 +106,27 @@ input,select,textarea{font-size:16px!important;display:block;width:100%;margin-t
 </div>
 <nav><div id="tabs">
 <button data-t="home"><i>🏠</i>Riepilogo</button><button data-t="storico"><i>🕘</i>Storico</button><button data-t="prev"><i>📈</i>Previsione</button><button data-t="scheda"><i>🚗</i>Scheda</button><button data-t="imp"><i>⚙️</i>Opzioni</button></div></nav>
+<dialog id="inf"><h2 id="it"></h2><div id="ib"></div><button id="infok" class="ok" style="width:100%;margin-top:16px;padding:12px;border-radius:14px;border:0;font:650 1rem inherit;cursor:pointer;background:var(--acc);color:#fff">Ok</button></dialog>
 <dialog id="dlg"><form method="dialog" id="f"><h2 id="dt"></h2><div id="fields"></div>
 <div class="fr"><button type="button" class="del" id="rm" hidden>Elimina</button><button type="button" class="no" id="cancel">Annulla</button><button class="ok">Salva</button></div></form></dialog>
 
 <script>
-const CATS=["Tagliando","Revisione","Bollo","Assicurazione","Pastiglie freni","Gomme"];
-const ICON={Tagliando:"🛠️",Revisione:"📋",Bollo:"🧾",Assicurazione:"🛡️","Pastiglie freni":"🛑",Gomme:"🛞",Altro:"🔧"};
+const CATS=["Tagliando","Revisione","Bollo","Assicurazione","Assicurazione Dacia","Pastiglie freni","Dischi freni","Gomme"];
+const GR=[["Assicurazione","Assicurazione Dacia","Bollo"],["Tagliando","Revisione"],["Gomme","Pastiglie freni","Dischi freni"]];
+const ICON={Tagliando:"🛠️",Revisione:"📋",Bollo:"🧾",Assicurazione:"🛡️","Assicurazione Dacia":"🚙","Pastiglie freni":"🛑","Dischi freni":"💿",Gomme:'<svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>',Altro:"🔧"};
 const DEF={Tagliando:{em:12,ek:25000},Revisione:{em:24},Bollo:{em:12},Assicurazione:{em:12},"Pastiglie freni":{ek:30000},Gomme:{ek:40000}};
 const INFO={Tagliando:"Ogni 20–25.000 km oppure una volta l’anno. Non è obbligatorio per legge, ma protegge il motore e la garanzia.",
 Revisione:"Obbligatoria: prima dopo 4 anni dall’immatricolazione, poi ogni 2 anni. Costo fisso ~€79. Se scade: multa da 173 a 694 €, sospensione del libretto, fermo del veicolo.",
 Bollo:"Si paga ogni anno. Imposta qui sotto la prossima scadenza.",
 Assicurazione:"Rinnovo annuale.",
-"Pastiglie freni":"Durano in media 25–40.000 km. I dischi di solito durano 2 cambi di pastiglie (prossimo cambio probabile dal 2028).",
+"Pastiglie freni":"Durano in media 25–40.000 km. Controllale ad ogni tagliando.",
+"Assicurazione Dacia":"Assicurazione della Dacia dei tuoi genitori: è quella che paghi tu, quindi entra nelle tue spese.","Dischi freni":"Di solito durano 2 cambi di pastiglie (circa 60–80.000 km). Si cambiano insieme alle pastiglie quando sono consumati.",
 Gomme:"Misura 185/65 R15. Controlla l’usura in primavera e fai l’inversione se serve."};
 const COMP=[
 {k:"Olio 5W-30",iv:"Ad ogni tagliando · ogni 20–25.000 km o 1 anno"},
 {k:"Filtro olio",iv:"Ad ogni cambio olio"},
 {k:"Filtro abitacolo",iv:"Ogni anno · ~15–20.000 km"},
-{k:"Filtro aria",iv:"Ogni 1–2 tagliandi · ~30–40.000 km"},
+{k:"Filtro aria",iv:"Ogni 2 tagliandi · ~30–40.000 km"},
 {k:"Filtro gasolio",iv:"Ogni 2 tagliandi · ~40–60.000 km"},
 {k:"Carter",iv:"Ad ogni cambio olio (tappo/guarnizione)"},
 {k:"Smaltimento",iv:"Ad ogni tagliando"}];
@@ -133,10 +138,12 @@ const GUIDE=[
 ["Periodicità","Prima dopo 4 anni dall’immatricolazione, poi ogni 2 anni.","Ogni 20–25.000 km o una volta l’anno (per Peugeot 208 diesel 2018)."],
 ["Costo medio","~ €79 (tariffa fissa).","€180–250 (base), €300–450 (completo)."],
 ["Se scade","Multa da 173 a 694 €, sospensione del libretto, fermo del veicolo.","Nessuna multa, ma rischio di danni al motore e perdita della garanzia (se ancora valida)."]];
-const SQL=`create table interventi (
+const SQL=`-- Se la tabella interventi esiste già, esegui solo questa riga:
+-- alter table interventi add column if not exists spesa numeric;
+create table interventi (
  id uuid primary key default gen_random_uuid(),
  data date not null, cat text not null, descr text,
- km integer, manodopera numeric, materiale numeric,
+ km integer, manodopera numeric, materiale numeric, spesa numeric,
  luogo text, note text, componenti jsonb,
  created_at timestamptz default now());
 create table config (key text primary key, value jsonb);
@@ -144,19 +151,26 @@ alter table interventi enable row level security;
 alter table config enable row level security;
 create policy "tutto" on interventi for all using (true) with check (true);
 create policy "tutto" on config for all using (true) with check (true);`;
-const seed=()=>({km:103107,kmDate:"2026-05-23",cfg:{},items:[
+const TAG25=[
+{n:"Olio 5W-30",p:29.99,m:20,t:"4 litri, Iper Arese. Servono 4 litri per il tagliando con cambio filtro olio motore"},
+{n:"Filtro olio",p:5.66,m:10,t:"5,66 € invece di 5,96 €"},
+{n:"Filtro abitacolo",p:7.58,m:10,t:"7,58 € invece di 7,98 €"},
+{n:"Filtro gasolio",p:31,m:20,t:"Preso in officina (Tecnocar), quello a immersione e non il metallico. Reso il primo (18,79 €) perché non andava bene"},
+{n:"Filtro aria",p:14.13,m:10,t:"14,13 € invece di 14,88 €. Ha un pezzo di gomma da tagliare"},
+{n:"Carter",p:0,m:2,t:""},{n:"Smaltimento",p:0,m:3,t:"Smaltimento rifiuti"}];
+const seed=()=>({mig:1,km:103107,kmDate:"2026-05-23",cfg:{noPay:{Assicurazione:true},m2:1},items:[
 {id:1,data:"2024-05-13",cat:"Revisione",descr:"Revisione",km:61985,manodopera:79,materiale:null,luogo:"",note:"",componenti:null},
 {id:2,data:"2024-10-11",cat:"Tagliando",descr:"Tagliando (senza filtro gasolio)",km:73000,manodopera:48,materiale:null,luogo:"Centro Auto Serviane",note:"Ricambi acquistati a parte (olio, filtro aria, abitacolo, filtro olio)",componenti:null},
 {id:3,data:"2024-11-02",cat:"Gomme",descr:"Cambio gomme anteriori",km:null,manodopera:null,materiale:null,luogo:"",note:"",componenti:null},
 {id:4,data:"2024-11-02",cat:"Pastiglie freni",descr:"Pastiglie freni anteriori",km:null,manodopera:null,materiale:null,luogo:"",note:"",componenti:null},
-{id:5,data:"2024-11-02",cat:"Pastiglie freni",descr:"Dischi freni anteriori",km:null,manodopera:null,materiale:null,luogo:"",note:"Di solito durano 2 cambi pastiglie",componenti:null},
+{id:5,data:"2024-11-02",cat:"Dischi freni",descr:"Dischi freni anteriori",km:null,manodopera:null,materiale:null,luogo:"",note:"Di solito durano 2 cambi pastiglie",componenti:null},
 {id:6,data:"2025-11-20",cat:"Altro",descr:"Cambio luci anteriori LED",km:null,manodopera:null,materiale:null,luogo:"",note:"",componenti:null},
 {id:7,data:"2025-12-13",cat:"Altro",descr:"Cambio tergicristalli anteriori",km:null,manodopera:null,materiale:null,luogo:"",note:"",componenti:null},
-{id:8,data:"2025-12-27",cat:"Tagliando",descr:"Tagliando completo",km:96468,manodopera:75,materiale:88.36,luogo:"",note:"",componenti:[
-{n:"Olio 5W-30",p:29.99,m:20,t:"4 litri, Iper Arese"},{n:"Filtro olio",p:5.66,m:10},{n:"Filtro abitacolo",p:7.58,m:10},{n:"Filtro gasolio",p:31,m:20,t:"in officina (tecnocar)"},{n:"Filtro aria",p:14.13,m:10},{n:"Carter",p:0,m:2},{n:"Smaltimento",p:0,m:3}]},
+{id:8,data:"2025-12-27",cat:"Tagliando",descr:"Tagliando completo",km:96468,manodopera:75,materiale:88.36,luogo:"",note:"",componenti:TAG25},
 {id:9,data:"2025-12-31",cat:"Gomme",descr:"Inversione gomme",km:null,manodopera:null,materiale:null,luogo:"",note:"",componenti:null},
 {id:10,data:"2026-04-30",cat:"Assicurazione",descr:"Rinnovo annuale",km:null,manodopera:null,materiale:null,luogo:"",note:"",componenti:null},
-{id:11,data:"2026-05-23",cat:"Revisione",descr:"Revisione",km:103107,manodopera:null,materiale:null,luogo:"",note:"",componenti:null}]});
+{id:11,data:"2026-05-23",cat:"Revisione",descr:"Revisione",km:103107,manodopera:null,materiale:null,luogo:"",note:"",componenti:null},
+{id:12,data:"2026-09-30",cat:"Bollo",descr:"Bollo",km:null,manodopera:null,materiale:null,spesa:null,luogo:"",note:"Pagato a fine settembre 2026: vale fino a settembre 2027",componenti:null}]});
 let S=seed(),sb=null,view="home",cur=null,fy=new Date().getFullYear()+1;
 const LS="auto-data-v2",SBK="auto-sb";
 try{sb=JSON.parse(localStorage.getItem(SBK))}catch(e){}
@@ -171,14 +185,28 @@ const dleft=s=>Math.round((D(s)-D(today()))/864e5);
 function addM(s,m){const d=D(s);d.setMonth(d.getMonth()+m);return d.toISOString().slice(0,10)}
 const kmDt=()=>S.kmDate||((S.items.filter(i=>i.km===S.km).sort((a,b)=>b.data.localeCompare(a.data))[0]||{}).data)||null;
 const setKm=(v,d)=>{S.km=v;S.kmDate=d||today()};
-const tot=i=>(i.manodopera==null&&i.materiale==null)?null:(+i.manodopera||0)+(+i.materiale||0);
+const tot=i=>{const a=[i.manodopera,i.materiale,i.spesa];return a.every(v=>v==null)?null:a.reduce((x,v)=>x+(+v||0),0)};
+const mm=i=>(i&&(i.cat==="Bollo"||i.cat.startsWith("Assicurazione"))&&!(S.cfg.noPay||{})[i.cat]&&tot(i)!=null)?`<div class="s">${eur(tot(i))} ÷ 12 = <b>${eur(tot(i)/12)}</b> al mese</div>`:"";
 const sum=a=>a.reduce((x,i)=>x+(tot(i)||0),0);
 /* ---- dati ---- */
 const req=(p,o={})=>fetch(sb.url.replace(/\/$/,"")+"/rest/v1/"+p,{...o,headers:{apikey:sb.key,Authorization:"Bearer "+sb.key,"Content-Type":"application/json",...(o.headers||{})}}).then(async r=>{if(!r.ok)throw new Error(await r.text());return r.status===204?null:r.json()});
-const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
+async function migrate(){
+  if(S.cfg.m2)return;
+  const ch=[];
+  S.items.forEach(i=>{
+    if(i.cat==="Pastiglie freni"&&/dischi/i.test(i.descr||"")){i.cat="Dischi freni";ch.push(i)}
+    if(i.cat==="Tagliando"&&i.data==="2025-12-27"&&i.componenti&&i.componenti.length===7){i.componenti=TAG25;ch.push(i)}});
+  S.cfg.noPay={...(S.cfg.noPay||{}),Assicurazione:true};S.cfg.m2=1;
+  if(sb)for(const i of ch)await req("interventi?id=eq."+i.id,{method:"PATCH",body:JSON.stringify({cat:i.cat,componenti:i.componenti})});
+  await saveCfg();
+}
+const saveLocal=()=>{if(sb)return;try{localStorage.setItem(LS,JSON.stringify(S));if(S.items.length)localStorage.setItem(LS+"-bak",JSON.stringify(S))}catch(e){}};
+function localBest(){let b=null;[LS,LS+"-bak"].forEach(k=>{try{const o=JSON.parse(localStorage.getItem(k));if(o&&o.items&&(!b||o.items.length>b.items.length))b=o}catch(e){}});return b}
 async function load(){
   if(sb){try{S.items=await req("interventi?select=*&order=data.desc");const c=await req("config?key=eq.auto&select=value");S.km=c[0]?c[0].value.km||0:0;S.kmDate=c[0]?c[0].value.kmDate:null;S.cfg=c[0]?c[0].value.cfg||{}:{}}catch(e){alert("Supabase non raggiungibile: "+e.message)}}
   else{try{const o=JSON.parse(localStorage.getItem(LS));if(o&&o.items)S=o}catch(e){}}
+  if(!sb&&!S.mig){S.mig=1;if(!S.items.some(i=>i.cat==="Bollo"))S.items.push({id:Date.now(),data:"2026-09-30",cat:"Bollo",descr:"Bollo",km:null,manodopera:null,materiale:null,spesa:null,luogo:"",note:"Pagato a fine settembre 2026: vale fino a settembre 2027",componenti:null});saveLocal()}
+  S.cfg=S.cfg||{};try{await migrate()}catch(e){}
   const pf=S.cfg&&S.cfg["Pastiglie freni"];if(pf&&pf.next==="2026-07-01"){delete pf.next;if(!sb)saveLocal();else saveCfg().catch(()=>{})}
 }
 const saveCfg=async()=>sb?req("config",{method:"POST",headers:{Prefer:"resolution=merge-duplicates"},body:JSON.stringify({key:"auto",value:{km:S.km,kmDate:S.kmDate,cfg:S.cfg}})}):saveLocal();
@@ -190,7 +218,7 @@ async function putItem(o,id){
 async function delItem(id){if(sb)await req("interventi?id=eq."+id,{method:"DELETE"});S.items=S.items.filter(i=>i.id!=id);if(!sb)saveLocal()}
 const run=async f=>{try{await f()}catch(e){alert("Errore: "+e.message)}render()};
 /* ---- calcoli ---- */
-const KMC=["Tagliando","Pastiglie freni","Gomme"];
+const KMC=["Tagliando","Pastiglie freni","Dischi freni","Gomme"];
 function ivl(r,k){const o=(S.cfg.rules||{})[r.n];if(o&&k in o)return o[k];const l=r.n===r.cat?S.cfg[r.cat]:null;if(l&&l[k]!==undefined)return l[k];return r[k]}
 function rstate(r){
   const its=S.items.filter(i=>i.cat===r.cat&&(!r.re||r.re.test(i.descr||""))).sort((a,b)=>b.data.localeCompare(a.data));
@@ -217,30 +245,37 @@ const SL={r:"Scaduto",a:"In arrivo",k:"Ok",n:"Da impostare"};
 /* ---- viste ---- */
 const fs2=s=>s?D(s).toLocaleDateString("it-IT",{day:"2-digit",month:"2-digit",year:"2-digit"}):"–";
 const hum=d=>{const a=Math.abs(d);return a<=60?a+" g":a<=1095?Math.round(a/30.4)+" mesi":(a/365).toFixed(1).replace(".",",")+" anni"};
-const gl=its=>{const ln=(t,i)=>`<div class="s">${t} <b>${i?fs2(i.data):"–"}</b> · <b>${i?eur(tot(i)):"–"}</b></div>`;
+const gl=its=>{const ln=(t,i)=>`<div class="s">${t} <b>${i?fs2(i.data):"–"}</b> · <b>${i?eur(tot(i)):"–"}</b>${i&&i.km?` · <b>${nk(i.km)} km</b>`:""}</div>`;
   return ln("Ultimo cambio gomme:",its.find(i=>!/invers/i.test(i.descr||"")))+ln("Ultima inversione:",its.find(i=>/invers/i.test(i.descr||"")))};
 function home(){
-  const all=CATS.map(c=>({c,x:calc(c)}));
-  const bad=all.filter(o=>o.x.st==="r"),warn=all.filter(o=>o.x.st==="a");
-  let h=`<div class="hero ${bad.length?"r":warn.length?"a":"k"}"><div class="hn">${bad.length?bad.length:warn.length||"✓"}</div><div class="grow"><b>${bad.length?(bad.length>1?"scaduti":"scaduto"):warn.length?"in arrivo":"Tutto in regola"}</b><div class="hs">${[...bad,...warn].map(o=>o.c+(o.x.dl!==null?" ("+(o.x.dl<0?"−":"")+hum(o.x.dl)+")":"")).join(" · ")||"Nessuna scadenza vicina"}</div></div></div>`;
-  h+=`<div class="list">`+all.map(({c,x})=>{const l=x.last;
+  const all=CATS.map(c=>({c,x:calc(c)})),X=Object.fromEntries(all.map(o=>[o.c,o.x])),np=S.cfg.noPay||{};
+  const act=all.filter(o=>!np[o.c]||true);
+  const bad=act.filter(o=>o.x.st==="r"),warn=act.filter(o=>o.x.st==="a");
+  let h=sb?"":`<div class="al a" data-t="imp" style="margin-bottom:12px;cursor:pointer"><span>⚠️</span><span>Dati solo su questo dispositivo: collega Supabase per ritrovarli anche su telefono e PC.</span></div>`;
+  h+=`<div class="hero ${bad.length?"r":warn.length?"a":"k"}"><div class="hn">${bad.length?bad.length:warn.length||"✓"}</div><div class="grow"><b>${bad.length?(bad.length>1?"scaduti":"scaduto"):warn.length?"in arrivo":"Tutto in regola"}</b><div class="hs">${[...bad,...warn].map(o=>o.c+(o.x.dl!==null?" ("+(o.x.dl<0?"−":"")+hum(o.x.dl)+")":"")).join(" · ")||"Nessuna scadenza vicina"}</div></div></div>`;
+  const lr=c=>{const x=X[c],l=x.last;
     const m=x.dl!==null?(x.dl<0?"−":"")+hum(x.dl):x.kl!==null?nk(x.kl)+" km":x.miss.length?"km?":"imposta";
     const m2=x.dl!==null&&x.kl!==null?(x.kl<0?"−":"")+nk(Math.abs(x.kl))+" km":"";
+    const ul=c==="Gomme"?gl(x.its):`<div class="s">Ultimo <b>${fs2(l&&l.data)}</b> · <b>${l?eur(tot(l)):"–"}</b>${l&&l.km?` · <b>${nk(l.km)} km</b>`:""}</div>`;
+    const tc=c==="Tagliando"?tagCost(1):null,pv=c==="Tagliando"?(tc?tc.c:(l&&tot(l))):null;
     return `<div class="lr ${x.st}" data-cat="${c}"><div class="ico">${ICON[c]}</div>
-    <div class="grow"><div class="nm">${c}</div>${c==="Gomme"?gl(x.its):`<div class="s">Ultimo <b>${fs2(l&&l.data)}</b> · <b>${l?eur(tot(l)):"–"}</b></div>`}<div class="s">Prossimo${x.multi?" ("+x.rule.toLowerCase()+")":""} <b>${x.next?fs2(x.next):x.nextKm?"~"+nk(x.nextKm)+" km":"–"}</b>${c==="Tagliando"&&l&&tot(l)!=null?` · prev. <b>≈${eur(tot(l),0)}</b>`:""}</div>${x.miss.length?'<div class="s wn">⚠ Km del lavoro mancanti: tocca per inserirli</div>':""}</div>
-    <div class="rt"><div class="mv">${m}</div><div class="s">${m2||SL[x.st]}</div></div></div>`}).join("")+`</div>`;
-  return h;
+    <div class="grow"><div class="nm">${c}<button class="inf" data-info="${c}" aria-label="Info">i</button></div>${np[c]?'<div class="s wn">👪 Non a carico tuo: la pagano i tuoi genitori</div>':""}${ul}${mm(l)}
+    <div class="s">Prossimo${x.multi?" ("+x.rule.toLowerCase()+")":""} <b>${x.next?fs2(x.next):x.nextKm?"~"+nk(x.nextKm)+" km":"–"}</b>${pv?` · prev. <b>≈${eur(pv,0)}</b>`:""}</div>${x.miss.length?'<div class="s wn">⚠ Km del lavoro mancanti: tocca per inserirli</div>':""}</div>
+    <div class="rt"><div class="mv">${m}</div><div class="s">${m2||SL[x.st]}</div></div></div>`};
+  return h+GR.map(g=>`<div class="list">${g.map(lr).join("")}</div>`).join("");
 }
 function itemRow(i,showCat){
-  const t=tot(i),b=[i.manodopera!=null?"Manodopera "+eur(i.manodopera):"",i.materiale!=null?"Materiale "+eur(i.materiale):""].filter(Boolean).join(" · ");
+  const t=tot(i),np=(S.cfg.noPay||{})[i.cat],b=[i.manodopera!=null?"Manodopera "+eur(i.manodopera):"",i.materiale!=null?"Materiale "+eur(i.materiale):""].filter(Boolean).join(" · ");
+  const cs=i.componenti&&i.componenti.length?`<div class="cw"><table class="cp"><colgroup><col style="width:46%"><col style="width:27%"><col style="width:27%"></colgroup><thead><tr><th>Componente</th><th>Articolo</th><th>Manodopera</th></tr></thead><tbody>${i.componenti.map(c=>`<tr><td><div class="t">${esc(c.n)}</div>${c.t?`<div class="s">${esc(c.t)}</div>`:""}</td><td class="n">${c.p?eur(c.p):"–"}</td><td class="n">${c.m?eur(c.m):"–"}</td></tr>`).join("")}</tbody><tfoot><tr><td>Totale speso</td><td class="n">${eur(i.materiale)}</td><td class="n">${eur(i.manodopera)}</td></tr><tr><td colspan="3" style="text-align:right">Totale assoluto: ${eur(t)}</td></tr></tfoot></table></div>`:"";
   return `<div class="row" data-id="${i.id}"><div class="ico">${ICON[i.cat]||"🔧"}</div><div class="grow"><div class="t">${esc(i.descr||i.cat)}</div>
-  <div class="s">${fd(i.data)}${showCat?" · "+esc(i.cat):""}${i.km?" · "+nk(i.km)+" km":""}</div>${i.luogo?`<div class="s">📍 ${esc(i.luogo)}</div>`:""}${b?`<div class="s">${b}</div>`:""}${i.note?`<div class="s">${esc(i.note)}</div>`:""}</div><div class="price">${t==null?"–":eur(t)}</div></div>`;
+  <div class="s">${fd(i.data)}${showCat?" · "+esc(i.cat):""}${i.km?" · "+nk(i.km)+" km":""}</div>${i.luogo?`<div class="s">📍 ${esc(i.luogo)}</div>`:""}${b&&!cs?`<div class="s">${b}</div>`:""}${mm(i)}${i.note?`<div class="s">${esc(i.note)}</div>`:""}</div><div class="price" ${np?'style="color:var(--mute)"':""}>${t==null?"–":eur(t)}${np?'<div class="s">non a carico</div>':""}</div>${cs}</div>`;
 }
+const np0=i=>!(S.cfg.noPay||{})[i.cat];
 function storico(){
   const its=[...S.items].sort((a,b)=>b.data.localeCompare(a.data)),y=String(new Date().getFullYear());
-  let h=`<div class="kpi"><div><b>${eur(sum(its),0)}</b><span>totale</span></div><div><b>${eur(its.reduce((a,i)=>a+(+i.manodopera||0),0),0)}</b><span>manodopera</span></div><div><b>${eur(its.reduce((a,i)=>a+(+i.materiale||0),0),0)}</b><span>materiale</span></div></div>
+  let h=`<div class="kpi"><div><b>${eur(sum(its.filter(np0)),0)}</b><span>totale</span></div><div><b>${eur(its.filter(np0).reduce((a,i)=>a+(+i.manodopera||0),0),0)}</b><span>manodopera</span></div><div><b>${eur(its.filter(np0).reduce((a,i)=>a+(+i.materiale||0),0),0)}</b><span>materiale</span></div></div>
   <div class="sec"><h2>Dal più recente</h2><button class="btn" data-add="">+ Nuovo</button></div>`,py="";
-  its.forEach(i=>{const yy=i.data.slice(0,4);if(yy!==py){h+=`<div class="yr">${yy} · ${eur(sum(its.filter(x=>x.data.startsWith(yy))),0)}</div>`;py=yy}h+=itemRow(i,true)});
+  its.forEach(i=>{const yy=i.data.slice(0,4);if(yy!==py){h+=`<div class="yr">${yy} · ${eur(sum(its.filter(x=>x.data.startsWith(yy)&&np0(x))),0)}</div>`;py=yy}h+=itemRow(i,true)});
   return h||'<p class="sub">Nessun intervento.</p>';
 }
 function detail(c){
@@ -249,7 +284,7 @@ function detail(c){
   <div class="box"><div class="top"><div class="ico">${ICON[c]}</div><div class="grow"><div class="nm">${c}</div></div><span class="chip ${x.st}">${SL[x.st]}</span></div>
   <p class="sub" style="margin:12px 0 0">${INFO[c]}</p>
   <div class="grid"><div><span>Prossima</span><b>${x.next?fd(x.next):"–"}</b></div><div><span>Prossimi km</span><b>${x.nextKm?nk(x.nextKm):"–"}</b></div><div><span>Manca</span><b>${x.left.join("<br>")||"–"}</b></div><div><span>Si ripete ogni</span><b>${[x.c.em?x.c.em+" mesi":"",x.c.ek?nk(x.c.ek)+" km":""].filter(Boolean).join(" / ")||"–"}</b></div></div>
-  <button class="btn g" style="margin-top:14px" data-cfg>Modifica scadenza</button></div>`;
+  <button class="btn g" style="margin-top:14px" data-cfg>Modifica scadenza</button>${c==="Assicurazione"?`<button class="btn g" style="margin:14px 0 0 8px" data-nopay>${(S.cfg.noPay||{})[c]?"Segna come a carico mio":"Segna come non a carico"}</button>`:""}</div>`;
   if(c==="Tagliando"){
     const lt=x.its.find(i=>i.componenti),lk=S.cfg.links||{};
     h+=`<div class="sec"><h2>Componenti</h2><button class="btn g" data-reg>+ Registra cambio</button></div><div class="box"><p class="sub" style="margin:0 0 6px">Frequenze indicative: verifica sempre il libretto di manutenzione.</p>
@@ -266,7 +301,7 @@ function detail(c){
 }
 function guida(){return `<div class="sec"><h2>Revisione o tagliando?</h2></div>`+GUIDE.map(g=>`<div class="box g2"><b>${g[0]}</b><div class="v"><em>REVISIONE (OBBLIGATORIA)</em>${g[1]}</div><div class="t2"><em>TAGLIANDO</em>${g[2]}</div></div>`).join("")}
 function imp(){
-  return `<div class="box"><div class="nm">Dati</div><p class="sub">Modalità attuale: <b>${sb?"Supabase":"solo questo dispositivo"}</b></p>
+  return `<div class="box"><div class="nm">Dati</div><p class="sub">Modalità attuale: <b>${sb?"Supabase":"solo questo dispositivo"}</b></p><p class="sub">Copia salvata su questo dispositivo: <b>${(localBest()||{items:[]}).items.length}</b> interventi</p>${!sb&&(localBest()||{items:[]}).items.length>S.items.length?'<button class="btn g" data-act="rest" style="margin-bottom:10px">Ripristina dalla copia di sicurezza</button>':""}
   <label>Supabase URL<input id="su" value="${esc(sb?.url||"")}" placeholder="https://xxxx.supabase.co"></label>
   <label>Chiave anon<input id="sk" value="${esc(sb?.key||"")}" placeholder="eyJ..."></label>
   <div class="fr" style="flex-wrap:wrap"><button class="ok" data-act="conn">Salva e connetti</button>${sb?'<button class="no" data-act="local">Torna in locale</button>':""}</div>
@@ -283,8 +318,9 @@ const RULES=[
 {n:"Revisione",cat:"Revisione",em:24},
 {n:"Bollo",cat:"Bollo",em:12},
 {n:"Assicurazione",cat:"Assicurazione",em:12},
-{n:"Pastiglie freni",cat:"Pastiglie freni",re:/pastigli/i,ek:30000},
-{n:"Dischi freni",cat:"Pastiglie freni",re:/dischi/i,ek:70000},
+{n:"Assicurazione Dacia",cat:"Assicurazione Dacia",em:12},
+{n:"Pastiglie freni",cat:"Pastiglie freni",ek:30000},
+{n:"Dischi freni",cat:"Dischi freni",ek:70000},
 {n:"Cambio gomme",cat:"Gomme",re:/^(?!.*invers)/i,ek:40000,em:72},
 {n:"Inversione gomme",cat:"Gomme",re:/invers/i,em:12,ek:20000}];
 const addD=(s,n)=>{const d=D(s);d.setDate(d.getDate()+Math.round(n));return d.toISOString().slice(0,10)};
@@ -294,36 +330,46 @@ function kmYear(){
   if(p.length<2)return 15000;const f=p[0],l=p[p.length-1],d=(D(l.data)-D(f.data))/864e5;
   return d>60&&l.km>f.km?Math.round((l.km-f.km)/d*365):15000;
 }
+const EVERY={"Olio 5W-30":1,"Filtro olio":1,"Filtro abitacolo":1,"Filtro aria":2,"Filtro gasolio":2,"Carter":1,"Smaltimento":1};
+function tagPlan(){
+  const ts=S.items.filter(i=>i.cat==="Tagliando").sort((a,b)=>b.data.localeCompare(a.data)),pl={};
+  ts.forEach((i,ix)=>(i.componenti||[]).forEach(c=>{const k=Object.keys(EVERY).find(n=>c.n.toLowerCase().startsWith(n.toLowerCase()));if(k&&!pl[k])pl[k]={c:(+c.p||0)+(+c.m||0),since:ix}}));
+  return pl;
+}
+function tagCost(k){const pl=tagPlan();if(!Object.keys(pl).length)return null;let c=0;const exc=[];Object.keys(pl).forEach(n=>{if((pl[n].since+k)%EVERY[n]===0)c+=pl[n].c;else exc.push(n)});return{c,exc}}
 function fcast(r){
   const em=ivl(r,"em"),ek=ivl(r,"ek"),ky=kmYear()/365;
   const its=S.items.filter(i=>i.cat===r.cat&&(!r.re||r.re.test(i.descr||""))).sort((a,b)=>b.data.localeCompare(a.data));
   const last=its[0],pr=its.find(i=>tot(i)!=null),price=pr?tot(pr):null;
+  const cost=k=>(r.n==="Tagliando"&&tagCost(k))||{c:price,exc:[]};
   const step=d=>{const c=[];if(em)c.push(addM(d,em));if(ek)c.push(addD(d,ek/ky));return c.length?c.sort()[0]:null};
   const c=S.cfg[r.cat]||{};let next=null;
   if(r.n===r.cat&&(c.next||c.nextKm))next=c.next||addD(today(),(c.nextKm-S.km)/ky);
   else if(last){const cs=[];if(em)cs.push(addM(last.data,em));if(ek&&last.km)cs.push(addD(today(),(last.km+ek-S.km)/ky));next=cs.sort()[0]||null}
+  let idx=0;const pc=()=>cost(++idx);
   const ev=[];let late=null,d=next,k=0;
-  if(d&&d<today()){late=d;d=step(today())}
-  while(d&&k++<15&&d.slice(0,4)<=String(fy)){if(d.slice(0,4)===String(fy))ev.push(d);d=step(d)}
+  if(d&&d<today()){late={d,...pc()};d=step(today())}
+  while(d&&k++<15&&d.slice(0,4)<=String(fy)){const x=pc();if(d.slice(0,4)===String(fy))ev.push({d,...x});d=step(d)}
   return{r,em,ek,last,pr,price,next,ev,late,nx:d};
 }
 function prev(){
-  const F=RULES.map(fcast),yr=String(fy);
+  const np=S.cfg.noPay||{},F=RULES.filter(r=>!np[r.cat]).map(fcast),yr=String(fy);
   const inY=F.filter(f=>f.ev.length),late=F.filter(f=>f.late),none=F.filter(f=>!f.next),out=F.filter(f=>f.next&&!f.ev.length&&!f.late);
-  const tY=inY.reduce((a,f)=>a+f.ev.length*(f.price||0),0),tL=late.reduce((a,f)=>a+(f.price||0),0),miss=inY.filter(f=>f.price==null).length;
+  const sc=f=>f.ev.reduce((a,e)=>a+(e.c||0),0);
+  const tY=inY.reduce((a,f)=>a+sc(f),0),tL=late.reduce((a,f)=>a+(f.late.c||0),0),miss=inY.filter(f=>f.ev.some(e=>e.c==null)).length;
   const rule=f=>[f.em?"ogni "+f.em+" mesi":"",f.ek?"ogni "+nk(f.ek)+" km":""].filter(Boolean).join(" o ");
   const row=(f,dt,extra)=>`<div class="pr" data-rule="${f.r.n}"><div class="ico">${ICON[f.r.cat]}</div><div class="grow"><div class="t" style="font-weight:650">${f.r.n}</div><div class="s">${dt}</div><div class="s">${rule(f)}${f.pr?" · prezzo come "+fd(f.pr.data):""}</div></div><div class="price">${extra}</div></div>`;
-  const am=f=>f.price==null?'<span class="s">prezzo?</span>':eur(f.price*(f.ev.length||1));
+  const am=f=>f.ev.every(e=>e.c==null)?'<span class="s">prezzo?</span>':eur(sc(f));
+  const dts=f=>f.ev.map(e=>fd(e.d)+(e.c!=null&&f.r.n==="Tagliando"?" · "+eur(e.c):"")+(e.exc.length?`<br>senza ${e.exc.map(x=>x.toLowerCase()).join(", ")}`:"")).join("<br>");
   let h=`<div class="box"><div class="yrs"><button data-fy="-1" ${fy<=new Date().getFullYear()?"disabled":""}>‹</button><b>${yr}</b><button data-fy="1">›</button></div>
-  <div style="text-align:center;margin-top:8px"><div class="big">≈ ${eur(tY,0)}</div><div class="sub">spesa prevista nel ${yr}${miss?` · ${miss} voci senza prezzo`:""}</div>
+  <div style="text-align:center;margin-top:8px"><div class="big">≈ ${eur(tY,0)}</div><div class="sub">spesa prevista nel ${yr} · circa <b>${eur(tY/12,0)}</b> al mese${miss?` · ${miss} voci senza prezzo`:""}</div>
   <div class="sub" style="margin-top:6px">Stima km: ~${nk(kmYear())} all’anno <button class="btn g" style="padding:3px 10px;font-size:.75rem" data-kmy>modifica</button></div></div></div>`;
-  if(late.length)h+=`<div class="sec"><h2>Da fare subito</h2>${tL?`<span class="chip r">${eur(tL,0)}</span>`:""}</div><div class="box">`+late.map(f=>row(f,"scaduta il "+fd(f.late),f.price==null?'<span class="s">prezzo?</span>':eur(f.price))).join("")+`</div><p class="sub">Questi non sono nel totale ${yr}: si fanno adesso. Dopo il lavoro il ciclo riparte da oggi.</p>`;
-  h+=`<div class="sec"><h2>Previste nel ${yr}</h2></div><div class="box">`+(inY.map(f=>row(f,f.ev.map(fd).join(" · "),am(f))).join("")||'<p class="sub">Nessuna spesa prevista.</p>')+`</div>`;
+  if(late.length)h+=`<div class="sec"><h2>Da fare subito</h2>${tL?`<span class="chip r">${eur(tL,0)}</span>`:""}</div><div class="box">`+late.map(f=>row(f,"scaduta il "+fd(f.late.d),f.late.c==null?'<span class="s">prezzo?</span>':eur(f.late.c))).join("")+`</div><p class="sub">Questi non sono nel totale ${yr}: si fanno adesso. Dopo il lavoro il ciclo riparte da oggi.</p>`;
+  h+=`<div class="sec"><h2>Previste nel ${yr}</h2></div><div class="box">`+(inY.map(f=>row(f,dts(f),am(f))).join("")||'<p class="sub">Nessuna spesa prevista.</p>')+`</div>`;
   if(out.length)h+=`<div class="sec"><h2>Non previste nel ${yr}</h2></div><div class="box">`+out.map(f=>row(f,"prossima: "+fd(f.nx||f.next),"–")).join("")+`</div>`;
   if(none.length)h+=`<div class="sec"><h2>Da impostare</h2></div><div class="box">`+none.map(f=>row(f,f.last&&f.ek&&!f.last.km?"inserisci i km dell’ultimo lavoro (dallo Storico)":"nessuna data: registra un intervento o imposta la scadenza","")).join("")+`</div>`;
-  return h+`<p class="sub">Stima in base ai prezzi che hai inserito e agli intervalli indicati: tocca una voce per cambiarli. Non include imprevisti, carburante o interventi “Altro”.</p>`;
+  return h+`<p class="sub">Il tagliando costa meno o più a seconda dei componenti da cambiare (es. filtro aria e gasolio ogni 2 tagliandi). ${np.Assicurazione?"L’assicurazione della Peugeot è esclusa: la pagano i tuoi genitori. ":""}Tocca una voce per cambiare gli intervalli. Non include imprevisti, carburante o interventi “Altro”.</p>`;
 }
-
 /* ---- scheda auto ---- */
 const FL=[["targa","Targa","text"],["telaio","Telaio (VIN)","text"],["imm","Immatricolazione","date"],["modello","Modello / motore","text"],["gomme","Misura gomme","text"],["pa","Pressione gomme ant. (bar)","text"],["pp","Pressione gomme post. (bar)","text"],["olio","Olio motore","text"],["litri","Litri olio","text"]];
 const schDef=()=>({fields:{gomme:"185/65 R15",olio:"5W-30",litri:"4"},parts:["Filtro olio","Filtro aria","Filtro abitacolo","Filtro gasolio","Pastiglie freni ant.","Dischi freni ant.","Tergicristalli","Lampade / luci","Batteria"].map(n=>({n,code:"",brand:"",note:"",url:""}))});
@@ -347,17 +393,26 @@ function render(){
   [...$("tabs").children].forEach(b=>b.classList.toggle("on",b.dataset.t===view));
 }
 /* ---- form ---- */
-function form(title,fields,vals,cb,del,check){
-  $("dt").textContent=title;
-  $("fields").innerHTML=fields.map(([k,l,t,o])=>`<label>${l}${t==="select"?`<select name="${k}">${o.map(v=>`<option ${v===vals[k]?"selected":""}>${v}</option>`).join("")}</select>`:`<input name="${k}" type="${t}" ${t==="number"?'step="any" inputmode="decimal"':""} value="${esc(vals[k]??"")}">`}</label>`).join("");
+function form(title,spec,vals,cb,del,check){
+  const FS=typeof spec==="function"?spec:()=>spec;let fields;
+  const draw=v=>{fields=FS(v);$("fields").innerHTML=fields.map(([k,l,t,o])=>`<label>${l}${t==="select"?`<select name="${k}">${o.map(x=>`<option ${x===v[k]?"selected":""}>${x}</option>`).join("")}</select>`:`<input name="${k}" type="${t}" ${t==="number"?'step="any" inputmode="decimal"':""} value="${esc(v[k]??"")}">`}</label>`).join("")};
+  const read=()=>{const o={};fields.forEach(([k,,t])=>{const el=$("f").elements[k];if(!el)return;const v=el.value;o[k]=t==="number"?(v===""?null:+v):v});return o};
+  $("dt").textContent=title;draw(vals);
+  $("fields").onchange=e=>{if(typeof spec==="function"&&e.target.name==="cat")draw({...vals,...read()})};
   $("rm").hidden=!del;$("rm").onclick=()=>{if(confirm("Eliminare?")){$("dlg").close();run(del)}};
-  $("f").onsubmit=e=>{const o={};fields.forEach(([k,,t])=>{const v=$("f").elements[k].value;o[k]=t==="number"?(v===""?null:+v):v});const m=check&&check(o);if(m){e.preventDefault();alert(m);return}run(()=>cb(o))};
+  $("f").onsubmit=e=>{const o=read();const m=check&&check(o);if(m){e.preventDefault();alert(m);return}run(()=>cb(o))};
   $("dlg").showModal();
 }
-const IF=[["data","Data","date"],["cat","Tipo","select",[...CATS,"Altro"]],["descr","Cosa è stato fatto","text"],["km","Km al momento del lavoro","number"],["manodopera","Spesa manodopera €","number"],["materiale","Spesa materiale €","number"],["luogo","Dove / chi lo ha fatto","text"],["note","Note","text"]];
+const SIMPLE=["Revisione","Bollo","Assicurazione","Assicurazione Dacia"],NOKM=["Bollo","Assicurazione","Assicurazione Dacia"];
+const IF=v=>{const c=v.cat,f=[["data",NOKM.includes(c)?"Data pagamento":"Data","date"],["cat","Tipo","select",[...CATS,"Altro"]]];
+  if(!SIMPLE.includes(c))f.push(["descr","Cosa è stato fatto","text"]);
+  if(!NOKM.includes(c))f.push(["km","Km al momento del lavoro","number"]);
+  if(SIMPLE.includes(c))f.push(["spesa","Spesa totale €","number"]);else f.push(["manodopera","Spesa manodopera €","number"],["materiale","Spesa materiale €","number"]);
+  f.push(["luogo",c.startsWith("Assicurazione")?"Compagnia / agenzia":"Dove / chi lo ha fatto","text"],["note","Note","text"]);return f};
+const fixSimple=o=>{if(SIMPLE.includes(o.cat)){o.manodopera=null;o.materiale=null;if(!o.descr)o.descr=o.cat}else delete o.spesa;return o};
 function addItem(cat){
   form("Nuovo intervento",IF,{data:today(),cat:cat||"Tagliando",km:""},async o=>{
-    if(!o.descr)o.descr=o.cat;await putItem(o);
+    if(!o.descr)o.descr=o.cat;await putItem(fixSimple(o));
     if(S.cfg[o.cat]){delete S.cfg[o.cat].next;delete S.cfg[o.cat].nextKm}
     if(o.km&&o.km>S.km)setKm(o.km,o.data);await saveCfg()},null,needKm);
 }
@@ -365,6 +420,11 @@ const needKm=o=>KMC.includes(o.cat)&&!o.km?"Inserisci i km del contachilometri a
 document.addEventListener("click",e=>{
   const g=s=>e.target.closest(s);let el;
   if(el=g("[data-t]")){view=el.dataset.t;cur=null;render();scrollTo(0,0)}
+  else if(el=g("[data-info]")){const c=el.dataset.info,rs=RULES.filter(r=>r.cat===c);
+    const ft=n=>n%12===0?(n/12===1?"anno":n/12+" anni"):n+" mesi";
+    const ln=rs.map(r=>{const em=ivl(r,"em"),ek=ivl(r,"ek"),p=[em?"ogni "+ft(em):"",ek?"ogni "+nk(ek)+" km":""].filter(Boolean).join(" oppure ");return (rs.length>1?"<b>"+esc(r.n)+"</b>: ":"")+(p||"nessun intervallo")+(em&&ek?" (il primo che arriva)":"")});
+    $("it").textContent=c;$("ib").innerHTML=`<p><b>Consigliato</b><br>${ln.join("<br>")}</p><p class="sub">${esc(INFO[c]||"")}</p>`;$("inf").showModal()}
+  else if(g("[data-nopay]")){S.cfg.noPay={...(S.cfg.noPay||{}),[cur]:!(S.cfg.noPay||{})[cur]};run(saveCfg)}
   else if(g("[data-back]")){cur=null;render()}
   else if(g("[data-sch]")){const c=sch();form("Dati auto",FL,c.fields||{},o=>saveSch({...c,fields:o}))}
   else if(g("[data-addpart]")){const c=sch();form("Nuovo ricambio",PF,{},o=>{if(!o.n)return;return saveSch({...c,parts:[...c.parts,o]})})}
@@ -383,24 +443,26 @@ document.addEventListener("click",e=>{
       if(o.km&&o.km>S.km)setKm(o.km,o.data);await saveCfg()},null,o=>needKm({...o,cat:"Tagliando"}))}
   else if(el=g("[data-add]"))addItem(el.dataset.add)
   else if(g("[data-cfg]")){const c=S.cfg[cur]||{},d=calc(cur);form("Scadenza "+cur+(d.multi?" · "+d.rule:""),[["next","Prossima scadenza","date"],["nextKm","Prossimi km","number"],["em","Si ripete ogni (mesi)","number"],["ek","Si ripete ogni (km)","number"]],{next:d.next,nextKm:d.nextKm,em:d.c.em,ek:d.c.ek},async o=>{S.cfg[cur]={...c,next:o.next===d.next?c.next:(o.next||null),nextKm:o.nextKm===d.nextKm?c.nextKm:o.nextKm};S.cfg.rules={...(S.cfg.rules||{}),[d.rule]:{em:o.em,ek:o.ek}};await saveCfg()})}
-  else if(el=g("[data-id]")){const id=el.dataset.id,i=S.items.find(x=>x.id==id);form("Modifica",IF,i,o=>putItem(o,id),()=>delItem(id))}
+  else if(el=g("[data-id]")){const id=el.dataset.id,i=S.items.find(x=>x.id==id);form("Modifica",IF,{...i,spesa:i.spesa??(SIMPLE.includes(i.cat)?tot(i):null)},o=>putItem(fixSimple(o),id),()=>delItem(id))}
   else if(el=g("[data-cat]")){cur=el.dataset.cat;render();scrollTo(0,0)}
   else if(g("#km")){const v=prompt("Ultimo chilometraggio registrato (dal contachilometri):",S.km);if(v!==null&&+v>0){setKm(+v);run(saveCfg)}}
   else if(el=g("[data-act]"))act(el.dataset.act);
 });
-async function act(a){
-  if(a==="conn"){const u=$("su").value.trim(),k=$("sk").value.trim();if(!u||!k)return alert("Inserisci URL e chiave.");saveLocal();sb={url:u,key:k};localStorage.setItem(SBK,JSON.stringify(sb));await load();render()}
+async function act(a,skip){
+  if(a==="conn"){const u=$("su").value.trim(),k=$("sk").value.trim();if(!u||!k)return alert("Inserisci URL e chiave.");saveLocal();sb={url:u,key:k};localStorage.setItem(SBK,JSON.stringify(sb));await load();render();const o=localBest();
+    if(!S.items.length&&o&&o.items.length&&confirm("Su Supabase non ci sono ancora dati. Carico quelli di questo dispositivo ("+o.items.length+" interventi)?"))await act("up",true)}
   if(a==="local"){sb=null;localStorage.removeItem(SBK);await load();render()}
-  if(a==="up"){let o;try{o=JSON.parse(localStorage.getItem(LS))}catch(e){}if(!o||!o.items)return alert("Nessun dato locale.");
-    if(!confirm("Caricare "+o.items.length+" interventi su Supabase?"))return;
-    run(async()=>{const rows=o.items.map(({id,...r})=>r);await req("interventi",{method:"POST",body:JSON.stringify(rows)});S.km=o.km;S.kmDate=o.kmDate;S.cfg=o.cfg||{};await saveCfg();await load()})}
+  if(a==="up"){const o=localBest();if(!o||!o.items.length)return alert("Nessun dato salvato su questo dispositivo.");
+    if(!skip&&!confirm("Caricare "+o.items.length+" interventi su Supabase?"))return;
+    await run(async()=>{const rows=o.items.map(({id,...r})=>r);await req("interventi",{method:"POST",body:JSON.stringify(rows)});S.km=o.km;S.kmDate=o.kmDate;S.cfg=o.cfg||{};await saveCfg();await load()})}
+  if(a==="rest"){const o=localBest();if(!o||!o.items.length)return alert("Nessuna copia trovata su questo dispositivo.");if(!confirm("Ripristino "+o.items.length+" interventi dalla copia di questo dispositivo?"))return;S=o;saveLocal();render()}
   if(a==="sql"){try{await navigator.clipboard.writeText(SQL);alert("Copiato.")}catch(e){alert("Copia non riuscita: seleziona il testo a mano.")}}
   if(a==="exp"){const l=document.createElement("a");l.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:"application/json"}));l.download="auto-"+today()+".json";l.click()}
   if(a==="imp")$("file").click();
 }
 document.addEventListener("change",e=>{if(e.target.id!=="file")return;const f=e.target.files[0];if(!f)return;
   f.text().then(t=>{try{const o=JSON.parse(t);if(!o.items)throw 0;S=o;if(!sb)saveLocal();render()}catch(x){alert("File non valido.")}})});
-$("cancel").onclick=()=>$("dlg").close();
+$("cancel").onclick=()=>$("dlg").close();$("infok").onclick=()=>$("inf").close();
 load().then(render);
 </script>
 </body>
