@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Auto · versione 3.6 -->
+<!-- Auto · versione 3.7 -->
 <html lang="it">
 <head>
 <meta charset="utf-8">
@@ -146,7 +146,7 @@ nav div{border-radius:20px;padding:4px;max-width:380px}nav button{padding:5px 2p
 </head>
 <body>
 <div class="app">
-  <div class="head"><div class="hl"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f6bff"/><stop offset="1" stop-color="#7a3cff"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#g)"/><path d="M15 62V53q0-4 4-5l9-2 8-11q2-3 6-3h19q4 0 6 3l9 11 8 2q4 1 4 5v9q0 3-3 3H18q-3 0-3-3z" fill="#fff"/><path d="M36 45l6-8h12v8zM60 45V37h4q2 0 3 2l5 6z" fill="#5a63ff"/><circle cx="33" cy="66" r="9" fill="#1b1f3a"/><circle cx="69" cy="66" r="9" fill="#1b1f3a"/><circle cx="33" cy="66" r="4" fill="#e9edff"/><circle cx="69" cy="66" r="4" fill="#e9edff"/></svg><div class="tw"><h1 id="ttl">Riepilogo</h1><span class="ver" id="ver">v3.6</span></div></div></div>
+  <div class="head"><div class="hl"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f6bff"/><stop offset="1" stop-color="#7a3cff"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#g)"/><path d="M15 62V53q0-4 4-5l9-2 8-11q2-3 6-3h19q4 0 6 3l9 11 8 2q4 1 4 5v9q0 3-3 3H18q-3 0-3-3z" fill="#fff"/><path d="M36 45l6-8h12v8zM60 45V37h4q2 0 3 2l5 6z" fill="#5a63ff"/><circle cx="33" cy="66" r="9" fill="#1b1f3a"/><circle cx="69" cy="66" r="9" fill="#1b1f3a"/><circle cx="33" cy="66" r="4" fill="#e9edff"/><circle cx="69" cy="66" r="4" fill="#e9edff"/></svg><div class="tw"><h1 id="ttl">Riepilogo</h1><span class="ver" id="ver">v3.7</span></div></div></div>
   <button class="kmb" id="km"></button>
   <div id="v"></div>
 </div>
@@ -210,7 +210,7 @@ const TAG25=[
 {n:"Carter",p:0,m:2,t:""},{n:"Smaltimento",p:0,m:3,t:"Smaltimento rifiuti"}];
 const seed=()=>({mig:1,km:0,kmDate:null,cfg:{noPay:{Assicurazione:true},m2:1},items:[]});
 /* ===== VERSIONE E SUPABASE: incolla qui URL e chiave anon ===== */
-const VERSION="3.6";
+const VERSION="3.7";
 const SB_URL="https://zdwzombpaixkcryfpkxg.supabase.co";   // es. https://xxxx.supabase.co
 const SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpkd3pvbWJwYWl4a2NyeWZwa3hnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE3MzczMTAsImV4cCI6MjA5NzMxMzMxMH0.ttAPvk-kV_BWC8RH43eVNXsN6HglLIQhp0rieWwjGPw";    // Project Settings → API → anon public
 const FIXED=/^https:\/\//.test(SB_URL)&&SB_KEY.length>20;
@@ -251,6 +251,7 @@ async function load(){
   else{try{const o=JSON.parse(localStorage.getItem(LS));if(o&&o.items)S=o}catch(e){}}
   if(!sb&&!S.mig){S.mig=1;if(!S.items.some(i=>i.cat==="Bollo"))S.items.push({id:Date.now(),data:"2026-09-30",cat:"Bollo",descr:"Bollo",km:null,manodopera:null,materiale:null,spesa:null,luogo:"",note:"Pagato a fine settembre 2026: vale fino a settembre 2027",componenti:null});saveLocal()}
   S.cfg=S.cfg||{};try{await migrate()}catch(e){}
+  try{await fillLibretto()}catch(e){}
   const pf=S.cfg&&S.cfg["Pastiglie freni"];if(pf&&pf.next==="2026-07-01"){delete pf.next;if(!sb)saveLocal();else saveCfg().catch(()=>{})}
 }
 const saveCfg=async()=>sb?req("config",{method:"POST",headers:{Prefer:"resolution=merge-duplicates"},body:JSON.stringify({key:"auto",value:{km:S.km,kmDate:S.kmDate,cfg:S.cfg}})}):saveLocal();
@@ -518,6 +519,12 @@ function prev(){
 const FL=[["targa","Targa","text"],["telaio","Telaio (VIN)","text"],["imm","Immatricolazione","date"],["modello","Modello / motore","text"],["gomme","Misura gomme","text"],["pa","Pressione gomme ant. (bar)","text"],["pp","Pressione gomme post. (bar)","text"],["olio","Olio motore","text"],["litri","Litri olio","text"]];
 const schDef=()=>({fields:{gomme:"185/65 R15",olio:"5W-30",litri:"4"},parts:["Filtro olio","Filtro aria","Filtro abitacolo","Filtro gasolio","Pastiglie freni ant.","Dischi freni ant.","Tergicristalli","Lampade / luci","Batteria"].map(n=>({n,code:"",brand:"",note:"",url:""}))});
 const sch=()=>S.cfg.scheda||schDef();
+const LIB={targa:"FX097PG",telaio:"VF3CCBHW6JT017756",imm:"2018-03-30",modello:"Peugeot 208 1.6 BlueHDi 75 CV (55 kW) · gasolio · Euro 6B · cambio manuale",gomme:"185/65 R15 86T (ammesse anche 195/55 R16 e 205/45 R17)"};
+async function fillLibretto(){
+  const c=sch(),f={...(c.fields||{})};if(S.cfg.libOk)return;
+  Object.entries(LIB).forEach(([k,v])=>{if(!f[k]||k==="gomme"&&f[k]==="185/65 R15")f[k]=v});
+  S.cfg.libOk=1;S.cfg.scheda={...c,fields:f};await saveCfg();
+}
 async function saveSch(x){S.cfg.scheda=x;await saveCfg()}
 function scheda(){
   const c=sch(),f=c.fields||{},lk=S.cfg.links||{};
