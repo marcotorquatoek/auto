@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Auto · versione 4.2 -->
+<!-- Auto · versione 4.3 -->
 <html lang="it">
 <head>
 <meta charset="utf-8">
@@ -149,7 +149,7 @@ nav div{border-radius:20px;padding:4px;max-width:380px}nav button{padding:5px 2p
 </head>
 <body>
 <div class="app">
-  <div class="head"><div class="hl"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f6bff"/><stop offset="1" stop-color="#7a3cff"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#g)"/><path d="M15 62V53q0-4 4-5l9-2 8-11q2-3 6-3h19q4 0 6 3l9 11 8 2q4 1 4 5v9q0 3-3 3H18q-3 0-3-3z" fill="#fff"/><path d="M36 45l6-8h12v8zM60 45V37h4q2 0 3 2l5 6z" fill="#5a63ff"/><circle cx="33" cy="66" r="9" fill="#1b1f3a"/><circle cx="69" cy="66" r="9" fill="#1b1f3a"/><circle cx="33" cy="66" r="4" fill="#e9edff"/><circle cx="69" cy="66" r="4" fill="#e9edff"/></svg><div class="tw"><h1 id="ttl">Riepilogo</h1><span class="ver" id="ver">v4.2</span></div></div></div>
+  <div class="head"><div class="hl"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f6bff"/><stop offset="1" stop-color="#7a3cff"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#g)"/><path d="M15 62V53q0-4 4-5l9-2 8-11q2-3 6-3h19q4 0 6 3l9 11 8 2q4 1 4 5v9q0 3-3 3H18q-3 0-3-3z" fill="#fff"/><path d="M36 45l6-8h12v8zM60 45V37h4q2 0 3 2l5 6z" fill="#5a63ff"/><circle cx="33" cy="66" r="9" fill="#1b1f3a"/><circle cx="69" cy="66" r="9" fill="#1b1f3a"/><circle cx="33" cy="66" r="4" fill="#e9edff"/><circle cx="69" cy="66" r="4" fill="#e9edff"/></svg><div class="tw"><h1 id="ttl">Riepilogo</h1><span class="ver" id="ver">v4.3</span></div></div></div>
   <button class="kmb" id="km"></button>
   <div id="v"></div>
 </div>
@@ -211,7 +211,7 @@ const TAG25=[
 {n:"Carter",p:0,m:2,t:""},{n:"Smaltimento",p:0,m:3,t:"Smaltimento rifiuti"}];
 const seed=()=>({mig:1,km:0,kmDate:null,cfg:{noPay:{Assicurazione:true},m2:1},items:[]});
 /* ===== VERSIONE E SUPABASE: incolla qui URL e chiave anon ===== */
-const VERSION="4.2";
+const VERSION="4.3";
 const SB_URL="https://zdwzombpaixkcryfpkxg.supabase.co";   // es. https://xxxx.supabase.co
 const SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpkd3pvbWJwYWl4a2NyeWZwa3hnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE3MzczMTAsImV4cCI6MjA5NzMxMzMxMH0.ttAPvk-kV_BWC8RH43eVNXsN6HglLIQhp0rieWwjGPw";    // Project Settings → API → anon public
 const FIXED=/^https:\/\//.test(SB_URL)&&SB_KEY.length>20;
@@ -473,8 +473,7 @@ const LIQ=[
 ["Liquido freni DOT 4","❌ No, controlla solo il livello","Ogni 2 anni (spurgo)"],
 ["Liquido refrigerante","✅ Sì, lo fai tu, a motore freddo","Ogni 5 anni o 120.000 km"],
 ["AdBlue","✅ Sì, lo fai tu","Mai: si consuma, si rabbocca e basta"],
-["Lavavetri","✅ Sì, lo fai tu","Mai: si consuma, si rabbocca e basta"],
-["Olio del cambio manuale","❌ No","Di norma mai (riempito a vita): si controlla solo che non perda"]];
+["Lavavetri","✅ Sì, lo fai tu","Mai: si consuma, si rabbocca e basta"]];
 const liquidi=()=>`<div class="sec"><h2>Liquidi: rabbocco o sostituzione?</h2></div><div class="box" style="padding:6px 12px"><table class="cp lq"><colgroup><col style="width:32%"><col style="width:30%"><col style="width:38%"></colgroup><thead><tr><th>Liquido</th><th style="text-align:left">Rabbocco</th><th style="text-align:left">Svuota e rifai</th></tr></thead><tbody>${LIQ.map(([n,a,b])=>`<tr><td class="t">${n}</td><td>${a}</td><td>${b}</td></tr>`).join("")}</tbody></table></div>`;
 function manuale(){return liquidi()+`<div class="sec"><h2>Quando cambiare cosa</h2></div><p class="sub" style="margin:0 4px 8px">Indicazioni generali per la tua 208 1.6 BlueHDi: controlla sempre il libretto di manutenzione.</p>`+MAN.map(([g,l])=>`<div class="yr">${g}</div><div class="list">${l.map(([n,w,t])=>`<div class="mi"><div class="t">${n}</div><div class="mw">${w}</div>${t?`<div class="s">${t}</div>`:""}</div>`).join("")}</div>`).join("")}
 function guida(){return manuale()+`<div class="sec"><h2>Revisione o tagliando?</h2></div>`+GUIDE.map(g=>`<div class="box g2"><b>${g[0]}</b><div class="v"><em>REVISIONE (OBBLIGATORIA)</em>${g[1]}</div><div class="t2"><em>TAGLIANDO</em>${g[2]}</div></div>`).join("")}
