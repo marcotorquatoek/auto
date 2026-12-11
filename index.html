@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Auto · versione 3.9 -->
+<!-- Auto · versione 4.1 -->
 <html lang="it">
 <head>
 <meta charset="utf-8">
@@ -148,7 +148,7 @@ nav div{border-radius:20px;padding:4px;max-width:380px}nav button{padding:5px 2p
 </head>
 <body>
 <div class="app">
-  <div class="head"><div class="hl"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f6bff"/><stop offset="1" stop-color="#7a3cff"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#g)"/><path d="M15 62V53q0-4 4-5l9-2 8-11q2-3 6-3h19q4 0 6 3l9 11 8 2q4 1 4 5v9q0 3-3 3H18q-3 0-3-3z" fill="#fff"/><path d="M36 45l6-8h12v8zM60 45V37h4q2 0 3 2l5 6z" fill="#5a63ff"/><circle cx="33" cy="66" r="9" fill="#1b1f3a"/><circle cx="69" cy="66" r="9" fill="#1b1f3a"/><circle cx="33" cy="66" r="4" fill="#e9edff"/><circle cx="69" cy="66" r="4" fill="#e9edff"/></svg><div class="tw"><h1 id="ttl">Riepilogo</h1><span class="ver" id="ver">v3.9</span></div></div></div>
+  <div class="head"><div class="hl"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f6bff"/><stop offset="1" stop-color="#7a3cff"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#g)"/><path d="M15 62V53q0-4 4-5l9-2 8-11q2-3 6-3h19q4 0 6 3l9 11 8 2q4 1 4 5v9q0 3-3 3H18q-3 0-3-3z" fill="#fff"/><path d="M36 45l6-8h12v8zM60 45V37h4q2 0 3 2l5 6z" fill="#5a63ff"/><circle cx="33" cy="66" r="9" fill="#1b1f3a"/><circle cx="69" cy="66" r="9" fill="#1b1f3a"/><circle cx="33" cy="66" r="4" fill="#e9edff"/><circle cx="69" cy="66" r="4" fill="#e9edff"/></svg><div class="tw"><h1 id="ttl">Riepilogo</h1><span class="ver" id="ver">v4.1</span></div></div></div>
   <button class="kmb" id="km"></button>
   <div id="v"></div>
 </div>
@@ -177,9 +177,7 @@ const COMP=[
 {k:"Filtro aria",iv:"Ad ogni tagliando · ogni anno"},
 {k:"Filtro gasolio",iv:"Ogni 2 tagliandi · ~40–60.000 km"},
 {k:"Liquido freni DOT 4",q:"1 litro (lo spurgo ne usa 0,5–0,8)",iv:"Ogni 2 anni · spurgo, ~1 litro"},
-{k:"Liquido refrigerante",info:"Va sostituito ogni 5 anni o 120.000 km (al primo dei due). Capacità 6 litri. L’auto ha 8 anni: se non è mai stato cambiato può essere da sostituire, non solo da rabboccare. Chiedilo all’officina: in quel caso servono 6 litri già pronti.",q:"1 litro già pronto per il rabbocco · 6 litri se va sostituito",iv:"Controllo e rabbocco ad ogni tagliando"},
-{k:"Lavavetri",q:"tanica da 5 litri pronta all’uso, invernale",iv:"Controllo e rabbocco ad ogni tagliando"},
-{k:"AdBlue",info:"Sui BlueHDi, a ogni tagliando programmato l’officina riempie il serbatoio dell’AdBlue: se l’auto lo usa, è normale portarlo al tagliando.",q:"tanica da 10 litri (serbatoio 17 litri), solo se c’è il tappo blu",iv:"Rabbocco se serve (solo se c’è il tappo blu)"},
+{k:"Liquido refrigerante",info:"Qui solo quando va sostituito (ogni 5 anni o 120.000 km). Se non risulta mai cambiato, chiedi all’officina se è da fare. I rabbocchi li fai tu.",q:"6 litri già pronti",iv:"Sostituzione ogni 5 anni o 120.000 km"},
 {k:"Carter",iv:"Ad ogni cambio olio (tappo/guarnizione)"},
 {k:"Smaltimento",iv:"Ad ogni tagliando"}];
 const GUIDE=[
@@ -212,7 +210,7 @@ const TAG25=[
 {n:"Carter",p:0,m:2,t:""},{n:"Smaltimento",p:0,m:3,t:"Smaltimento rifiuti"}];
 const seed=()=>({mig:1,km:0,kmDate:null,cfg:{noPay:{Assicurazione:true},m2:1},items:[]});
 /* ===== VERSIONE E SUPABASE: incolla qui URL e chiave anon ===== */
-const VERSION="3.9";
+const VERSION="4.1";
 const SB_URL="https://zdwzombpaixkcryfpkxg.supabase.co";   // es. https://xxxx.supabase.co
 const SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpkd3pvbWJwYWl4a2NyeWZwa3hnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE3MzczMTAsImV4cCI6MjA5NzMxMzMxMH0.ttAPvk-kV_BWC8RH43eVNXsN6HglLIQhp0rieWwjGPw";    // Project Settings → API → anon public
 const FIXED=/^https:\/\//.test(SB_URL)&&SB_KEY.length>20;
@@ -383,8 +381,8 @@ function shopLinks(k){const o=SI(k);if(o.links)return o.links.filter(l=>l.u);con
 function shopList(){
   const pl=tagPlan(),sh=S.cfg.shop||{},parts=sch().parts||[];
   const need=[],skip=[];
-  const nt=calc("Tagliando").next,lf=wst(WATCH[0]).last,lfd=lf?addM(lf.data,24):null;
-  COMP.filter(p=>!NOBUY.includes(p.k)).forEach(p=>{const q=pl[p.k],n=p.k==="Liquido freni DOT 4"?(!lfd||!nt||lfd<=addM(nt,2)):(!q||(q.since+1)%(EVERY[p.k]||1)===0);
+  const nt=calc("Tagliando").next,lf=wst(WATCH[0]).last,lfd=lf?addM(lf.data,24):null,rl=wst(WATCH.find(w=>w.n==="Liquido refrigerante")).last,rfd=addM(rl?rl.data:immD(),60);
+  COMP.filter(p=>!NOBUY.includes(p.k)).forEach(p=>{const q=pl[p.k],n=p.k==="Liquido freni DOT 4"?(!lfd||!nt||lfd<=addM(nt,2)):p.k==="Liquido refrigerante"?(!nt||rfd<=addM(nt,2)):(!q||(q.since+1)%(EVERY[p.k]||1)===0);
     const lc=lastComp(p.k),o=SI(p.k),last=lc&&+lc.p?+lc.p:null,exp=o.price!=null?+o.price:null;
     const pt=parts.find(x=>x.n.toLowerCase()===p.k.toLowerCase())||{};
     (n?need:skip).push({k:p.k,q:p.q||"",info:p.info||"",last,exp,pr:exp!=null?exp:last,note:o.note!=null?o.note:(lc&&lc.t||""),links:shopLinks(p.k).sort((a,b)=>(b.y||0)-(a.y||0)),code:pt.code||"",on:!!sh[p.k]})});
@@ -400,7 +398,7 @@ function shopBox(){
     <div class="s">${pz}${x.code?` · <span class="code" data-copy="${esc(x.code)}" style="margin:0;padding:1px 7px;font-size:.8rem">${esc(x.code)} ⧉</span>`:""}</div>${x.q?`<div class="s">📦 Quantità: <b>${esc(x.q)}</b></div>`:""}${x.info?`<div class="s inf2">ℹ️ ${esc(x.info)}</div>`:""}${x.note?`<div class="s sn">📝 ${esc(x.note)}</div>`:""}
     <div class="lk">${x.links.map(l=>/^https?:\/\//i.test(l.u)?`<a href="${esc(l.u)}" target="_blank" rel="noopener noreferrer">🛒 Apri link${l.y?" – "+l.y:""}</a>`:"").join("")}<button data-shopedit="${esc(x.k)}">✎ Modifica</button></div></div></div>`}).join("");
   if(s.skip.length)h+=`<p class="sub" style="margin:10px 0 0">Non servono stavolta: ${s.skip.map(x=>x.k.toLowerCase()).join(", ")} (non è ancora il momento).</p>`;
-  return h+`<p class="sub" style="margin:6px 0 0">Prezzi previsti e note valgono solo per questa lista, non cambiano lo storico. Quando registri il tagliando la lista si azzera.</p></div>`;
+  return h+`<p class="sub" style="margin:6px 0 0">🧴 Lavavetri, AdBlue e rabbocchi di refrigerante e olio li fai tu: <button class="btn g" style="padding:2px 9px;font-size:.72rem" data-t="guida">vedi come</button></p><p class="sub" style="margin:6px 0 0">Prezzi previsti e note valgono solo per questa lista, non cambiano lo storico. Quando registri il tagliando la lista si azzera.</p></div>`;
 }
 function shopEdit(k){
   const o=SI(k),x=shopList().need.concat(shopList().skip).find(z=>z.k===k)||{},L=x.links||[];
@@ -439,17 +437,20 @@ function detail(c){
   return h;
 }
 const MAN=[
-["Tagliando",[
-["Olio motore 5W-30","Ogni anno o 20–25.000 km","Capacità circa 4,5 litri: tienine 5."],
-["Filtro olio","A ogni cambio olio",""],
+["Tagliando · lo fa l’officina (svuota e rifà)",[
+["Olio motore 5W-30 + filtro olio","Ogni anno o 20–25.000 km","Capacità circa 4,5 litri: compra 5 litri, quello che avanza ti serve per i rabbocchi."],
 ["Filtro aria","Ogni anno (tua scelta)","Di norma basterebbe ogni 2 tagliandi, circa 40.000 km."],
 ["Filtro abitacolo","Ogni anno","Se l’aria del clima puzza o arriva poca, cambialo prima."],
 ["Filtro gasolio","Ogni 2 tagliandi, circa 40–60.000 km","Usa quello a immersione, non il metallico."],
-["Liquido freni DOT 4","Ogni 2 anni","Spurgo: porta 1 litro. Assorbe umidità e con il tempo frena peggio."],
-["Liquido refrigerante","Rabbocco a ogni tagliando · sostituzione ogni 5 anni o 120.000 km","Capacità 6 litri. Usa lo stesso tipo che c’è già."],
-["Lavavetri","Rabbocco quando serve","D’inverno usa quello antigelo."],
-["AdBlue","Rabbocco a ogni tagliando, se l’auto lo usa","Serbatoio 17 litri. Controlla se c’è il tappo blu."],
+["Spurgo liquido freni DOT 4","Ogni 2 anni","Porta 1 litro. Il liquido assorbe umidità e con il tempo frena peggio."],
+["Sostituzione liquido refrigerante","Ogni 5 anni o 120.000 km","Servono 6 litri già pronti, dello stesso tipo. Se non è mai stato cambiato, chiedi all’officina."],
 ["Tappo carter / guarnizione","A ogni cambio olio",""]]],
+["Rabbocchi · li fai tu",[
+["Lavavetri","Quando si svuota","Tappo con il simbolo del parabrezza. D’inverno usa quello antigelo. Compra la tanica da 5 litri."],
+["AdBlue","Quando si accende la spia o compare l’avviso","Bocchettone blu accanto al tappo del gasolio. Versa con calma: se cola macchia e corrode. Serbatoio 17 litri, tanica da 10. Non lasciarlo finire: con il serbatoio vuoto l’auto non riparte."],
+["Liquido refrigerante","Controlla ogni mese, rabbocca se è sotto MIN","Solo a motore freddo: da caldo il tappo è in pressione e il liquido scotta. Livello tra MIN e MAX, stesso tipo che c’è già. Se scende spesso c’è una perdita: fallo vedere."],
+["Olio motore","Controlla l’asticella ogni mese","A motore freddo e con l’auto in piano. Se è vicino al minimo aggiungi un po’ di 5W-30 (va bene quello avanzato dal tagliando)."],
+["Liquido freni","Controlla solo il livello, non rabboccare","Se scende vuol dire pastiglie consumate o una perdita: fallo controllare in officina."]]],
 ["Freni e gomme",[
 ["Pastiglie anteriori","Ogni 30–40.000 km, a consumo","Al tagliando fai misurare lo spessore: sotto 3 mm circa si cambiano. Segnali: stridio o spia freni."],
 ["Dischi anteriori","Circa ogni 2 cambi di pastiglie (60–80.000 km)","Si cambiano se sono sotto lo spessore minimo o rigati."],
@@ -500,7 +501,7 @@ function kmYear(){
   if(p.length<2)return 15000;const f=p[0],l=p[p.length-1],d=(D(l.data)-D(f.data))/864e5;
   return d>60&&l.km>f.km?Math.round((l.km-f.km)/d*365):15000;
 }
-const EVERY={"Olio 5W-30":1,"Filtro olio":1,"Filtro abitacolo":1,"Filtro aria":1,"Filtro gasolio":2,"Liquido freni DOT 4":2,"Liquido refrigerante":1,"Lavavetri":1,"AdBlue":1,"Carter":1,"Smaltimento":1};
+const EVERY={"Olio 5W-30":1,"Filtro olio":1,"Filtro abitacolo":1,"Filtro aria":1,"Filtro gasolio":2,"Liquido freni DOT 4":2,"Liquido refrigerante":5,"Carter":1,"Smaltimento":1};
 function tagPlan(){
   const ts=S.items.filter(i=>i.cat==="Tagliando").sort((a,b)=>b.data.localeCompare(a.data)),pl={};
   ts.forEach((i,ix)=>(i.componenti||[]).forEach(c=>{const k=Object.keys(EVERY).find(n=>c.n.toLowerCase().startsWith(n.toLowerCase()));if(k&&!pl[k])pl[k]={c:(+c.p||0)+(+c.m||0),since:ix}}));
