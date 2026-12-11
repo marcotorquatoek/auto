@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Auto · versione 2.2 -->
+<!-- Auto · versione 2.3 -->
 <html lang="it">
 <head>
 <meta charset="utf-8">
@@ -102,7 +102,7 @@ input,select,textarea{font-size:16px!important;display:block;width:100%;margin-t
 </head>
 <body>
 <div class="app">
-  <div class="head"><div class="hl"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f6bff"/><stop offset="1" stop-color="#7a3cff"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#g)"/><path d="M15 62V53q0-4 4-5l9-2 8-11q2-3 6-3h19q4 0 6 3l9 11 8 2q4 1 4 5v9q0 3-3 3H18q-3 0-3-3z" fill="#fff"/><path d="M36 45l6-8h12v8zM60 45V37h4q2 0 3 2l5 6z" fill="#5a63ff"/><circle cx="33" cy="66" r="9" fill="#1b1f3a"/><circle cx="69" cy="66" r="9" fill="#1b1f3a"/><circle cx="33" cy="66" r="4" fill="#e9edff"/><circle cx="69" cy="66" r="4" fill="#e9edff"/></svg><div><h1><span id="ttl">Riepilogo</span> <small id="ver" style="font-size:.8rem;font-weight:600;color:var(--mute);vertical-align:middle">v2.2</small></h1></div></div><button class="km" id="km"></button></div>
+  <div class="head"><div class="hl"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f6bff"/><stop offset="1" stop-color="#7a3cff"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#g)"/><path d="M15 62V53q0-4 4-5l9-2 8-11q2-3 6-3h19q4 0 6 3l9 11 8 2q4 1 4 5v9q0 3-3 3H18q-3 0-3-3z" fill="#fff"/><path d="M36 45l6-8h12v8zM60 45V37h4q2 0 3 2l5 6z" fill="#5a63ff"/><circle cx="33" cy="66" r="9" fill="#1b1f3a"/><circle cx="69" cy="66" r="9" fill="#1b1f3a"/><circle cx="33" cy="66" r="4" fill="#e9edff"/><circle cx="69" cy="66" r="4" fill="#e9edff"/></svg><div><h1><span id="ttl">Riepilogo</span> <small id="ver" style="font-size:.8rem;font-weight:600;color:var(--mute);vertical-align:middle">v2.3</small></h1></div></div><button class="km" id="km"></button></div>
   <div id="v"></div>
 </div>
 <nav><div id="tabs">
@@ -161,7 +161,7 @@ const TAG25=[
 {n:"Carter",p:0,m:2,t:""},{n:"Smaltimento",p:0,m:3,t:"Smaltimento rifiuti"}];
 const seed=()=>({mig:1,km:0,kmDate:null,cfg:{noPay:{Assicurazione:true},m2:1},items:[]});
 /* ===== VERSIONE E SUPABASE: incolla qui URL e chiave anon ===== */
-const VERSION="2.2";
+const VERSION="2.3";
 const SB_URL="https://zdwzombpaixkcryfpkxg.supabase.co";   // es. https://xxxx.supabase.co
 const SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpkd3pvbWJwYWl4a2NyeWZwa3hnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE3MzczMTAsImV4cCI6MjA5NzMxMzMxMH0.ttAPvk-kV_BWC8RH43eVNXsN6HglLIQhp0rieWwjGPw";    // Project Settings → API → anon public
 const FIXED=/^https:\/\//.test(SB_URL)&&SB_KEY.length>20;
@@ -184,7 +184,7 @@ const tot=i=>{const a=[i.manodopera,i.materiale,i.spesa];return a.every(v=>v==nu
 const mm=i=>(i&&(i.cat==="Bollo"||i.cat.startsWith("Assicurazione"))&&!(S.cfg.noPay||{})[i.cat]&&tot(i)!=null)?`<div class="s">${eur(tot(i))} ÷ 12 = <b>${eur(tot(i)/12)}</b> al mese</div>`:"";
 const sum=a=>a.reduce((x,i)=>x+(tot(i)||0),0);
 /* ---- dati ---- */
-const req=(p,o={})=>fetch(sb.url.replace(/\/$/,"")+"/rest/v1/"+p,{...o,headers:{apikey:sb.key,Authorization:"Bearer "+sb.key,"Content-Type":"application/json",...(o.headers||{})}}).then(async r=>{if(!r.ok)throw new Error(await r.text());return r.status===204?null:r.json()});
+const req=(p,o={})=>fetch(sb.url.replace(/\/$/,"")+"/rest/v1/"+p,{...o,headers:{apikey:sb.key,Authorization:"Bearer "+sb.key,"Content-Type":"application/json",...(o.headers||{})}}).then(async r=>{if(!r.ok)throw new Error(await r.text());const t=await r.text();return t?JSON.parse(t):null});
 async function migrate(){
   if(S.cfg.m2)return;
   const ch=[];
