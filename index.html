@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Auto · versione 2.8 -->
+<!-- Auto · versione 3.0 -->
 <html lang="it">
 <head>
 <meta charset="utf-8">
@@ -132,12 +132,19 @@ nav div{border-radius:20px;padding:4px;max-width:380px}nav button{padding:5px 2p
 .cp{font-size:.74rem}.cp .t{font-size:.78rem}.cp td{padding:6px 0}.cp th{font-size:.6rem}
 .lr .s b{color:var(--mute);font-weight:500}
 .lr .s.pl{color:var(--ink);margin-top:3px;padding-top:3px;border-top:1px dashed var(--line)}.lr .s.pl b{color:var(--ink);font-weight:650}
+.wt{border-bottom:1px solid var(--line)}.wt:last-child{border:0}
+.wt summary{list-style:none;display:flex;gap:10px;align-items:center;padding:8px 12px;cursor:pointer}.wt summary::-webkit-details-marker{display:none}
+.wt .ico{width:28px;height:28px;font-size:.9rem;border-radius:8px;background:var(--ns)}.wt .nm{display:block;font-size:.88rem;font-weight:650}.wt .s{display:block;font-size:.7rem}
+.wt .ar{color:var(--mute);transition:transform .2s}.wt[open] .ar{transform:rotate(90deg)}.wt p{margin:0;padding:0 12px 10px 50px;font-size:.78rem;color:var(--mute);line-height:1.45}
+#fields{display:flex;flex-wrap:wrap;gap:0 8px}#fields label{flex:1 1 100%}#fields label.half{flex:1 1 40%}
+.fh{flex:1 1 100%;margin-top:16px;padding-top:10px;border-top:1px solid var(--line);font-size:.88rem;display:flex;justify-content:space-between;gap:8px;align-items:baseline}.fh span{color:var(--mute);font-size:.7rem;text-align:right}
+.dl{font-size:.6rem;font-weight:700}.dl.up{color:var(--r)}.dl.dn{color:var(--g)}
 .inf{width:14px;height:14px;font-size:.55rem;margin-left:5px;border-width:1px}
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="head"><div class="hl"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f6bff"/><stop offset="1" stop-color="#7a3cff"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#g)"/><path d="M15 62V53q0-4 4-5l9-2 8-11q2-3 6-3h19q4 0 6 3l9 11 8 2q4 1 4 5v9q0 3-3 3H18q-3 0-3-3z" fill="#fff"/><path d="M36 45l6-8h12v8zM60 45V37h4q2 0 3 2l5 6z" fill="#5a63ff"/><circle cx="33" cy="66" r="9" fill="#1b1f3a"/><circle cx="69" cy="66" r="9" fill="#1b1f3a"/><circle cx="33" cy="66" r="4" fill="#e9edff"/><circle cx="69" cy="66" r="4" fill="#e9edff"/></svg><div class="tw"><h1 id="ttl">Riepilogo</h1><span class="ver" id="ver">v2.8</span></div></div></div>
+  <div class="head"><div class="hl"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f6bff"/><stop offset="1" stop-color="#7a3cff"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#g)"/><path d="M15 62V53q0-4 4-5l9-2 8-11q2-3 6-3h19q4 0 6 3l9 11 8 2q4 1 4 5v9q0 3-3 3H18q-3 0-3-3z" fill="#fff"/><path d="M36 45l6-8h12v8zM60 45V37h4q2 0 3 2l5 6z" fill="#5a63ff"/><circle cx="33" cy="66" r="9" fill="#1b1f3a"/><circle cx="69" cy="66" r="9" fill="#1b1f3a"/><circle cx="33" cy="66" r="4" fill="#e9edff"/><circle cx="69" cy="66" r="4" fill="#e9edff"/></svg><div class="tw"><h1 id="ttl">Riepilogo</h1><span class="ver" id="ver">v3.0</span></div></div></div>
   <button class="kmb" id="km"></button>
   <div id="v"></div>
 </div>
@@ -197,7 +204,7 @@ const TAG25=[
 {n:"Carter",p:0,m:2,t:""},{n:"Smaltimento",p:0,m:3,t:"Smaltimento rifiuti"}];
 const seed=()=>({mig:1,km:0,kmDate:null,cfg:{noPay:{Assicurazione:true},m2:1},items:[]});
 /* ===== VERSIONE E SUPABASE: incolla qui URL e chiave anon ===== */
-const VERSION="2.8";
+const VERSION="3.0";
 const SB_URL="https://zdwzombpaixkcryfpkxg.supabase.co";   // es. https://xxxx.supabase.co
 const SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpkd3pvbWJwYWl4a2NyeWZwa3hnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE3MzczMTAsImV4cCI6MjA5NzMxMzMxMH0.ttAPvk-kV_BWC8RH43eVNXsN6HglLIQhp0rieWwjGPw";    // Project Settings → API → anon public
 const FIXED=/^https:\/\//.test(SB_URL)&&SB_KEY.length>20;
@@ -287,6 +294,15 @@ const fs2=s=>s?D(s).toLocaleDateString("it-IT",{day:"2-digit",month:"2-digit",ye
 const hum=d=>{const a=Math.abs(d);return a<=60?a+" g":a<=1095?Math.round(a/30.4)+" mesi":(a/365).toFixed(1).replace(".",",")+" anni"};
 const gl=its=>{const ln=(t,i)=>`<div class="s">${t} <b>${i?fs2(i.data):"–"}</b> · <b>${i?eur(tot(i)):"–"}</b>${i&&i.km?` · <b>${nk(i.km)} km</b>`:""}</div>`;
   return ln("Ultimo cambio gomme:",its.find(i=>!/invers/i.test(i.descr||"")))+ln("Ultima inversione:",its.find(i=>/invers/i.test(i.descr||"")))};
+const WATCH=[
+["💧","Liquido freni","ogni 2 anni · 50–90 €","È l’unico che farei subito. Assorbe umidità e frena peggio. Si fa con il prossimo tagliando."],
+["🔋","Batteria","150–250 €","A 8 anni, se è l’originale, è a fine vita. Il test è gratuito nei centri, meglio farlo prima dell’inverno. Con lo Stop&Start costa di più."],
+["⚙️","Cinghia di distribuzione","175.000 km o 10 anni · 450–800 €","Il limite di tempo cade nel 2028. Kit con pompa acqua. È la spesa grossa da mettere in conto per il 2028."],
+["🔗","Cinghia servizi","100–200 €","Si controlla a ogni tagliando e si cambia se è crepata o rumorosa. Conviene farla insieme alla distribuzione perché la manodopera si sovrappone."],
+["🛞","Freni posteriori","controllare","Sulla 208 diesel di solito dietro ci sono i tamburi, non i dischi: dischi e pastiglie posteriori potrebbero non esistere. Guarda le ruote o il libretto prima di pagare. Le ganasce durano molto, anche oltre 100.000 km."],
+["🔩","Ammortizzatori","controllo · 300–600 € per asse","A 103.000 km fai solo un controllo (perdite d’olio, rumori)."],
+["🧽","Tergicristalli","10–20 €","Li cambi tu."]];
+const watch=()=>`<div class="sec"><h2>Da tenere d’occhio</h2></div><div class="list">${WATCH.map(w=>`<details class="wt"><summary><span class="ico">${w[0]}</span><span class="grow"><span class="nm">${w[1]}</span><span class="s">${w[2]}</span></span><span class="ar">›</span></summary><p>${w[3]}</p></details>`).join("")}</div><p class="sub" style="margin:0 4px">Mai fatti finora. Indicazioni generali: controlla il libretto e chiedi un preventivo.</p>`;
 function home(){
   const all=CATS.map(c=>({c,x:calc(c)})),X=Object.fromEntries(all.map(o=>[o.c,o.x])),np=S.cfg.noPay||{};
   const act=all.filter(o=>!np[o.c]||true);
@@ -302,11 +318,12 @@ function home(){
     <div class="grow"><div class="nm">${c}<button class="inf" data-info="${c}" aria-label="Info">i</button></div>${np[c]?'<div class="s wn">👪 Pagata dai genitori</div>':""}${ul}${mm(l)}
     <div class="s pl">Prossimo${x.multi?" ("+x.rule.toLowerCase()+")":""} <b>${x.next?fs2(x.next):x.nextKm?"~"+nk(x.nextKm)+" km":"–"}</b>${pv?` · ≈<b>${eur(pv,0)}</b>`:""}${c==="Tagliando"?(()=>{const q=shopList(),n=q.need.length;return n?` · 🛒 <b>${q.done===n?"✓":q.done+"/"+n}</b>`:""})():""}</div>${x.miss.length?'<div class="s wn">⚠ Km del lavoro mancanti: tocca per inserirli</div>':""}</div>
     <div class="rt"><div class="mv">${m}</div><div class="s">${m2||SL[x.st]}</div></div></div>`};
-  return h+GR.map(g=>`<div class="list">${g.map(lr).join("")}</div>`).join("");
+  return h+GR.map(g=>`<div class="list">${g.map(lr).join("")}</div>`).join("")+watch();
 }
 function itemRow(i,showCat){
-  const t=tot(i),np=(S.cfg.noPay||{})[i.cat],b=[i.manodopera!=null?"Manodopera "+eur(i.manodopera):"",i.materiale!=null?"Materiale "+eur(i.materiale):""].filter(Boolean).join(" · ");
-  const cs=i.componenti&&i.componenti.length?`<div class="cw"><table class="cp"><colgroup><col style="width:46%"><col style="width:27%"><col style="width:27%"></colgroup><thead><tr><th>Componente</th><th>Articolo</th><th>Manodopera</th></tr></thead><tbody>${i.componenti.map(c=>`<tr><td><div class="t">${esc(c.n)}</div>${c.t?`<div class="s">${esc(c.t)}</div>`:""}</td><td class="n">${c.p?eur(c.p):"–"}</td><td class="n">${c.m?eur(c.m):"–"}</td></tr>`).join("")}</tbody><tfoot><tr><td>Totale speso</td><td class="n">${eur(i.materiale)}</td><td class="n">${eur(i.manodopera)}</td></tr><tr><td colspan="3" style="text-align:right">Totale assoluto: ${eur(t)}</td></tr></tfoot></table></div>`:"";
+  const t=tot(i),np=(S.cfg.noPay||{})[i.cat],b=[i.manodopera!=null?"Manodopera "+eur(i.manodopera):"",i.materiale!=null?"Materiale "+eur(i.materiale):"",i.spesa!=null&&!SIMPLE.includes(i.cat)?"Totale non diviso "+eur(i.spesa):""].filter(Boolean).join(" · ");
+  const cs=i.componenti&&i.componenti.length?`<div class="cw"><table class="cp"><colgroup><col style="width:46%"><col style="width:27%"><col style="width:27%"></colgroup><thead><tr><th>Componente</th><th>Articolo</th><th>Manodopera</th></tr></thead><tbody>${(()=>{const pt=i.cat==="Tagliando"?prevTag(i,i.data):null;const dl=(a,k,n)=>{const q=pt&&pt.componenti.find(x=>sw(x.n,n)||sw(n,x.n));if(!q)return"";const d=(+a||0)-(+q[k]||0);return Math.abs(d)<.01?"":`<div class="dl ${d>0?"up":"dn"}">${d>0?"▲ +":"▼ −"}${eur(Math.abs(d))}</div>`};
+  return i.componenti.map(c=>`<tr><td><div class="t">${esc(c.n)}</div>${c.t?`<div class="s">${esc(c.t)}</div>`:""}</td><td class="n">${c.p?eur(c.p):"–"}${dl(c.p,"p",c.n)}</td><td class="n">${c.m?eur(c.m):"–"}${dl(c.m,"m",c.n)}</td></tr>`).join("")})()}</tbody><tfoot><tr><td>Totale speso</td><td class="n">${eur(i.materiale)}</td><td class="n">${eur(i.manodopera)}</td></tr><tr><td colspan="3" style="text-align:right">Totale assoluto: ${eur(t)}</td></tr></tfoot></table></div>`:"";
   return `<div class="row" data-id="${i.id}"><div class="ico">${ICON[i.cat]||"🔧"}</div><div class="grow"><div class="t">${esc(i.descr||i.cat)}</div>
   <div class="s">${fd(i.data)}${showCat?" · "+esc(i.cat):""}${i.km?" · "+nk(i.km)+" km":""}</div>${i.luogo?`<div class="s">📍 ${esc(i.luogo)}</div>`:""}${b&&!cs?`<div class="s">${b}</div>`:""}${mm(i)}${i.note?`<div class="s">${esc(i.note)}</div>`:""}</div><div class="price" ${np?'style="color:var(--mute)"':""}>${t==null?"–":eur(t)}${np?'<div class="s">non a carico</div>':""}</div>${cs}</div>`;
 }
@@ -482,12 +499,12 @@ function render(){
   [...$("tabs").children].forEach(b=>b.classList.toggle("on",b.dataset.t===view));
 }
 /* ---- form ---- */
-function form(title,spec,vals,cb,del,check){
+function form(title,spec,vals,cb,del,check,onCat){
   const FS=typeof spec==="function"?spec:()=>spec;let fields;
-  const draw=v=>{fields=FS(v);$("fields").innerHTML=fields.map(([k,l,t,o])=>`<label>${l}${t==="select"?`<select name="${k}">${o.map(x=>`<option ${x===v[k]?"selected":""}>${x}</option>`).join("")}</select>`:`<input name="${k}" type="${t}" ${t==="number"?'step="any" inputmode="decimal"':""} value="${esc(v[k]??"")}">`}</label>`).join("")};
+  const draw=v=>{fields=FS(v);$("fields").innerHTML=fields.map(([k,l,t,o,cl])=>t==="h"?`<div class="fh">${l}</div>`:`<label class="${cl||""}">${l}${t==="select"?`<select name="${k}">${o.map(x=>`<option ${x===v[k]?"selected":""}>${x}</option>`).join("")}</select>`:`<input name="${k}" type="${t}" ${t==="number"?'step="any" inputmode="decimal"':""} value="${esc(v[k]??"")}">`}</label>`).join("")};
   const read=()=>{const o={};fields.forEach(([k,,t])=>{const el=$("f").elements[k];if(!el)return;const v=el.value;o[k]=t==="number"?(v===""?null:+v):v});return o};
   $("dt").textContent=title;draw(vals);
-  $("fields").onchange=e=>{if(typeof spec==="function"&&e.target.name==="cat")draw({...vals,...read()})};
+  $("fields").onchange=e=>{if(typeof spec==="function"&&e.target.name==="cat"){if(onCat&&onCat(e.target.value,read()))return;draw({...vals,...read()})}};
   $("rm").hidden=!del;$("rm").textContent="Elimina";$("rm").onclick=()=>{if(confirm("Eliminare?")){$("dlg").close();run(del)}};
   $("f").onsubmit=e=>{const o=read();const m=check&&check(o);if(m){e.preventDefault();alert(m);return}run(()=>cb(o))};
   $("dlg").showModal();
@@ -496,14 +513,31 @@ const SIMPLE=["Revisione","Bollo","Assicurazione","Assicurazione Dacia"],NOKM=["
 const IF=v=>{const c=v.cat,f=[["data",NOKM.includes(c)?"Data pagamento":"Data","date"],["cat","Tipo","select",[...CATS,"Altro"]]];
   if(!SIMPLE.includes(c))f.push(["descr","Cosa è stato fatto","text"]);
   if(!NOKM.includes(c))f.push(["km","Km al momento del lavoro","number"]);
-  if(SIMPLE.includes(c))f.push(["spesa","Spesa totale €","number"]);else f.push(["manodopera","Spesa manodopera €","number"],["materiale","Spesa materiale €","number"]);
+  if(SIMPLE.includes(c))f.push(["spesa","Spesa totale €","number"]);else f.push(["manodopera","Manodopera €","number",null,"half"],["materiale","Materiale €","number",null,"half"],["spesa","Oppure solo il totale € (se non sai dividerlo)","number"]);
   f.push(["luogo",c.startsWith("Assicurazione")?"Compagnia / agenzia":"Dove / chi lo ha fatto","text"],["note","Note","text"]);return f};
-const fixSimple=o=>{if(SIMPLE.includes(o.cat)){o.manodopera=null;o.materiale=null;if(!o.descr)o.descr=o.cat}else delete o.spesa;return o};
+const fixSimple=o=>{if(SIMPLE.includes(o.cat)){o.manodopera=null;o.materiale=null;if(!o.descr)o.descr=o.cat}return o};
 function addItem(cat){
-  form("Nuovo intervento",IF,{data:today(),cat:cat||"Tagliando",km:""},async o=>{
+  if(cat==="Tagliando")return tagForm(null);
+  form("Nuovo intervento",IF,{data:today(),cat:cat||"Altro",km:""},async o=>{
     if(!o.descr)o.descr=o.cat;await putItem(fixSimple(o));
     if(S.cfg[o.cat]){delete S.cfg[o.cat].next;delete S.cfg[o.cat].nextKm}
-    if(o.km&&o.km>S.km)setKm(o.km,o.data);await saveCfg()},null,needKm);
+    if(o.km&&o.km>S.km)setKm(o.km,o.data);await saveCfg()},null,needKm,(c,v)=>{if(c!=="Tagliando")return false;$("dlg").close();setTimeout(()=>tagForm(null,v),0);return true});
+}
+const sw=(a,b)=>a.toLowerCase().startsWith(b.toLowerCase());
+function prevTag(it,before){return S.items.filter(i=>i.cat==="Tagliando"&&i.componenti&&i.componenti.length&&(!it||i.id!=it.id)&&(!before||i.data<before)).sort((a,b)=>b.data.localeCompare(a.data))[0]}
+function tagForm(it,pre){
+  const pt=prevTag(it,it&&it.data),cur=(it&&it.componenti)||[];
+  const names=[...COMP.map(p=>p.k),...cur.map(c=>c.n).filter(n=>!COMP.some(p=>sw(n,p.k)))];
+  const fc=n=>cur.find(c=>sw(c.n,n)),fp=n=>pt&&pt.componenti.find(c=>sw(c.n,n));
+  const f=[["data","Data","date"],["km","Km al momento del lavoro","number"],["luogo","Dove / chi lo ha fatto","text"]],v={data:(pre&&pre.data)||today(),km:"",...(it?{data:it.data,km:it.km,luogo:it.luogo,note:it.note}:{})};
+  names.forEach((n,i)=>{const q=fp(n),c=fc(n);f.push(["h"+i,`<b>${esc(n)}</b>${q?`<span>${fd(pt.data)}: ${eur(+q.p||0)} + ${eur(+q.m||0)}</span>`:""}`,"h"],["p"+i,"Materiale €","number",null,"half"],["m"+i,"Manodopera €","number",null,"half"]);
+    if(c){v["p"+i]=c.p||null;v["m"+i]=c.m||null}});
+  f.push(["note","Note","text"]);
+  form(it?"Modifica tagliando":"Registra tagliando",f,v,async o=>{
+    const cs=names.map((n,i)=>{const c=fc(n);return{n:c?c.n:n,p:o["p"+i]||0,m:o["m"+i]||0,t:c&&c.t||"",has:o["p"+i]!=null||o["m"+i]!=null}}).filter(c=>c.has).map(({has,...c})=>c);
+    await putItem({data:o.data,cat:"Tagliando",descr:(it&&it.descr)||"Tagliando",km:o.km,luogo:o.luogo,note:o.note||"",componenti:cs,materiale:cs.reduce((a,c)=>a+c.p,0),manodopera:cs.reduce((a,c)=>a+c.m,0),spesa:null},it&&it.id);
+    if(!it){if(S.cfg.Tagliando){delete S.cfg.Tagliando.next;delete S.cfg.Tagliando.nextKm}S.cfg.shop={}}
+    if(o.km&&o.km>S.km)setKm(o.km,o.data);await saveCfg()},it?()=>delItem(it.id):null,o=>needKm({...o,cat:"Tagliando"}));
 }
 const needKm=o=>KMC.includes(o.cat)&&!o.km?"Inserisci i km del contachilometri al momento del lavoro: servono per calcolare quando scade il prossimo.":"";
 document.addEventListener("click",e=>{
@@ -532,16 +566,10 @@ document.addEventListener("click",e=>{
     form(nw?"Nuova voce "+yr:"Voce "+yr,[["n","Voce","text"],["c","Importo €","number"],["d","Data (facoltativa)","date"],["note","Note","text"]],x,async v=>{if(!v.n)throw new Error("Scrivi il nome della voce.");const ex=[...Y.extra];if(nw)ex.push(v);else ex[+i]=v;await saveFcY(yr,{...Y,extra:ex})},
       nw?null:()=>saveFcY(yr,{...Y,extra:Y.extra.filter((_,j)=>j!==+i)}));$("rm").textContent="Elimina"}
   else if(el=g("[data-link]")){const k=el.dataset.link,lk=S.cfg.links||{};form("Link: "+k,[["url","Link Amazon o altro sito","url"]],{url:lk[k]||""},async v=>{const u=(v.url||"").trim();if(u&&!/^https?:\/\//i.test(u))throw new Error("Il link deve iniziare con http:// o https://");S.cfg.links={...lk,[k]:u};await saveCfg()})}
-  else if(g("[data-reg]")){
-    const f=[["data","Data","date"],["km","Km","number"],["luogo","Dove / chi lo ha fatto","text"]];COMP.forEach((p,i)=>{f.push(["p"+i,p.k+" · articolo €","number"],["m"+i,p.k+" · manodopera €","number"])});
-    form("Registra tagliando",f,{data:today(),km:""},async o=>{
-      const cs=COMP.map((p,i)=>({n:p.k,p:o["p"+i]||0,m:o["m"+i]||0,has:o["p"+i]!=null||o["m"+i]!=null})).filter(c=>c.has).map(({has,...c})=>c);
-      await putItem({data:o.data,cat:"Tagliando",descr:"Tagliando",km:o.km,luogo:o.luogo,note:"",componenti:cs,materiale:cs.reduce((a,c)=>a+c.p,0),manodopera:cs.reduce((a,c)=>a+c.m,0)});
-      if(S.cfg.Tagliando){delete S.cfg.Tagliando.next;delete S.cfg.Tagliando.nextKm}S.cfg.shop={};
-      if(o.km&&o.km>S.km)setKm(o.km,o.data);await saveCfg()},null,o=>needKm({...o,cat:"Tagliando"}))}
+  else if(g("[data-reg]"))tagForm(null);
   else if(el=g("[data-add]"))addItem(el.dataset.add)
   else if(g("[data-cfg]")){const c=S.cfg[cur]||{},d=calc(cur);form("Scadenza "+cur+(d.multi?" · "+d.rule:""),[["next","Prossima scadenza","date"],["nextKm","Prossimi km","number"],["em","Si ripete ogni (mesi)","number"],["ek","Si ripete ogni (km)","number"]],{next:d.next,nextKm:d.nextKm,em:d.c.em,ek:d.c.ek},async o=>{S.cfg[cur]={...c,next:o.next===d.next?c.next:(o.next||null),nextKm:o.nextKm===d.nextKm?c.nextKm:o.nextKm};S.cfg.rules={...(S.cfg.rules||{}),[d.rule]:{em:o.em,ek:o.ek}};await saveCfg()})}
-  else if(el=g("[data-id]")){const id=el.dataset.id,i=S.items.find(x=>x.id==id);form("Modifica",IF,{...i,spesa:i.spesa??(SIMPLE.includes(i.cat)?tot(i):null)},o=>putItem(fixSimple(o),id),()=>delItem(id))}
+  else if(el=g("[data-id]")){const id=el.dataset.id,i=S.items.find(x=>x.id==id);if(i.cat==="Tagliando"&&i.componenti&&i.componenti.length)return tagForm(i);form("Modifica",IF,{...i,spesa:i.spesa??(SIMPLE.includes(i.cat)?tot(i):null)},o=>putItem(fixSimple(o),id),()=>delItem(id))}
   else if(el=g("[data-cat]")){cur=el.dataset.cat;render();scrollTo(0,0)}
   else if(g("#km")){const v=prompt("Ultimo chilometraggio registrato (dal contachilometri):",S.km);if(v!==null&&+v>0){setKm(+v);run(saveCfg)}}
   else if(el=g("[data-act]"))act(el.dataset.act);
