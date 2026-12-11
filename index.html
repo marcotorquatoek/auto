@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Auto · versione 3.7 -->
+<!-- Auto · versione 3.8 -->
 <html lang="it">
 <head>
 <meta charset="utf-8">
@@ -146,7 +146,7 @@ nav div{border-radius:20px;padding:4px;max-width:380px}nav button{padding:5px 2p
 </head>
 <body>
 <div class="app">
-  <div class="head"><div class="hl"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f6bff"/><stop offset="1" stop-color="#7a3cff"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#g)"/><path d="M15 62V53q0-4 4-5l9-2 8-11q2-3 6-3h19q4 0 6 3l9 11 8 2q4 1 4 5v9q0 3-3 3H18q-3 0-3-3z" fill="#fff"/><path d="M36 45l6-8h12v8zM60 45V37h4q2 0 3 2l5 6z" fill="#5a63ff"/><circle cx="33" cy="66" r="9" fill="#1b1f3a"/><circle cx="69" cy="66" r="9" fill="#1b1f3a"/><circle cx="33" cy="66" r="4" fill="#e9edff"/><circle cx="69" cy="66" r="4" fill="#e9edff"/></svg><div class="tw"><h1 id="ttl">Riepilogo</h1><span class="ver" id="ver">v3.7</span></div></div></div>
+  <div class="head"><div class="hl"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f6bff"/><stop offset="1" stop-color="#7a3cff"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#g)"/><path d="M15 62V53q0-4 4-5l9-2 8-11q2-3 6-3h19q4 0 6 3l9 11 8 2q4 1 4 5v9q0 3-3 3H18q-3 0-3-3z" fill="#fff"/><path d="M36 45l6-8h12v8zM60 45V37h4q2 0 3 2l5 6z" fill="#5a63ff"/><circle cx="33" cy="66" r="9" fill="#1b1f3a"/><circle cx="69" cy="66" r="9" fill="#1b1f3a"/><circle cx="33" cy="66" r="4" fill="#e9edff"/><circle cx="69" cy="66" r="4" fill="#e9edff"/></svg><div class="tw"><h1 id="ttl">Riepilogo</h1><span class="ver" id="ver">v3.8</span></div></div></div>
   <button class="kmb" id="km"></button>
   <div id="v"></div>
 </div>
@@ -169,15 +169,15 @@ Assicurazione:"Rinnovo annuale.",
 "Assicurazione Dacia":"Assicurazione della Dacia dei tuoi genitori: è quella che paghi tu, quindi entra nelle tue spese.","Dischi freni":"Di solito durano 2 cambi di pastiglie (circa 60–80.000 km). Si cambiano insieme alle pastiglie quando sono consumati.",
 Gomme:"Misura 185/65 R15. Controlla l’usura in primavera e fai l’inversione se serve."};
 const COMP=[
-{k:"Olio 5W-30",iv:"Ad ogni tagliando · ogni 20–25.000 km o 1 anno"},
+{k:"Olio 5W-30",q:"4–4,5 litri: tienine 5 a disposizione",iv:"Ad ogni tagliando · ogni 20–25.000 km o 1 anno"},
 {k:"Filtro olio",iv:"Ad ogni cambio olio"},
 {k:"Filtro abitacolo",iv:"Ogni anno · ~15–20.000 km"},
 {k:"Filtro aria",iv:"Ad ogni tagliando · ogni anno"},
 {k:"Filtro gasolio",iv:"Ogni 2 tagliandi · ~40–60.000 km"},
-{k:"Liquido freni DOT 4",iv:"Ogni 2 anni · spurgo, ~1 litro"},
-{k:"Liquido refrigerante",iv:"Controllo e rabbocco ad ogni tagliando"},
-{k:"Lavavetri",iv:"Controllo e rabbocco ad ogni tagliando"},
-{k:"AdBlue",iv:"Rabbocco se serve (solo se c’è il tappo blu)"},
+{k:"Liquido freni DOT 4",q:"1 litro (lo spurgo ne usa 0,5–0,8)",iv:"Ogni 2 anni · spurgo, ~1 litro"},
+{k:"Liquido refrigerante",q:"1 litro già pronto per il rabbocco · 6 litri se va sostituito",iv:"Controllo e rabbocco ad ogni tagliando"},
+{k:"Lavavetri",q:"tanica da 5 litri pronta all’uso, invernale",iv:"Controllo e rabbocco ad ogni tagliando"},
+{k:"AdBlue",q:"tanica da 10 litri (serbatoio 17 litri), solo se c’è il tappo blu",iv:"Rabbocco se serve (solo se c’è il tappo blu)"},
 {k:"Carter",iv:"Ad ogni cambio olio (tappo/guarnizione)"},
 {k:"Smaltimento",iv:"Ad ogni tagliando"}];
 const GUIDE=[
@@ -210,7 +210,7 @@ const TAG25=[
 {n:"Carter",p:0,m:2,t:""},{n:"Smaltimento",p:0,m:3,t:"Smaltimento rifiuti"}];
 const seed=()=>({mig:1,km:0,kmDate:null,cfg:{noPay:{Assicurazione:true},m2:1},items:[]});
 /* ===== VERSIONE E SUPABASE: incolla qui URL e chiave anon ===== */
-const VERSION="3.7";
+const VERSION="3.8";
 const SB_URL="https://zdwzombpaixkcryfpkxg.supabase.co";   // es. https://xxxx.supabase.co
 const SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpkd3pvbWJwYWl4a2NyeWZwa3hnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE3MzczMTAsImV4cCI6MjA5NzMxMzMxMH0.ttAPvk-kV_BWC8RH43eVNXsN6HglLIQhp0rieWwjGPw";    // Project Settings → API → anon public
 const FIXED=/^https:\/\//.test(SB_URL)&&SB_KEY.length>20;
@@ -303,6 +303,7 @@ const gl=its=>{const ln=(t,i)=>`<div class="s">${t} <b>${i?fs2(i.data):"–"}</b
   return ln("Ultimo cambio gomme:",its.find(i=>!/invers/i.test(i.descr||"")))+ln("Ultima inversione:",its.find(i=>/invers/i.test(i.descr||"")))};
 const WATCH=[
 {i:"💧",n:"Liquido freni",re:/liquido freni|spurgo|olio freni/i,em:24,cost:"50–90 €",lab:"Da fare",t:"Assorbe umidità e frena peggio. Si fa insieme al tagliando."},
+{i:"🌡️",n:"Liquido refrigerante",re:/sostituz.*(refrigerante|antigelo)|(refrigerante|antigelo).*sostitu|cambio (liquido )?(refrigerante|antigelo)/i,em:60,ek:120000,cost:"6 litri · 30–60 €",lab:"Da verificare",t:"Da sostituire ogni 5 anni o 120.000 km (non solo rabboccare). Se non risulta mai cambiato, chiedi all’officina al prossimo tagliando."},
 {i:"🔋",n:"Batteria",re:/batteri/i,em:60,cost:"150–250 €",lab:"Da controllare",t:"Dopo 5–6 anni è a fine vita. Il test è gratuito nei centri: fallo prima del freddo. Con lo Stop&Start costa di più."},
 {i:"⚙️",n:"Cinghia di distribuzione",re:/distribuz/i,em:120,ek:175000,cost:"450–800 €",lab:"Da fare",t:"Kit con pompa acqua. Se si rompe danneggia il motore: è la spesa grossa da mettere in conto."},
 {i:"🔗",n:"Cinghia servizi",re:/cinghia serviz|cinghia accessori|poly/i,em:72,ek:125000,cost:"100–200 €",lab:"Da valutare",t:"Norauto: ogni 6 anni o 125.000 km. Si controlla a ogni tagliando; conviene cambiarla insieme alla distribuzione, la manodopera si sovrappone."},
@@ -384,7 +385,7 @@ function shopList(){
   COMP.filter(p=>!NOBUY.includes(p.k)).forEach(p=>{const q=pl[p.k],n=p.k==="Liquido freni DOT 4"?(!lfd||!nt||lfd<=addM(nt,2)):(!q||(q.since+1)%(EVERY[p.k]||1)===0);
     const lc=lastComp(p.k),o=SI(p.k),last=lc&&+lc.p?+lc.p:null,exp=o.price!=null?+o.price:null;
     const pt=parts.find(x=>x.n.toLowerCase()===p.k.toLowerCase())||{};
-    (n?need:skip).push({k:p.k,last,exp,pr:exp!=null?exp:last,note:o.note!=null?o.note:(lc&&lc.t||""),links:shopLinks(p.k).sort((a,b)=>(b.y||0)-(a.y||0)),code:pt.code||"",on:!!sh[p.k]})});
+    (n?need:skip).push({k:p.k,q:p.q||"",last,exp,pr:exp!=null?exp:last,note:o.note!=null?o.note:(lc&&lc.t||""),links:shopLinks(p.k).sort((a,b)=>(b.y||0)-(a.y||0)),code:pt.code||"",on:!!sh[p.k]})});
   return{need,skip,done:need.filter(x=>x.on).length};
 }
 function shopBox(){
@@ -394,7 +395,7 @@ function shopBox(){
   <div class="pb"><i style="width:${n?s.done/n*100:0}%"></i></div>`;
   h+=s.need.map(x=>{const pz=x.exp!=null?`Previsto <b>${eur(x.exp)}</b>${x.last!=null?" · ultima volta "+eur(x.last):""}`:x.last!=null?"Ultima volta "+eur(x.last):"prezzo da inserire";
     return `<div class="ck ${x.on?"on":""}"><button class="cb ${x.on?"on":""}" data-shop="${esc(x.k)}" aria-label="Preso">${x.on?"✓":""}</button><div class="grow"><div class="t" style="font-weight:650">${esc(x.k)}</div>
-    <div class="s">${pz}${x.code?` · <span class="code" data-copy="${esc(x.code)}" style="margin:0;padding:1px 7px;font-size:.8rem">${esc(x.code)} ⧉</span>`:""}</div>${x.note?`<div class="s sn">📝 ${esc(x.note)}</div>`:""}
+    <div class="s">${pz}${x.code?` · <span class="code" data-copy="${esc(x.code)}" style="margin:0;padding:1px 7px;font-size:.8rem">${esc(x.code)} ⧉</span>`:""}</div>${x.q?`<div class="s">📦 Quantità: <b>${esc(x.q)}</b></div>`:""}${x.note?`<div class="s sn">📝 ${esc(x.note)}</div>`:""}
     <div class="lk">${x.links.map(l=>/^https?:\/\//i.test(l.u)?`<a href="${esc(l.u)}" target="_blank" rel="noopener noreferrer">🛒 Apri link${l.y?" – "+l.y:""}</a>`:"").join("")}<button data-shopedit="${esc(x.k)}">✎ Modifica</button></div></div></div>`}).join("");
   if(s.skip.length)h+=`<p class="sub" style="margin:10px 0 0">Non servono stavolta: ${s.skip.map(x=>x.k.toLowerCase()).join(", ")} (non è ancora il momento).</p>`;
   return h+`<p class="sub" style="margin:6px 0 0">Prezzi previsti e note valgono solo per questa lista, non cambiano lo storico. Quando registri il tagliando la lista si azzera.</p></div>`;
