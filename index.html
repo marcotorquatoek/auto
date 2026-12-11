@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Auto · versione 2.1 -->
 <html lang="it">
 <head>
 <meta charset="utf-8">
@@ -158,22 +159,16 @@ const TAG25=[
 {n:"Filtro gasolio",p:31,m:20,t:"Preso in officina (Tecnocar), quello a immersione e non il metallico. Reso il primo (18,79 €) perché non andava bene"},
 {n:"Filtro aria",p:14.13,m:10,t:"14,13 € invece di 14,88 €. Ha un pezzo di gomma da tagliare"},
 {n:"Carter",p:0,m:2,t:""},{n:"Smaltimento",p:0,m:3,t:"Smaltimento rifiuti"}];
-const seed=()=>({mig:1,km:103107,kmDate:"2026-05-23",cfg:{noPay:{Assicurazione:true},m2:1},items:[
-{id:1,data:"2024-05-13",cat:"Revisione",descr:"Revisione",km:61985,manodopera:79,materiale:null,luogo:"",note:"",componenti:null},
-{id:2,data:"2024-10-11",cat:"Tagliando",descr:"Tagliando (senza filtro gasolio)",km:73000,manodopera:48,materiale:null,luogo:"Centro Auto Serviane",note:"Ricambi acquistati a parte (olio, filtro aria, abitacolo, filtro olio)",componenti:null},
-{id:3,data:"2024-11-02",cat:"Gomme",descr:"Cambio gomme anteriori",km:null,manodopera:null,materiale:null,luogo:"",note:"",componenti:null},
-{id:4,data:"2024-11-02",cat:"Pastiglie freni",descr:"Pastiglie freni anteriori",km:null,manodopera:null,materiale:null,luogo:"",note:"",componenti:null},
-{id:5,data:"2024-11-02",cat:"Dischi freni",descr:"Dischi freni anteriori",km:null,manodopera:null,materiale:null,luogo:"",note:"Di solito durano 2 cambi pastiglie",componenti:null},
-{id:6,data:"2025-11-20",cat:"Altro",descr:"Cambio luci anteriori LED",km:null,manodopera:null,materiale:null,luogo:"",note:"",componenti:null},
-{id:7,data:"2025-12-13",cat:"Altro",descr:"Cambio tergicristalli anteriori",km:null,manodopera:null,materiale:null,luogo:"",note:"",componenti:null},
-{id:8,data:"2025-12-27",cat:"Tagliando",descr:"Tagliando completo",km:96468,manodopera:75,materiale:88.36,luogo:"",note:"",componenti:TAG25},
-{id:9,data:"2025-12-31",cat:"Gomme",descr:"Inversione gomme",km:null,manodopera:null,materiale:null,luogo:"",note:"",componenti:null},
-{id:10,data:"2026-04-30",cat:"Assicurazione",descr:"Rinnovo annuale",km:null,manodopera:null,materiale:null,luogo:"",note:"",componenti:null},
-{id:11,data:"2026-05-23",cat:"Revisione",descr:"Revisione",km:103107,manodopera:null,materiale:null,luogo:"",note:"",componenti:null},
-{id:12,data:"2026-09-30",cat:"Bollo",descr:"Bollo",km:null,manodopera:null,materiale:null,spesa:null,luogo:"",note:"Pagato a fine settembre 2026: vale fino a settembre 2027",componenti:null}]});
+const seed=()=>({mig:1,km:0,kmDate:null,cfg:{noPay:{Assicurazione:true},m2:1},items:[]});
+/* ===== VERSIONE E SUPABASE: incolla qui URL e chiave anon ===== */
+const VERSION="2.1";
+const SB_URL="https://zdwzombpaixkcryfpkxg.supabase.co";   // es. https://xxxx.supabase.co
+const SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpkd3pvbWJwYWl4a2NyeWZwa3hnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE3MzczMTAsImV4cCI6MjA5NzMxMzMxMH0.ttAPvk-kV_BWC8RH43eVNXsN6HglLIQhp0rieWwjGPw";    // Project Settings → API → anon public
+const FIXED=/^https:\/\//.test(SB_URL)&&SB_KEY.length>20;
+/* ============================================================== */
 let S=seed(),sb=null,view="home",cur=null,fy=new Date().getFullYear()+1;
 const LS="auto-data-v2",SBK="auto-sb";
-try{sb=JSON.parse(localStorage.getItem(SBK))}catch(e){}
+if(FIXED)sb={url:SB_URL,key:SB_KEY};else try{sb=JSON.parse(localStorage.getItem(SBK))}catch(e){}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const today=()=>new Date().toISOString().slice(0,10);
@@ -216,6 +211,15 @@ async function putItem(o,id){
   else{if(id)Object.assign(S.items.find(i=>i.id==id),o);else S.items.push({...o,id:Date.now()});saveLocal()}
 }
 async function delItem(id){if(sb)await req("interventi?id=eq."+id,{method:"DELETE"});S.items=S.items.filter(i=>i.id!=id);if(!sb)saveLocal()}
+const COLS=["data","cat","descr","km","manodopera","materiale","spesa","luogo","note","componenti"];
+const toRow=i=>Object.fromEntries(COLS.map(k=>[k,i[k]??null]));
+async function replaceAll(o){
+  if(!sb){S=o;saveLocal();return}
+  const old=await req("interventi?select=id");
+  if(o.items.length)await req("interventi",{method:"POST",body:JSON.stringify(o.items.filter(i=>i.data&&i.cat).map(toRow))});
+  if(old.length)await req("interventi?id=in.("+old.map(x=>x.id).join(",")+")",{method:"DELETE"});
+  S.km=o.km||0;S.kmDate=o.kmDate||null;S.cfg=o.cfg||{};await saveCfg();await load();
+}
 const run=async f=>{try{await f()}catch(e){alert("Errore: "+e.message)}render()};
 /* ---- calcoli ---- */
 const KMC=["Tagliando","Pastiglie freni","Dischi freni","Gomme"];
@@ -302,14 +306,15 @@ function detail(c){
 function guida(){return `<div class="sec"><h2>Revisione o tagliando?</h2></div>`+GUIDE.map(g=>`<div class="box g2"><b>${g[0]}</b><div class="v"><em>REVISIONE (OBBLIGATORIA)</em>${g[1]}</div><div class="t2"><em>TAGLIANDO</em>${g[2]}</div></div>`).join("")}
 function imp(){
   return `<div class="box"><div class="nm">Dati</div><p class="sub">Modalità attuale: <b>${sb?"Supabase":"solo questo dispositivo"}</b></p><p class="sub">Copia salvata su questo dispositivo: <b>${(localBest()||{items:[]}).items.length}</b> interventi</p>${!sb&&(localBest()||{items:[]}).items.length>S.items.length?'<button class="btn g" data-act="rest" style="margin-bottom:10px">Ripristina dalla copia di sicurezza</button>':""}
-  <label>Supabase URL<input id="su" value="${esc(sb?.url||"")}" placeholder="https://xxxx.supabase.co"></label>
+  ${FIXED?'<p class="sub">Supabase configurato nel codice: è già collegato su ogni dispositivo.</p>':`<label>Supabase URL<input id="su" value="${esc(sb?.url||"")}" placeholder="https://xxxx.supabase.co"></label>
   <label>Chiave anon<input id="sk" value="${esc(sb?.key||"")}" placeholder="eyJ..."></label>
-  <div class="fr" style="flex-wrap:wrap"><button class="ok" data-act="conn">Salva e connetti</button>${sb?'<button class="no" data-act="local">Torna in locale</button>':""}</div>
+  <div class="fr" style="flex-wrap:wrap"><button class="ok" data-act="conn">Salva e connetti</button>${sb?'<button class="no" data-act="local">Torna in locale</button>':""}</div>`}
   ${sb?'<button class="btn g" style="margin-top:10px" data-act="up">Carica su Supabase i dati di questo dispositivo</button>':""}</div>
   <div class="box"><div class="nm">Prima configurazione</div><p class="sub">Su Supabase apri SQL Editor, incolla ed esegui. La chiave resta solo nel tuo browser, non nel codice.</p><pre>${esc(SQL)}</pre><button class="btn g" data-act="sql">Copia SQL</button>
   <p class="sub">Attenzione: con questa regola chi conosce URL e chiave può leggere e scrivere. Non condividerle.</p></div>
   <div class="box"><div class="nm">Guida</div><p class="sub">Differenze tra revisione e tagliando.</p><button class="btn g" data-t="guida">📖 Apri la guida</button></div>
-  <div class="box"><div class="nm">Backup</div><div class="fr"><button class="no" data-act="exp">Esporta</button><button class="no" data-act="imp">Importa</button></div><input type="file" id="file" accept=".json" hidden></div>`;
+  <div class="box"><div class="nm">Backup</div><div class="fr"><button class="no" data-act="exp">Esporta</button><button class="no" data-act="imp">Importa</button></div><p class="sub">Importa sostituisce tutti i dati con quelli del file.</p><input type="file" id="file" accept=".json,application/json" hidden></div>
+  <p class="sub" style="text-align:center">Versione ${VERSION}</p>`;
 }
 
 /* ---- previsione ---- */
@@ -453,15 +458,18 @@ async function act(a,skip){
     if(!S.items.length&&o&&o.items.length&&confirm("Su Supabase non ci sono ancora dati. Carico quelli di questo dispositivo ("+o.items.length+" interventi)?"))await act("up",true)}
   if(a==="local"){sb=null;localStorage.removeItem(SBK);await load();render()}
   if(a==="up"){const o=localBest();if(!o||!o.items.length)return alert("Nessun dato salvato su questo dispositivo.");
-    if(!skip&&!confirm("Caricare "+o.items.length+" interventi su Supabase?"))return;
-    await run(async()=>{const rows=o.items.map(({id,...r})=>r);await req("interventi",{method:"POST",body:JSON.stringify(rows)});S.km=o.km;S.kmDate=o.kmDate;S.cfg=o.cfg||{};await saveCfg();await load()})}
+    if(!skip&&!confirm("Sostituisco i dati su Supabase con quelli di questo dispositivo ("+o.items.length+" interventi)?"))return;
+    await run(()=>replaceAll(o))}
   if(a==="rest"){const o=localBest();if(!o||!o.items.length)return alert("Nessuna copia trovata su questo dispositivo.");if(!confirm("Ripristino "+o.items.length+" interventi dalla copia di questo dispositivo?"))return;S=o;saveLocal();render()}
   if(a==="sql"){try{await navigator.clipboard.writeText(SQL);alert("Copiato.")}catch(e){alert("Copia non riuscita: seleziona il testo a mano.")}}
   if(a==="exp"){const l=document.createElement("a");l.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:"application/json"}));l.download="auto-"+today()+".json";l.click()}
   if(a==="imp")$("file").click();
 }
 document.addEventListener("change",e=>{if(e.target.id!=="file")return;const f=e.target.files[0];if(!f)return;
-  f.text().then(t=>{try{const o=JSON.parse(t);if(!o.items)throw 0;S=o;if(!sb)saveLocal();render()}catch(x){alert("File non valido.")}})});
+  e.target.value="";
+  f.text().then(t=>{let o;try{o=JSON.parse(t);if(!o.items)throw 0}catch(x){return alert("File non valido.")}
+    if(!confirm("Sostituisco tutti i dati"+(sb?" su Supabase":"")+" con quelli del file ("+o.items.length+" interventi)?"))return;
+    run(async()=>{await replaceAll(o);alert("Importati "+S.items.length+" interventi.")})})});
 $("cancel").onclick=()=>$("dlg").close();$("infok").onclick=()=>$("inf").close();
 load().then(render);
 </script>
