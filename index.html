@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Auto · versione 2.4 -->
+<!-- Auto · versione 2.5 -->
 <html lang="it">
 <head>
 <meta charset="utf-8">
@@ -112,11 +112,25 @@ input,select,textarea{font-size:16px!important;display:block;width:100%;margin-t
 .cb{width:26px;height:26px;border-radius:8px;border:2px solid var(--line);background:none;flex:none;cursor:pointer;color:#fff;font-weight:800;padding:0}
 .cb.on{background:var(--g);border-color:var(--g)}.ck.on .t{text-decoration:line-through;color:var(--mute)}
 .pb{height:8px;border-radius:99px;background:var(--ns);overflow:hidden;margin:8px 0 4px}.pb i{display:block;height:100%;background:var(--g);border-radius:99px}
+/* compatto v2.5 */
+.head h1{font-size:1.25rem}.logo{width:34px;height:34px;border-radius:10px}.ver{font-size:.65rem;padding:2px 7px}
+.kmb{padding:8px 12px;border-radius:14px;margin-bottom:12px;gap:10px}.kmb .ki{width:30px;height:30px;border-radius:9px}.kmb .ki svg{width:16px;height:16px}
+.kmb small{font-size:.62rem}.kmb b{font-size:1.05rem}.kmb .kd{font-size:.7rem}
+.hero{padding:9px 14px;gap:12px;border-radius:16px;margin-bottom:10px}.hn{font-size:1.6rem;min-width:24px}.hero b{font-size:.9rem}.hs{font-size:.72rem}
+.al{padding:9px 12px;font-size:.8rem;border-radius:12px}
+.list{border-radius:16px;margin-bottom:10px}
+.lr{padding:8px 12px 8px 10px;gap:10px;border-left-width:4px}
+.lr .ico{width:28px;height:28px;font-size:.9rem;border-radius:8px}.lr .ico svg{width:16px;height:16px}
+.lr .nm{font-size:.88rem;font-weight:650;display:flex;align-items:center;letter-spacing:0}
+.lr .s{font-size:.7rem;line-height:1.4}.lr .s b{font-weight:550}
+.mv{font-size:.95rem;font-weight:750}.lr .rt .s{font-size:.65rem}.lr.n .mv{font-size:.8rem}
+nav div{border-radius:20px;padding:4px;max-width:380px}nav button{padding:5px 2px;font-size:.62rem;border-radius:16px}nav button i{font-size:1.05rem}
+.inf{width:14px;height:14px;font-size:.55rem;margin-left:5px;border-width:1px}
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="head"><div class="hl"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f6bff"/><stop offset="1" stop-color="#7a3cff"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#g)"/><path d="M15 62V53q0-4 4-5l9-2 8-11q2-3 6-3h19q4 0 6 3l9 11 8 2q4 1 4 5v9q0 3-3 3H18q-3 0-3-3z" fill="#fff"/><path d="M36 45l6-8h12v8zM60 45V37h4q2 0 3 2l5 6z" fill="#5a63ff"/><circle cx="33" cy="66" r="9" fill="#1b1f3a"/><circle cx="69" cy="66" r="9" fill="#1b1f3a"/><circle cx="33" cy="66" r="4" fill="#e9edff"/><circle cx="69" cy="66" r="4" fill="#e9edff"/></svg><div class="tw"><h1 id="ttl">Riepilogo</h1><span class="ver" id="ver">v2.4</span></div></div></div>
+  <div class="head"><div class="hl"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f6bff"/><stop offset="1" stop-color="#7a3cff"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#g)"/><path d="M15 62V53q0-4 4-5l9-2 8-11q2-3 6-3h19q4 0 6 3l9 11 8 2q4 1 4 5v9q0 3-3 3H18q-3 0-3-3z" fill="#fff"/><path d="M36 45l6-8h12v8zM60 45V37h4q2 0 3 2l5 6z" fill="#5a63ff"/><circle cx="33" cy="66" r="9" fill="#1b1f3a"/><circle cx="69" cy="66" r="9" fill="#1b1f3a"/><circle cx="33" cy="66" r="4" fill="#e9edff"/><circle cx="69" cy="66" r="4" fill="#e9edff"/></svg><div class="tw"><h1 id="ttl">Riepilogo</h1><span class="ver" id="ver">v2.5</span></div></div></div>
   <button class="kmb" id="km"></button>
   <div id="v"></div>
 </div>
@@ -176,7 +190,7 @@ const TAG25=[
 {n:"Carter",p:0,m:2,t:""},{n:"Smaltimento",p:0,m:3,t:"Smaltimento rifiuti"}];
 const seed=()=>({mig:1,km:0,kmDate:null,cfg:{noPay:{Assicurazione:true},m2:1},items:[]});
 /* ===== VERSIONE E SUPABASE: incolla qui URL e chiave anon ===== */
-const VERSION="2.4";
+const VERSION="2.5";
 const SB_URL="https://zdwzombpaixkcryfpkxg.supabase.co";   // es. https://xxxx.supabase.co
 const SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpkd3pvbWJwYWl4a2NyeWZwa3hnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE3MzczMTAsImV4cCI6MjA5NzMxMzMxMH0.ttAPvk-kV_BWC8RH43eVNXsN6HglLIQhp0rieWwjGPw";    // Project Settings → API → anon public
 const FIXED=/^https:\/\//.test(SB_URL)&&SB_KEY.length>20;
@@ -278,8 +292,8 @@ function home(){
     const ul=c==="Gomme"?gl(x.its):`<div class="s">Ultimo <b>${fs2(l&&l.data)}</b> · <b>${l?eur(tot(l)):"–"}</b>${l&&l.km?` · <b>${nk(l.km)} km</b>`:""}</div>`;
     const tc=c==="Tagliando"?tagCost(1):null,pv=c==="Tagliando"?(tc?tc.c:(l&&tot(l))):null;
     return `<div class="lr ${x.st}" data-cat="${c}"><div class="ico">${ICON[c]}</div>
-    <div class="grow"><div class="nm">${c}<button class="inf" data-info="${c}" aria-label="Info">i</button></div>${np[c]?'<div class="s wn">👪 Non a carico tuo: la pagano i tuoi genitori</div>':""}${ul}${mm(l)}
-    <div class="s">Prossimo${x.multi?" ("+x.rule.toLowerCase()+")":""} <b>${x.next?fs2(x.next):x.nextKm?"~"+nk(x.nextKm)+" km":"–"}</b>${pv?` · prev. <b>≈${eur(pv,0)}</b>`:""}</div>${c==="Tagliando"?(()=>{const q=shopList(),n=q.need.length;return n?`<div class="s">🛒 Materiale <b>${q.done===n?"pronto ✓":q.done+"/"+n}</b></div>`:""})():""}${x.miss.length?'<div class="s wn">⚠ Km del lavoro mancanti: tocca per inserirli</div>':""}</div>
+    <div class="grow"><div class="nm">${c}<button class="inf" data-info="${c}" aria-label="Info">i</button></div>${np[c]?'<div class="s wn">👪 Pagata dai genitori</div>':""}${ul}${mm(l)}
+    <div class="s">Prossimo${x.multi?" ("+x.rule.toLowerCase()+")":""} <b>${x.next?fs2(x.next):x.nextKm?"~"+nk(x.nextKm)+" km":"–"}</b>${pv?` · ≈<b>${eur(pv,0)}</b>`:""}${c==="Tagliando"?(()=>{const q=shopList(),n=q.need.length;return n?` · 🛒 <b>${q.done===n?"✓":q.done+"/"+n}</b>`:""})():""}</div>${x.miss.length?'<div class="s wn">⚠ Km del lavoro mancanti: tocca per inserirli</div>':""}</div>
     <div class="rt"><div class="mv">${m}</div><div class="s">${m2||SL[x.st]}</div></div></div>`};
   return h+GR.map(g=>`<div class="list">${g.map(lr).join("")}</div>`).join("");
 }
